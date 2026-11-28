@@ -397,23 +397,29 @@ test("closed certification folders expose only the disclosure button; open folde
   )
 })
 
-test("folder Escape is locally owned and returns focus to the relevant trigger", () => {
+test("keyboard activation enters the open folder and Escape returns focus to its trigger", () => {
   const grid = fs.readFileSync(
     "components/stack/certification-folder-grid.tsx",
     "utf-8"
   )
   const folder = fs.readFileSync(FOLDER_PATH, "utf-8")
   assert.doesNotMatch(grid, /addEventListener\("keydown"/)
-  assert.match(folder, /<article\s+onKeyDown=\{handleEscape\}/)
-  assert.match(
-    folder,
-    /event\.key !== "Escape"[\s\S]*?event\.defaultPrevented[\s\S]*?!isOpen/
-  )
+  assert.match(folder, /<article\s+onKeyDown=\{handleKeyDown\}/)
+  assert.match(folder, /if \(event\.key !== "Escape" \|\| !isOpen\) return/)
   assert.match(
     folder,
     /event\.preventDefault\(\)[\s\S]*?event\.stopPropagation\(\)/
   )
   assert.match(folder, /onToggle\(\)\s*toggleButtonRef\.current\?\.focus\(\)/)
+  assert.match(folder, /onClick=\{handleToggle\}/)
+  assert.match(
+    folder,
+    /focusFirstCertificate\.current = !isOpen && event\.detail === 0/
+  )
+  assert.match(
+    folder,
+    /React\.useEffect\(\(\) => \{\s*if \(!isOpen \|\| !focusFirstCertificate\.current\) return[\s\S]*?querySelector<HTMLButtonElement>\("button:enabled"\)\s*\?\.focus\(\)\s*\}, \[isOpen\]\)/
+  )
   assert.doesNotMatch(folder, /<CertificateDetail/)
 })
 
@@ -551,7 +557,7 @@ test("complete archive uses one collapsed disclosure labelled with the course co
   assert.match(source, /handleCategoryChange\(cat\.id\)/)
 })
 
-test("archive announces the selected platform and category filters", () => {
+test("archive exposes the selected filters and announces the matching certificate count", () => {
   const source = fs.readFileSync(ARCHIVE_PATH, "utf-8")
 
   for (const issuer of ["all", "dicoding", "linkedin"]) {
@@ -562,6 +568,13 @@ test("archive announces the selected platform and category filters", () => {
   }
   assert.match(source, /aria-pressed=\{activeCategory === "all"\}/)
   assert.match(source, /aria-pressed=\{activeCategory === cat\.id\}/)
+  const countStatus = source.match(
+    /<div\s+role="status"[^>]*>[\s\S]*?<\/div>/
+  )?.[0]
+  assert.ok(countStatus)
+  assert.match(countStatus, /aria-atomic="true"/)
+  assert.match(countStatus, /Menampilkan \$\{filteredCertificates\.length\}/)
+  assert.match(countStatus, /Showing \$\{filteredCertificates\.length\}/)
 })
 
 test("certificate entries share a modal with initial and trigger focus", () => {
@@ -592,7 +605,10 @@ test("certificate entries share a modal with initial and trigger focus", () => {
     detail,
     /<\/DialogHeader>\s*<CertificatePaper certificate=\{certificate\}\s*\/>[\s\S]*?<dl[\s\S]*?<CertificateCredentialLink/
   )
+  assert.match(detail, /initial=\{reduceMotion \? false : \{ opacity: 0/)
+  assert.match(detail, /animate=\{\{ opacity: 1, scale: 1, y: 0 \}\}/)
   assert.match(detail, /repeat: reduceMotion \? 0 : Infinity/)
+  assert.match(detail, /onPointerMove=\{handlePointerMove\}/)
 })
 
 test("app/stack/page.tsx renders single unified Section 02 learning archive without duplicate legacy component", () => {

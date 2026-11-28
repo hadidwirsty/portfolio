@@ -26,6 +26,8 @@ export function CertificationFolder({
   const { lang } = useLanguage()
   const contentId = React.useId()
   const toggleButtonRef = React.useRef<HTMLButtonElement>(null)
+  const sleeveRef = React.useRef<HTMLDivElement>(null)
+  const focusFirstCertificate = React.useRef(false)
   const featuredCerts = getFeaturedCertificatesByIssuer(issuer.id)
 
   const actionLabel =
@@ -33,8 +35,30 @@ export function CertificationFolder({
       ? `${isOpen ? "Tutup folder" : "Buka folder"} ${issuer.name}`
       : `${isOpen ? "Close" : "Open"} ${issuer.name} folder`
 
-  const handleEscape = (event: React.KeyboardEvent<HTMLElement>) => {
-    if (event.key !== "Escape" || event.defaultPrevented || !isOpen) return
+  React.useEffect(() => {
+    if (!isOpen || !focusFirstCertificate.current) return
+
+    focusFirstCertificate.current = false
+    sleeveRef.current
+      ?.querySelector<HTMLButtonElement>("button:enabled")
+      ?.focus()
+  }, [isOpen])
+
+  const handleToggle = (event: React.MouseEvent<HTMLButtonElement>) => {
+    focusFirstCertificate.current = !isOpen && event.detail === 0
+    if (isOpen) event.currentTarget.focus()
+    onToggle()
+  }
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.defaultPrevented) return
+
+    if (event.key === "Enter" && event.repeat) {
+      event.preventDefault()
+      return
+    }
+
+    if (event.key !== "Escape" || !isOpen) return
 
     event.preventDefault()
     event.stopPropagation()
@@ -46,7 +70,7 @@ export function CertificationFolder({
 
   return (
     <article
-      onKeyDown={handleEscape}
+      onKeyDown={handleKeyDown}
       data-open={isOpen}
       className={cn(
         "certificate-folder @container relative isolate",
@@ -62,7 +86,7 @@ export function CertificationFolder({
             aria-describedby={contentId + "-description"}
             aria-expanded={isOpen}
             aria-controls={contentId}
-            onClick={onToggle}
+            onClick={handleToggle}
             className="relative isolate flex min-h-32 w-full cursor-pointer flex-col justify-end gap-1 rounded-b-3xl p-5 pt-9 text-left text-foreground outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring sm:min-h-36 sm:p-6 sm:pt-10"
           >
             <svg
@@ -99,6 +123,7 @@ export function CertificationFolder({
           </button>
         </h3>
         <div
+          ref={sleeveRef}
           id={contentId}
           className="certificate-sleeve"
           inert={!isOpen}
