@@ -70,7 +70,7 @@ export function CertificationArchive({ className }: CertificationArchiveProps) {
       className={cn("feature-panel w-full p-6 sm:p-8", className)}
     >
       <FeaturePanelBackground
-        className={isExpanded ? "max-h-[45rem] mask-b-from-70%" : undefined}
+        className={isExpanded ? "max-h-180 mask-b-from-70%" : undefined}
       />
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 space-y-1.5">
@@ -209,7 +209,11 @@ export function CertificationArchive({ className }: CertificationArchiveProps) {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between pb-1 font-mono text-xs text-muted-foreground">
+            <div
+              role="status"
+              aria-atomic="true"
+              className="flex items-center justify-between pb-1 font-mono text-xs text-muted-foreground"
+            >
               <span>
                 {lang === "id"
                   ? `Menampilkan ${filteredCertificates.length} dari ${totalCount} sertifikat`
