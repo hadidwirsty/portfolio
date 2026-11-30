@@ -8,6 +8,7 @@ export type ExperienceEntry = {
   period: Bi
   location: Bi
   employmentType: Bi
+  overview: Bi
   summary?: Bi
   points: Bi[]
   projectIds: string[]
@@ -24,6 +25,10 @@ export const experience: ExperienceEntry[] = [
       "Yogyakarta, Indonesia (On-site)"
     ),
     employmentType: bi("Kontrak", "Contract"),
+    overview: bi(
+      "Saya berkontribusi pada 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise. Pekerjaan saya mencakup arsitektur frontend, alur persetujuan, dasbor operasional, dan penguatan keamanan aplikasi.",
+      "I contributed to 10 enterprise web application initiatives. My work covered frontend architecture, approval workflows, operational dashboards, and security improvements for existing applications."
+    ),
     summary: bi(
       "Berkontribusi dalam 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise bagi klien B2B dan unit internal Telkom Group menggunakan Next.js, React, Angular 18, Vue, dan Blazor. Berkolaborasi dalam tim Agile/Scrum lintas fungsi untuk menerjemahkan kebutuhan bisnis menjadi arsitektur frontend modular, mengintegrasikan API, serta memperkuat keamanan web sisi klien.",
       "Contributed to 10 enterprise web development and maintenance initiatives for B2B clients and internal Telkom Group teams, using Next.js, React, Angular 18, Vue, and Blazor. Collaborated in cross-functional Agile/Scrum teams to translate business requirements into modular architecture, integrate APIs, and harden client-side web security."
@@ -93,6 +98,10 @@ export const experience: ExperienceEntry[] = [
       "Yogyakarta, Indonesia (Remote)"
     ),
     employmentType: bi("Freelance", "Freelance"),
+    overview: bi(
+      "Saya mengembangkan alur keranjang, pembayaran bertahap, dan pemenuhan pesanan per item untuk situs e-commerce grosir.",
+      "I developed cart, split-payment, and item-level fulfillment workflows for a wholesale e-commerce site."
+    ),
     points: [
       bi(
         "Merancang arsitektur state keranjang belanja e-commerce pesanan partai besar menggunakan Next.js 16 (App Router), TypeScript, Zustand, dan TanStack Query v5; menerapkan pembaruan antarmuka optimistis dengan pemulihan state otomatis saat terjadi gangguan jaringan.",
@@ -116,6 +125,10 @@ export const experience: ExperienceEntry[] = [
     period: bi("Jan 2023 – Des 2023", "Jan 2023 – Dec 2023"),
     location: bi("Jakarta, Indonesia (Remote)", "Jakarta, Indonesia (Remote)"),
     employmentType: bi("Magang", "Internship"),
+    overview: bi(
+      "Saat magang, saya mulai mengembangkan Netmonk Analytics untuk memantau pesanan layanan telekomunikasi. Saya kemudian mengadaptasi purwarupa itu dengan backend yang saya kembangkan sendiri untuk skripsi tentang pengamanan akses dasbor Metabase di UGM pada 2024.",
+      "During my internship, I started building Netmonk Analytics to track telecom service orders. I later adapted the prototype with a backend I built for my 2024 undergraduate thesis at UGM on securing access to Metabase dashboards."
+    ),
     points: [
       bi(
         "Mengawali magang dengan memelihara antarmuka modul monitoring Netmonk HI, lalu mulai mengembangkan purwarupa Netmonk Analytics untuk memantau pesanan layanan telekomunikasi.",

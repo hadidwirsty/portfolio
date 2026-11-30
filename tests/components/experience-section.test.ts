@@ -38,7 +38,29 @@ test("the About projection preserves experience and uses only public related-pro
       relatedProjects,
       projects
         .filter(({ id }) => projectIds.includes(id))
-        .map(({ id, publicRef, name }) => ({ ref: publicRef ?? id, name }))
+        .map(({ id, publicRef, name, shortDescription, role, highlights }) => ({
+          ref: publicRef ?? id,
+          name,
+          context: shortDescription,
+          contribution: role,
+          highlights,
+        }))
     )
+  }
+})
+
+test("Telkomsigma displays all ten distinct initiatives and the IS-WARE outcome", () => {
+  const sigma = publicExperience.find(({ id }) => id === "sigma")
+  assert.ok(sigma)
+  assert.equal(sigma.relatedProjects.length, 10)
+  assert.equal(new Set(sigma.relatedProjects.map(({ ref }) => ref)).size, 10)
+  const proposalResult = sigma.relatedProjects
+    .find(({ ref }) => ref === "is-ware")
+    ?.highlights?.find(({ value }) => value === "#1")
+  assert.match(proposalResult?.label.id ?? "", /proposal tim.*rapat/)
+  assert.match(proposalResult?.label.en ?? "", /team.*reported in a meeting/)
+  for (const project of sigma.relatedProjects) {
+    assert.ok(project.context.id && project.context.en)
+    assert.ok(project.contribution.id && project.contribution.en)
   }
 })
