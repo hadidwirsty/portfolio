@@ -184,27 +184,65 @@ test("folder-bento-card separates moving reveal pocket from stationary bottom co
     "stationary content container must be anchored at bottom with z-20 wrapping title and description"
   )
 
-  // Solid backing layer must be positioned within the stationary container to prevent background image peek-through
+  // Unified surface: bottom typography container must be transparent without a separate backing box or duplicate GradientMotionBackground
+  assert.doesNotMatch(
+    source,
+    /z-20[\s\S]*?(folder-bento-surface|bg-card|-z-10)[\s\S]*?\{title\}/,
+    "stationary typography overlay must NOT render a separate background box that creates a horizontal seam"
+  )
+
+  const gradientMatches = source.match(/<GradientMotionBackground\b/g) ?? []
+  assert.strictEqual(
+    gradientMatches.length,
+    1,
+    "must render exactly one unified GradientMotionBackground on the folder pocket"
+  )
+
   assert.match(
     source,
-    /z-20[\s\S]*?<div className=["'][^"']*?absolute inset-0 -z-10 bg-card[^"']*?["']\s*\/>[\s\S]*?\{title\}/,
-    "stationary content layer must contain a solid bg-card backing layer behind title"
+    /<motion\.div[\s\S]*?-bottom-4[\s\S]*?h-79[\s\S]*?sm:h-89/,
+    "moving pocket must include -bottom-4 bleed and compensated height (h-79 sm:h-89) to prevent spring overshoot gaps"
   )
 })
 
 test("folder-bento-card visual refinement: removes inner border, enlarges project number, and removes circular arrow wrapper", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
-  // 1. Inner card border removed (only outer article border remains)
+  // 1. Inner card border removed (only outer article border remains) & matches Project Timeline surface + GradientMotionBackground
   assert.match(
     source,
-    /<div className=["']relative size-full overflow-hidden rounded-3xl bg-card/,
-    "inner card must not have secondary border or shadow-xs"
+    /<article[\s\S]*?bg-card\/8[\s\S]*?backdrop-blur-\[10px\][\s\S]*?<FeaturePanelBackground/,
+    "outer frame must align with Project Timeline feature-panel surface tokens and FeaturePanelBackground"
+  )
+  assert.match(
+    source,
+    /GradientMotionBackground/,
+    "folder pocket must render GradientMotionBackground to match Project Timeline palette"
+  )
+  assert.match(
+    source,
+    /<div className=["']relative size-full overflow-hidden rounded-3xl bg-neutral-950["']>/,
+    "inner card must clip inner layers cleanly without secondary border, shadow-xs, or unused folder-bento-surface"
   )
   assert.doesNotMatch(
     source,
     /relative size-full overflow-hidden rounded-3xl[^"']*?border/,
     "inner card must NOT declare border utility"
+  )
+
+  const globalsCss = fs.readFileSync(
+    path.resolve(process.cwd(), "app/globals.css"),
+    "utf-8"
+  )
+  assert.match(
+    globalsCss,
+    /\.folder-bento-fill\s*\{/,
+    "globals.css must define .folder-bento-fill for the unified SVG pocket base"
+  )
+  assert.doesNotMatch(
+    globalsCss,
+    /\.folder-bento-surface\s*\{/,
+    "globals.css must not leave unused .folder-bento-surface dead CSS"
   )
 
   // 2. Oversized responsive project number (starting from 60px/64px on mobile up to 96px on desktop)

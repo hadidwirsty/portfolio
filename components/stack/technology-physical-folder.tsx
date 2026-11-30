@@ -10,19 +10,19 @@ import {
   scatterSessionAfterReveal,
   stickerHalfExtent,
   tooltipBridgeHeight,
-  type StickerArea,
 } from "@/components/stack/controlled-scatter"
+import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { GradientMotionBackground } from "@/components/ui/gradient-motion-background"
 import { useLanguage } from "@/lib/language-context"
-import {
-  getTechStickerAsset,
-  type TechStickerAssetInfo,
-} from "@/lib/tech-stack-sticker-assets"
+import { getTechStickerAsset } from "@/lib/tech-stack-sticker-assets"
+import { cn } from "@/lib/utils"
+
+import type { StickerArea } from "@/components/stack/controlled-scatter"
 import type {
   PublicTechCategory,
   PublicTechItem,
 } from "@/lib/public-tech-stack"
-import { cn } from "@/lib/utils"
+import type { TechStickerAssetInfo } from "@/lib/tech-stack-sticker-assets"
 
 export interface TechnologyPhysicalFolderProps {
   category: PublicTechCategory
@@ -452,6 +452,9 @@ export function TechnologyPhysicalFolder({
   className,
 }: TechnologyPhysicalFolderProps) {
   const { lang } = useLanguage()
+  const folderId = React.useId()
+  const backClipId = `${folderId}-back-clip`
+  const frontClipId = `${folderId}-front-clip`
   const shouldReduceMotion = React.useSyncExternalStore(
     subscribeToReducedMotion,
     () => window.matchMedia(reducedMotionQuery).matches,
@@ -568,12 +571,6 @@ export function TechnologyPhysicalFolder({
     event.buttons === 0 &&
     window.matchMedia("(any-hover: hover)").matches
 
-  // Seed variation: Category 01 uses exact canonical seed 42, others offset deterministically
-  const folderSeed =
-    category.id === "frontend-development"
-      ? 42
-      : 42 + (parseInt(category.index, 10) || 1) * 7
-
   return (
     <article
       onPointerEnter={(event) => {
@@ -642,36 +639,35 @@ export function TechnologyPhysicalFolder({
         )}
       >
         {/* =========================================================
-            1A. BACK FOLDER LAYER (Silhouette-Masked GradientMotionBackground)
+            1A. BACK FOLDER LAYER (Silhouette-Masked FeaturePanelBackground)
             ========================================================= */}
         <div className="absolute inset-0 size-full overflow-hidden rounded-b-3xl">
-          {/* Reusable SVG Definition for Folder Silhouette Clipping */}
+          {/* Base folder silhouette fill + clipPath definition */}
           <svg
-            className="absolute size-0 overflow-hidden"
+            className="pointer-events-none absolute inset-0 size-full overflow-visible"
+            viewBox="0 0 360 280"
+            preserveAspectRatio="none"
             aria-hidden="true"
             focusable="false"
           >
             <defs>
-              <clipPath
-                id={`folder-back-clip-${category.id}`}
-                clipPathUnits="objectBoundingBox"
-              >
+              <clipPath id={backClipId} clipPathUnits="objectBoundingBox">
                 <path d="M 0 0.11429 C 0 0.05 0.03889 0 0.08889 0 L 0.38889 0 C 0.43889 0 0.46667 0.06429 0.51667 0.06429 L 0.91111 0.06429 C 0.96111 0.06429 1 0.11429 1 0.17857 L 1 1 L 0 1 Z" />
               </clipPath>
             </defs>
+            <path
+              d="M 0 32 C 0 14, 14 0, 32 0 L 140 0 C 158 0, 168 18, 186 18 L 328 18 C 346 18, 360 32, 360 50 L 360 280 L 0 280 Z"
+              className="folder-bento-fill transition-colors duration-300"
+            />
           </svg>
 
-          {/* Masked GradientMotionBackground conforming strictly to folder silhouette */}
+          {/* Masked FeaturePanelBackground conforming strictly to folder silhouette */}
           <div
             className="absolute inset-0 size-full"
-            style={{ clipPath: `url(#folder-back-clip-${category.id})` }}
+            style={{ clipPath: `url(#${backClipId})` }}
+            aria-hidden="true"
           >
-            <GradientMotionBackground
-              seed={folderSeed}
-              speed={28}
-              blurAmount={45}
-              className="size-full rounded-none motion-reduce:transition-none"
-            />
+            <FeaturePanelBackground className="z-0 size-full rounded-none group-hover:opacity-25 motion-reduce:transition-none" />
           </div>
 
           {/* Back folder SVG contour stroke for design system border compliance */}
@@ -702,12 +698,12 @@ export function TechnologyPhysicalFolder({
           <div
             ref={labelSizer}
             aria-hidden="true"
-            className="pointer-events-none invisible absolute inset-x-[6px] bottom-0 grid"
+            className="pointer-events-none invisible absolute inset-x-1.5 bottom-0 grid"
           >
             {category.techs.map((tech) => (
               <span
                 key={tech.id}
-                className="col-start-1 row-start-1 max-w-full justify-self-center sticker-tooltip text-center [overflow-wrap:anywhere]"
+                className="col-start-1 row-start-1 max-w-full justify-self-center sticker-tooltip text-center wrap-anywhere"
               >
                 {tech.name}
               </span>
@@ -798,7 +794,7 @@ export function TechnologyPhysicalFolder({
         </div>
 
         {/* =========================================================
-            1C. FRONT POCKET LAYER (SVG Tab Silhouette & Shadows)
+            1C. FRONT POCKET LAYER (Unified Surface + GradientMotionBackground)
             ========================================================= */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 overflow-hidden rounded-b-3xl">
           <svg
@@ -808,78 +804,26 @@ export function TechnologyPhysicalFolder({
             aria-hidden="true"
           >
             <defs>
-              <linearGradient
-                id={`folder-front-grad-dark-${category.id}`}
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#2c2c34" />
-                <stop offset="100%" stopColor="#1e1e23" />
-              </linearGradient>
-              <linearGradient
-                id={`folder-front-grad-light-${category.id}`}
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="1"
-              >
-                <stop offset="0%" stopColor="#e8e8ee" />
-                <stop offset="100%" stopColor="#d8d8e2" />
-              </linearGradient>
-              <filter
-                id={`pocket-depth-shadow-dark-${category.id}`}
-                x="-5%"
-                y="-10%"
-                width="110%"
-                height="120%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="-4"
-                  stdDeviation="5"
-                  floodOpacity="0.30"
-                  floodColor="#000"
-                />
-              </filter>
-              <filter
-                id={`pocket-depth-shadow-light-${category.id}`}
-                x="-5%"
-                y="-10%"
-                width="110%"
-                height="120%"
-              >
-                <feDropShadow
-                  dx="0"
-                  dy="-3"
-                  stdDeviation="4"
-                  floodOpacity="0.08"
-                  floodColor="#000"
-                />
-              </filter>
+              <clipPath id={frontClipId} clipPathUnits="objectBoundingBox">
+                <path d="M 0 0.15556 L 0.36111 0.15556 C 0.41667 0.15556, 0.44444 0.05556, 0.5 0.05556 L 0.93333 0.05556 C 0.97222 0.05556, 1 0.11111, 1 0.18889 L 1 1 L 0 1 Z" />
+              </clipPath>
             </defs>
-            {/* Light Mode Front Pocket Path */}
             <path
               d="M 0 28 L 130 28 C 150 28, 160 10, 180 10 L 336 10 C 350 10, 360 20, 360 34 L 360 180 L 0 180 Z"
-              fill={`url(#folder-front-grad-light-${category.id})`}
-              className="stroke-border/50 transition-colors duration-200 group-hover:stroke-border motion-reduce:transition-none dark:hidden"
-              style={{
-                filter: `url(#pocket-depth-shadow-light-${category.id})`,
-              }}
-              strokeWidth="1.2"
-            />
-            {/* Dark Mode Front Pocket Path */}
-            <path
-              d="M 0 28 L 130 28 C 150 28, 160 10, 180 10 L 336 10 C 350 10, 360 20, 360 34 L 360 180 L 0 180 Z"
-              fill={`url(#folder-front-grad-dark-${category.id})`}
-              className="hidden stroke-border/50 transition-colors duration-200 group-hover:stroke-border motion-reduce:transition-none dark:block"
-              style={{
-                filter: `url(#pocket-depth-shadow-dark-${category.id})`,
-              }}
+              className="folder-bento-fill tech-folder-front stroke-border/50 transition-colors duration-200 group-hover:stroke-border motion-reduce:transition-none"
               strokeWidth="1.2"
             />
           </svg>
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{ clipPath: `url(#${frontClipId})` }}
+            aria-hidden="true"
+          >
+            <GradientMotionBackground
+              seed={77}
+              className="bg-transparent duration-500 group-hover:opacity-25 motion-reduce:transition-none dark:bg-transparent"
+            />
+          </div>
         </div>
 
         {/* =========================================================
@@ -926,7 +870,7 @@ export function TechnologyPhysicalFolder({
                     onPointerLeave={() => updateLabel({ type: "leave" })}
                   >
                     <span
-                      className="pointer-events-auto block w-max sticker-tooltip text-center [overflow-wrap:anywhere]"
+                      className="pointer-events-auto block w-max sticker-tooltip text-center wrap-anywhere"
                       style={{
                         maxWidth: Math.max(1, area.width - 12),
                         translate: `clamp(${-leftSpace}px, -50%, calc(${rightSpace}px - 100%)) -100%`,

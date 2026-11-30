@@ -740,3 +740,42 @@ test("credential actions are conditional native links in certificate details", (
     assert.ok(html.includes(`aria-label="${label}: ${title} (${tabHint})"`))
   }
 })
+
+test("certification folders integrate FeaturePanelBackground and GradientMotionBackground with unified .folder-bento-fill surface", () => {
+  const folder = fs.readFileSync(
+    path.resolve("components/stack/certification-folder.tsx"),
+    "utf-8"
+  )
+  const styles = fs.readFileSync(path.resolve("app/globals.css"), "utf-8")
+
+  assert.match(
+    folder,
+    /<FeaturePanelBackground/,
+    "certification folder back plate must integrate FeaturePanelBackground"
+  )
+  assert.match(
+    folder,
+    /<GradientMotionBackground/,
+    "certification folder front pocket must integrate GradientMotionBackground"
+  )
+  assert.match(
+    folder,
+    /clipPathUnits=["']objectBoundingBox["']/,
+    "certification folder must clip ambient backgrounds to SVG folder silhouettes"
+  )
+  assert.match(
+    folder,
+    /folder-bento-fill/,
+    "certification folder SVG paths must use unified .folder-bento-fill token"
+  )
+  assert.doesNotMatch(
+    folder,
+    /certificate-(front|back)-(start|end)/,
+    "certification folder must not use legacy hardcoded gradient stop classes"
+  )
+  assert.doesNotMatch(
+    styles,
+    /\.certificate-(front|back)-(start|end)\s*\{/,
+    "globals.css must not leave unused legacy certificate gradient stop rules"
+  )
+})

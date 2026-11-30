@@ -3,6 +3,8 @@
 import * as React from "react"
 
 import { CertificateSticker } from "@/components/stack/certificate-sticker"
+import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
+import { GradientMotionBackground } from "@/components/ui/gradient-motion-background"
 import { LetterRoll } from "@/components/ui/letter-roll"
 import { getFeaturedCertificatesByIssuer } from "@/lib/certifications-data"
 import { useLanguage } from "@/lib/language-context"
@@ -73,7 +75,7 @@ export function CertificationFolder({
       onKeyDown={handleKeyDown}
       data-open={isOpen}
       className={cn(
-        "certificate-folder @container relative isolate",
+        "certificate-folder group @container relative isolate",
         className
       )}
     >
@@ -97,17 +99,29 @@ export function CertificationFolder({
               preserveAspectRatio="none"
             >
               <defs>
-                <linearGradient id={contentId + "-front"} x2="0" y2="1">
-                  <stop className="certificate-front-start" />
-                  <stop offset="100%" className="certificate-front-end" />
-                </linearGradient>
+                <clipPath
+                  id={contentId + "-front-clip"}
+                  clipPathUnits="objectBoundingBox"
+                >
+                  <path d="M 0 0.15556 L 0.36111 0.15556 C 0.41667 0.15556 0.44444 0.05556 0.5 0.05556 L 0.93333 0.05556 C 0.97222 0.05556 1 0.11111 1 0.18889 L 1 1 L 0 1 Z" />
+                </clipPath>
               </defs>
               <path
                 d="M 0 28 L 130 28 C 150 28 160 10 180 10 L 336 10 C 350 10 360 20 360 34 L 360 180 L 0 180 Z"
-                fill={`url(#${contentId}-front)`}
+                className="folder-bento-fill transition-colors duration-300"
                 vectorEffect="non-scaling-stroke"
               />
             </svg>
+            <div
+              className="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-b-[inherit]"
+              style={{ clipPath: `url(#${contentId}-front-clip)` }}
+              aria-hidden="true"
+            >
+              <GradientMotionBackground
+                seed={77}
+                className="bg-transparent duration-500 group-hover:opacity-25 motion-reduce:transition-none dark:bg-transparent"
+              />
+            </div>
             <LetterRoll
               text={issuer.name}
               hoverTarget="parent"
@@ -137,17 +151,26 @@ export function CertificationFolder({
             preserveAspectRatio="none"
           >
             <defs>
-              <linearGradient id={contentId + "-back"} x2="0" y2="1">
-                <stop className="certificate-back-start" />
-                <stop offset="100%" className="certificate-back-end" />
-              </linearGradient>
+              <clipPath
+                id={contentId + "-back-clip"}
+                clipPathUnits="objectBoundingBox"
+              >
+                <path d="M 0 0.26667 C 0 0.11667 0.03889 0 0.08889 0 L 0.38889 0 C 0.43889 0 0.46667 0.15 0.51667 0.15 L 0.91111 0.15 C 0.96111 0.15 1 0.26667 1 0.41667 L 1 1 L 0 1 Z" />
+              </clipPath>
             </defs>
             <path
               d="M 0 32 C 0 14 14 0 32 0 L 140 0 C 158 0 168 18 186 18 L 328 18 C 346 18 360 32 360 50 L 360 120 L 0 120 Z"
-              fill={`url(#${contentId}-back)`}
+              className="folder-bento-fill transition-colors duration-300"
               vectorEffect="non-scaling-stroke"
             />
           </svg>
+          <div
+            className="certificate-folder-back-ambient pointer-events-none absolute inset-x-0 bottom-0 w-full overflow-hidden"
+            style={{ clipPath: `url(#${contentId}-back-clip)` }}
+            aria-hidden="true"
+          >
+            <FeaturePanelBackground className="z-0 group-hover:opacity-25 motion-reduce:transition-none" />
+          </div>
           <ul className="certificate-sheets">
             {featuredCerts.map((cert) => (
               <li key={cert.id}>
