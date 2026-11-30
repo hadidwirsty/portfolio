@@ -221,7 +221,7 @@ export function CertificationArchive({ className }: CertificationArchiveProps) {
               </span>
             </div>
 
-            <ul className="certificate-archive-list grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="certificate-archive-list certificate-paper-layout grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {filteredCertificates.map((cert) => (
                 <li key={cert.id} className="min-w-0">
                   <CertificateSticker certificate={cert} />
@@ -245,7 +245,7 @@ export function CertificationArchive({ className }: CertificationArchiveProps) {
               </p>
             </div>
 
-            <ul className="certificate-archive-list grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="certificate-archive-list certificate-paper-layout grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {OTHER_CREDENTIALS.map((cred) => (
                 <li key={cred.id} className="min-w-0">
                   <CertificateSticker certificate={cred} />

@@ -597,10 +597,7 @@ test("certificate entries share a modal with initial and trigger focus", () => {
   )
   assert.match(detail, /<DialogTitle\s+ref=\{titleRef\}\s+tabIndex=\{-1\}/)
   assert.match(detail, /<DialogClose\b/)
-  assert.match(
-    detail,
-    /<DialogContent[^>]+className="[^"]*border-0 bg-transparent/
-  )
+  assert.match(detail, /<DialogContent[^>]+variant="floating"/)
   assert.match(
     detail,
     /<\/DialogHeader>\s*<CertificatePaper certificate=\{certificate\}\s*\/>[\s\S]*?<dl[\s\S]*?<CertificateCredentialLink/

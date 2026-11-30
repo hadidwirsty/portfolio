@@ -9,7 +9,7 @@ function SectionHeading({
   title,
   className,
 }: {
-  index: string
+  index?: string
   title: Bi
   className?: string
 }) {
@@ -17,9 +17,11 @@ function SectionHeading({
 
   return (
     <div className={cn("mb-10 flex items-baseline gap-3 sm:mb-14", className)}>
-      <span className="font-mono text-xs text-amber-600 dark:text-amber-400">
-        {index}
-      </span>
+      {index && (
+        <span className="font-mono text-xs text-amber-600 dark:text-amber-400">
+          {index}
+        </span>
+      )}
       <h2 className="font-heading text-2xl font-medium tracking-tight sm:text-3xl">
         {label}
       </h2>

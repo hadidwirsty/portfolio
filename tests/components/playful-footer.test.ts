@@ -139,8 +139,8 @@ test("playful-footer implements responsive layout adjustments and LetterRoll int
   // Item 1: Avatar rendered directly without circular wrapper
   assert.match(
     source,
-    /pixel-art-avatar-chibi-suit-portrait\.png[\s\S]*?size-12[\s\S]*?sm:size-14/,
-    "Avatar must be rendered directly without circular container with size-12 sm:size-14"
+    /<AvatarGreeting\s+src=\{profile\.avatar\}\s+className="size-12 sm:size-14"/,
+    "Footer must use the shared avatar greeting with its responsive sizes"
   )
   assert.strictEqual(
     source.includes(

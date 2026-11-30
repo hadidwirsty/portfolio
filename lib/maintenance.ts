@@ -16,7 +16,7 @@
  *      sehingga proses perombakan desain tidak terganggu.
  */
 
-export const HIDDEN_PATHS = ["/about"] as const
+export const HIDDEN_PATHS: readonly string[] = []
 
 export type HiddenPath = (typeof HIDDEN_PATHS)[number]
 

@@ -12,14 +12,7 @@ import {
 } from "framer-motion"
 import { ArrowUp, Check, Copy, MapPin, Clock, Mail } from "lucide-react"
 
-import { profile, nav, ui, subpages } from "@/lib/cv-data"
-import { useT, useLanguage } from "@/lib/language-context"
-import { copyTextToClipboard } from "@/lib/clipboard"
-import {
-  computeNudgeOffset,
-  DEFAULT_NUDGE_CONFIG,
-  type Point,
-} from "@/lib/nudge-physics"
+import { AvatarGreeting } from "@/components/ui/avatar-greeting"
 import { Button } from "@/components/ui/button"
 import { GradientMotionBackground } from "@/components/ui/gradient-motion-background"
 import { LetterRoll } from "@/components/ui/letter-roll"
@@ -31,6 +24,14 @@ import {
   StravaIcon,
   YoutubeIcon,
 } from "@/components/icons"
+import { copyTextToClipboard } from "@/lib/clipboard"
+import { profile, nav, ui, subpages } from "@/lib/cv-data"
+import { useT, useLanguage } from "@/lib/language-context"
+import {
+  computeNudgeOffset,
+  DEFAULT_NUDGE_CONFIG,
+  type Point,
+} from "@/lib/nudge-physics"
 
 const HADIDWIRSTY_EM_WIDTH = 6.169
 
@@ -383,25 +384,10 @@ export function PlayfulFooter() {
           {/* Left: Profile, Tagline, Location & Live Time */}
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3">
-              <div className="group/avatar relative flex shrink-0 cursor-default items-center justify-center">
-                <Image
-                  src="/images/pixel-art-avatar-chibi-suit-portrait.png"
-                  alt={profile.name}
-                  width={80}
-                  height={80}
-                  unoptimized
-                  className="size-12 shrink-0 object-contain transition-transform duration-200 [image-rendering:pixelated] group-hover/avatar:scale-105 sm:size-14"
-                />
-                <div
-                  role="tooltip"
-                  className="pointer-events-none absolute -top-8 left-1/2 z-50 -translate-x-1/2 sticker-tooltip whitespace-nowrap opacity-0 transition-all duration-150 group-hover/avatar:opacity-100"
-                >
-                  <span>{lang === "id" ? "Halo" : "Hi"}</span>{" "}
-                  <span className="animate-wave-hand inline-block select-none">
-                    👋
-                  </span>
-                </div>
-              </div>
+              <AvatarGreeting
+                src={profile.avatar}
+                className="size-12 sm:size-14"
+              />
               <div className="flex flex-col">
                 <span className="font-pixel text-base font-bold text-foreground">
                   Hadidwirsty
