@@ -112,6 +112,16 @@ export const ui = {
   showAllCerts: bi("Tampilkan Semua Sertifikasi", "Show All Certifications"),
   showLessCerts: bi("Tampilkan Lebih Sedikit", "Show Less"),
   viewProject: bi("Lihat Detail", "View Details"),
+  experienceDialog: {
+    viewDetails: bi("Lihat detail", "View details"),
+    close: bi("Tutup", "Close"),
+    initiativesAndContributions: bi(
+      "Inisiatif dan kontribusi",
+      "Initiatives and contributions"
+    ),
+    contributions: bi("Kontribusi", "Contributions"),
+    viewInPortfolio: bi("Lihat di Portofolio", "View in Portfolio"),
+  },
   role: bi("Peran", "Role"),
   techStack: bi("Teknologi", "Tech Stack"),
   organization: bi("Organisasi", "Organizations"),

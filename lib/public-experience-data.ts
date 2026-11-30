@@ -8,11 +8,18 @@ export const publicExperience = experience.map((entry) => ({
   period: entry.period,
   location: entry.location,
   employmentType: entry.employmentType,
+  overview: entry.overview,
   summary: entry.summary,
   points: entry.points,
   relatedProjects: projects
     .filter(({ id }) => entry.projectIds.includes(id))
-    .map(({ id, name }) => ({ ref: getPublicProjectRef(id), name })),
+    .map(({ id, name, shortDescription, role, highlights }) => ({
+      ref: getPublicProjectRef(id),
+      name,
+      context: shortDescription,
+      contribution: role,
+      highlights,
+    })),
 }))
 
 export type PublicExperienceEntry = (typeof publicExperience)[number]
