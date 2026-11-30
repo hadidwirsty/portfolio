@@ -1,3 +1,5 @@
+import * as React from "react"
+
 import { GradientMotionBackground } from "@/components/ui/gradient-motion-background"
 import { cn } from "@/lib/utils"
 

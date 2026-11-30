@@ -455,16 +455,26 @@ test("technology physical folder component implements unified silhouette, masked
     /DEDICATED TOOLTIP OVERLAY[\s\S]*?z-40/,
     "must render dedicated tooltip overlay at z-40 above pocket"
   )
-  // Dual-path theme-aware front pocket: dark mode MUST be dark, light mode MUST be light
+  // Unified FeaturePanelBackground + GradientMotionBackground surface using .folder-bento-fill
   assert.match(
     source,
-    /fill=\{`url\(#folder-front-grad-light-\$\{category\.id\}\)`\}[\s\S]*?dark:hidden/,
-    "light mode pocket path must use light gradient and dark:hidden"
+    /<FeaturePanelBackground/,
+    "back folder layer must integrate FeaturePanelBackground"
   )
   assert.match(
     source,
-    /fill=\{`url\(#folder-front-grad-dark-\$\{category\.id\}\)`\}[\s\S]*?hidden[\s\S]*?dark:block/,
-    "dark mode pocket path must use dark gradient and hidden dark:block"
+    /const folderId = React\.useId\(\)[\s\S]*?<clipPath id=\{frontClipId\}[\s\S]*?url\(#\$\{frontClipId\}\)[\s\S]*?<GradientMotionBackground/,
+    "front pocket must clip GradientMotionBackground with a useId-scoped clipPath"
+  )
+  assert.match(
+    source,
+    /folder-bento-fill tech-folder-front/,
+    "front pocket must use a single path with .folder-bento-fill and .tech-folder-front"
+  )
+  assert.doesNotMatch(
+    source,
+    /folder-front-grad-(light|dark)|pocket-depth-shadow-(light|dark)/,
+    "front pocket must not use legacy hardcoded linear gradients or duplicated SVG shadow filters"
   )
 
   // Optical size normalization for fallback emblems
@@ -1346,23 +1356,64 @@ test("rendered subtitle tokens meet 4.5:1 across both opaque pocket gradients", 
             : ((channel + 0.055) / 1.055) ** 2.4)
       )
     }, 0)
-  const gradients = [
-    ...html.matchAll(
-      /<linearGradient id="folder-front-grad-(dark|light)-[^"]*"[^>]*>(.*?)<\/linearGradient>/g
-    ),
-  ]
-  assert.equal(gradients.length, 2)
-  for (const [, theme, svg] of gradients) {
+  const globalsCss = fs.readFileSync(
+    path.resolve(process.cwd(), "app/globals.css"),
+    "utf-8"
+  )
+  const mixMatch = globalsCss.match(
+    /\.folder-bento-fill\s*\{[^}]*color-mix\(\s*in oklab,\s*var\(--card\)\s*([\d.]+)%,\s*var\(--background\)\s*\)/
+  )
+  assert.ok(
+    mixMatch,
+    "globals.css must define .folder-bento-fill via oklab color-mix"
+  )
+  const cardWeight = Number(mixMatch[1]) / 100
+
+  const parseOklch = (block: string, token: string) => {
+    const match = block.match(
+      new RegExp(`${token}:\\s*oklch\\(([\\d.]+)\\s+([\\d.]+)\\s+([\\d.]+)\\)`)
+    )
+    assert.ok(match, `missing ${token} oklch token in globals.css`)
+    const l = Number(match[1])
+    const c = Number(match[2])
+    const rad = (Number(match[3]) * Math.PI) / 180
+    return { l, a: c * Math.cos(rad), b: c * Math.sin(rad) }
+  }
+
+  const oklabLuminance = (l: number, a: number, b: number) => {
+    const l_ = l + 0.3963377774 * a + 0.2158037573 * b
+    const m_ = l - 0.1055613458 * a - 0.0638541728 * b
+    const s_ = l - 0.0894841775 * a - 1.291485548 * b
+    const lc = l_ ** 3
+    const mc = m_ ** 3
+    const sc = s_ ** 3
+    const clamp = (v: number) => Math.min(1, Math.max(0, v))
+    const r = clamp(4.0767416621 * lc - 3.3077115913 * mc + 0.2309699292 * sc)
+    const g = clamp(-1.2684380046 * lc + 2.6097574011 * mc - 0.3413193965 * sc)
+    const bl = clamp(-0.0041960863 * lc - 0.7034186147 * mc + 1.707614701 * sc)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl
+  }
+
+  const rootBlock = globalsCss.match(/:root\s*\{([^}]*)\}/)?.[1] ?? ""
+  const darkBlock = globalsCss.match(/\.dark\s*\{([^}]*)\}/)?.[1] ?? ""
+  assert.ok(rootBlock && darkBlock)
+
+  assert.match(html, /class="[^"]*folder-bento-fill/)
+  assert.doesNotMatch(html, /folder-front-grad-(dark|light)/)
+  for (const [theme, block] of [
+    ["light", rootBlock],
+    ["dark", darkBlock],
+  ] as const) {
+    const card = parseOklch(block, "--card")
+    const bg = parseOklch(block, "--background")
+    const mixL = card.l * cardWeight + bg.l * (1 - cardWeight)
+    const mixA = card.a * cardWeight + bg.a * (1 - cardWeight)
+    const mixB = card.b * cardWeight + bg.b * (1 - cardWeight)
     const text = luminance(colors[theme === "light" ? 1 : 2])
-    const stops = [...svg.matchAll(/stop-color="(#[a-f0-9]{6})"/g)]
-    assert.equal(stops.length, 2)
-    for (const [, color] of stops) {
-      const background = luminance(color)
-      const ratio =
-        (Math.max(text, background) + 0.05) /
-        (Math.min(text, background) + 0.05)
-      assert.ok(ratio >= 4.5, `${theme} ${color}: ${ratio}`)
-    }
+    const background = oklabLuminance(mixL, mixA, mixB)
+    const ratio =
+      (Math.max(text, background) + 0.05) / (Math.min(text, background) + 0.05)
+    assert.ok(ratio >= 4.5, `${theme} contrast ratio: ${ratio.toFixed(2)}`)
   }
 })
 

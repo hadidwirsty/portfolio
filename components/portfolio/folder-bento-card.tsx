@@ -5,10 +5,13 @@ import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import { ArrowUpRight } from "lucide-react"
 
-import type { PublicProjectCard } from "@/lib/public-portfolio-data"
+import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
+import { GradientMotionBackground } from "@/components/ui/gradient-motion-background"
 import { useLanguage } from "@/lib/language-context"
 import { getProjectFragment } from "@/lib/skills-portfolio-navigation"
 import { cn } from "@/lib/utils"
+
+import type { PublicProjectCard } from "@/lib/public-portfolio-data"
 
 export interface FolderBentoCardProps {
   project: PublicProjectCard
@@ -30,6 +33,7 @@ export function FolderBentoCard({
   className,
 }: FolderBentoCardProps) {
   const { lang } = useLanguage()
+  const pocketClipId = React.useId()
   const shouldReduceMotion = useReducedMotion() ?? false
   const [isHovered, setIsHovered] = React.useState(false)
   const [isFocused, setIsFocused] = React.useState(false)
@@ -120,16 +124,18 @@ export function FolderBentoCard({
       onFocus={handleFocus}
       onBlur={handleBlur}
       className={cn(
-        "group relative flex h-115 w-full scroll-mt-20 flex-col overflow-hidden rounded-4xl p-2.5 sm:h-120 sm:scroll-mt-24 sm:p-3 lg:h-125 lg:p-3.5",
-        "border border-border/50 bg-zinc-100/90 text-left select-none dark:bg-zinc-900/80",
+        "group relative isolate flex h-115 w-full scroll-mt-20 flex-col overflow-hidden rounded-4xl p-2.5 sm:h-120 sm:scroll-mt-24 sm:p-3 lg:h-125 lg:p-3.5",
+        "border border-border/50 bg-card/8 text-left backdrop-blur-[10px] select-none",
         "shadow-xs transition-all duration-300",
-        "hover:border-border hover:shadow-xl",
+        "hover:border-border hover:bg-card/2 hover:shadow-xl",
         "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none",
         "cursor-pointer",
         className
       )}
     >
-      <div className="relative size-full overflow-hidden rounded-3xl bg-card">
+      <FeaturePanelBackground className="group-hover:opacity-25 motion-reduce:transition-none" />
+
+      <div className="relative size-full overflow-hidden rounded-3xl bg-neutral-950">
         <div className="absolute inset-0 size-full overflow-hidden bg-neutral-900">
           {resolvedCoverImage ? (
             <motion.div
@@ -185,7 +191,7 @@ export function FolderBentoCard({
             B. MOVING FOLDER REVEAL LAYER (Silhouette + Number + Arrow)
             ========================================================= */}
         <motion.div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-75 select-none sm:h-85"
+          className="pointer-events-none absolute inset-x-0 -bottom-4 h-79 select-none sm:h-89"
           animate={{
             y: isLifted ? 52 : 0,
           }}
@@ -203,11 +209,27 @@ export function FolderBentoCard({
             preserveAspectRatio="none"
             aria-hidden="true"
           >
+            <defs>
+              <clipPath id={pocketClipId} clipPathUnits="objectBoundingBox">
+                <path d="M 0 0 L 0.425 0 C 0.49 0, 0.495 0.0833, 0.56 0.0833 L 1 0.0833 L 1 1 L 0 1 Z" />
+              </clipPath>
+            </defs>
             <path
               d="M 0 0 L 170 0 C 196 0, 198 30, 224 30 L 400 30 L 400 360 L 0 360 Z"
-              className="fill-card transition-colors duration-300"
+              className="folder-bento-fill transition-colors duration-300"
             />
           </svg>
+
+          <div
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+            style={{ clipPath: `url(#${pocketClipId})` }}
+            aria-hidden="true"
+          >
+            <GradientMotionBackground
+              seed={77}
+              className="bg-transparent duration-500 group-hover:opacity-25 motion-reduce:transition-none dark:bg-transparent"
+            />
+          </div>
 
           <div className="relative z-10 flex items-start justify-between p-5 sm:p-6">
             <span className="font-mono text-6xl leading-none font-bold tracking-tight text-foreground select-none sm:text-7xl lg:text-8xl">
@@ -224,8 +246,6 @@ export function FolderBentoCard({
             C. STATIONARY CONTENT LAYER (Anchored to Bottom, Unmoving)
             ========================================================= */}
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex flex-col justify-end p-5 select-none sm:p-6">
-          <div className="absolute inset-0 -z-10 bg-card" />
-
           <div className="relative z-10 space-y-1 sm:space-y-1.5">
             <span className="font-mono text-[11px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-xs">
               {company}
