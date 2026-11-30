@@ -1,3 +1,5 @@
+import { profile, type Bi } from "./cv-data.ts"
+
 export type StickerType = "link" | "avatar" | "decorative"
 
 export interface StickerMetadata {
@@ -5,7 +7,7 @@ export interface StickerMetadata {
   type: StickerType
   name: string
   shape: string
-  href?: string
+  href?: string | Bi
   download?: boolean
 }
 
@@ -77,7 +79,7 @@ export const ALL_STICKERS: StickerMetadata[] = [
     type: "link",
     name: "Resume CV",
     shape: "document",
-    href: "/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf",
+    href: profile.cvFile,
     download: true,
   },
   {

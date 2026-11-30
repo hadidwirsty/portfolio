@@ -131,7 +131,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
   },
   {
     projectEntryId: "info-tender",
-    startMonth: "2025-05",
+    startMonth: "2025-01",
     endMonth: "2026-08",
     startYear: 2025,
     endYear: 2026,
@@ -195,7 +195,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
     endYear: 2026,
     yearBadge: "'26",
     techStack: ["Vue.js", "Nuxt 3", "TypeScript", "Tailwind CSS", "CSP"],
-    coverImage: "/images/portfolio/10-cis.png",
+    coverImage: "/images/portfolio/10-maintenance-operations.png",
   },
   {
     projectEntryId: "pis-mars",

@@ -46,8 +46,8 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       "Universitas Gadjah Mada (UGM)"
     ),
     summary: bi(
-      "Lulus dengan predikat Sangat Memuaskan (IPK 3,74/4,00). Menyelesaikan skripsi riset tentang pengamanan akses embed dashboard Metabase dengan enkripsi kriptografis JSON Web Token (JWT) pada purwarupa analitik Netmonk.",
-      "Graduated with honors (GPA 3.74/4.00). Completed undergraduate thesis on securing embedded Metabase dashboards using cryptographically signed JSON Web Tokens (JWT) for Netmonk Analytics."
+      "Lulus dengan predikat Sangat Memuaskan (IPK 3,74/4,00). Menyelesaikan skripsi tentang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan pada purwarupa analitik Netmonk yang menggunakan backend yang dikembangkan sendiri.",
+      "Graduated with honors (GPA 3.74/4.00). Completed an undergraduate thesis on securing embedded Metabase dashboards with signed JWTs in a Netmonk Analytics prototype with a self-developed backend."
     ),
     highlights: [
       bi("IPK 3,74 / 4,00 (S.Kom.)", "GPA 3.74 / 4.00 (B.Sc. in CS)"),
@@ -73,21 +73,17 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     ),
     institution: bi("Telkom Indonesia", "Telkom Indonesia"),
     summary: bi(
-      "Mengembangkan purwarupa aplikasi web analitik operasional telekomunikasi Netmonk Analytics menggunakan React, Tailwind CSS, Redux Toolkit, dan RTK Query untuk memantau progres pemenuhan pesanan di 7 divisi regional (TREG) dan lebih dari 40 wilayah telekomunikasi (Witel).",
-      "Developed the Netmonk Analytics web prototype using React, Tailwind CSS, Redux Toolkit, and RTK Query to monitor telecommunications order fulfillment across 7 regional divisions (TREG) and 40+ telecom areas (Witel)."
+      "Memelihara antarmuka monitoring Netmonk HI pada awal magang, lalu mulai mengembangkan Netmonk Analytics untuk memantau pesanan layanan telekomunikasi.",
+      "Maintained the Netmonk HI monitoring interface early in the internship, then began developing Netmonk Analytics to track telecom service orders."
     ),
     highlights: [
       bi(
-        "Pemantauan order fulfillment di 7 TREG & 40+ Witel",
-        "Order fulfillment monitoring across 7 TREG & 40+ Witel"
+        "Pemeliharaan antarmuka monitoring Netmonk HI",
+        "Netmonk HI monitoring interface maintenance"
       ),
       bi(
-        "Autentikasi dual-token & silent refresh via RTK Query",
-        "Dual-token authentication & silent refresh via RTK Query"
-      ),
-      bi(
-        "Arsitektur keamanan akses dasbor Metabase tertanam via token JWT",
-        "Secure access architecture for embedded Metabase dashboards via JWT"
+        "Pengembangan awal purwarupa Netmonk Analytics",
+        "Early development of the Netmonk Analytics prototype"
       ),
     ],
     labelPosition: "bottom",
@@ -141,16 +137,16 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     ),
     highlights: [
       bi(
-        "IMAPS BPJS Kesehatan (Angular 18 & Ant Design) siklus hidup aset tetap",
-        "IMAPS BPJS Kesehatan (Angular 18 & Ant Design) fixed asset lifecycle"
+        "IMAPS BPJS Kesehatan (Angular 18 & NG-ZORRO) siklus hidup aset tetap",
+        "IMAPS BPJS Kesehatan (Angular 18 & NG-ZORRO) fixed asset lifecycle"
       ),
       bi(
-        "IS-WARE Danareksa Group (Next.js 19) proposal teknis peringkat #1",
-        "IS-WARE Danareksa Group (Next.js 19) technical proposal rank #1"
+        "Frontend purwarupa IS-WARE untuk proposal PT KBI (Next.js 15, React 19)",
+        "IS-WARE prototype frontend for the PT KBI proposal (Next.js 15, React 19)"
       ),
       bi(
-        "WBS Telkomsigma (ISO 37002, deteksi magic bytes & ClamAV)",
-        "WBS Telkomsigma (ISO 37002, magic bytes detection & ClamAV)"
+        "WBS Telkomsigma (validasi tipe berkas dan integrasi ClamAV)",
+        "WBS Telkomsigma (file type validation and ClamAV integration)"
       ),
     ],
     labelPosition: "top",
@@ -169,17 +165,17 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       "Personal Project / Family Business & Tumbuhin"
     ),
     summary: bi(
-      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Membangun Pure Domain Engine untuk otomasi tarif 296 rute pabrik semen yang divalidasi oleh 297 pengujian Vitest.",
-      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Engineered a Pure Domain Engine automating rates across 296 cement routes validated by 297 Vitest tests."
+      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Membangun Pure Domain Engine untuk menghitung tarif angkutan berdasarkan 296 entri tarif rute pabrik.",
+      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Built a Pure Domain Engine to calculate freight rates using 296 factory-route tariff entries."
     ),
     highlights: [
       bi(
-        "297 pengujian otomatis Vitest untuk Pure Domain Engine (100% lulus)",
-        "297 automated Vitest tests for Pure Domain Engine (100% pass)"
+        "Pengujian otomatis Pure Domain Engine dengan Vitest",
+        "Automated testing of the Pure Domain Engine with Vitest"
       ),
       bi(
-        "Kalkulasi tarif angkutan otomatis lintas 296 rute pabrik nasional",
-        "Automated freight tariff calculation across 296 factory routes"
+        "Kalkulasi tarif angkutan otomatis berdasarkan katalog tarif rute",
+        "Automated freight calculations using the route tariff catalog"
       ),
       bi(
         "State management keranjang belanja & split payment di Tumbuhin Digital",

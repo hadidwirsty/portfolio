@@ -262,7 +262,6 @@ export const TECH_CATEGORIES: TechCategory[] = [
           "IS-WARE PoC",
           "WBS Internal",
           "HiBlow Fleet",
-          "Tumbuhin Digital",
         ],
       },
       {
@@ -295,7 +294,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
         id: "vitest",
         name: "Vitest",
         category: "testing-security",
-        verifiedIn: ["HiBlow Fleet (297 unit tests)"],
+        verifiedIn: ["HiBlow Fleet"],
       },
       {
         id: "jest",

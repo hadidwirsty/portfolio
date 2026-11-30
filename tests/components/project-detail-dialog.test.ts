@@ -116,12 +116,16 @@ test("project detail presents a keyboard-scrollable overview, contribution, high
   assert.match(source, /project\.tech\.map/)
 })
 
-test("HiBlow Fleet surfaces route and test counts, while project highlights remain optional", () => {
+test("HiBlow Fleet includes the route count and describes automated testing", () => {
+  const project = publicSelectedWorks.projectsByRef["hiblow-fleet"]
   assert.deepEqual(
-    publicSelectedWorks.projectsByRef["hiblow-fleet"].highlights?.map(
-      ({ value }) => value
-    ),
-    ["296", "297"]
+    project.highlights?.map(({ value }) => value),
+    ["296"]
+  )
+  assert.ok(
+    project.technicalDetails?.some(({ description }) =>
+      description.en.includes("automated testing with Vitest")
+    )
   )
   assert.equal(publicSelectedWorks.projectsByRef.imaps.highlights, undefined)
 })

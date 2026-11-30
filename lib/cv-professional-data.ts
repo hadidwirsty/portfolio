@@ -30,44 +30,44 @@ export const experience: ExperienceEntry[] = [
     ),
     points: [
       bi(
-        "IMAPS BPJS Kesehatan: Mengembangkan antarmuka manajemen siklus hidup aset tetap BPJS Kesehatan menggunakan Angular 18, TypeScript, dan Ant Design (NG-ZORRO) untuk digitalisasi inventarisasi dan akuntabilitas aset nasional; mengimplementasikan modul daftar aset, alur persetujuan bertingkat (approval asset multi-tab), usulan penghapusan, dan manajemen pengguna; serta mengintegrasikan REST API bertipe data terdefinisi dan proteksi header anti-clickjacking.",
-        "IMAPS BPJS Kesehatan: Developed frontend interfaces for the BPJS Kesehatan fixed asset lifecycle management application using Angular 18, TypeScript, and Ant Design (NG-ZORRO) to digitize nationwide asset inventory and audit accountability; implemented asset directories, multi-stage approval workflows (multi-tab approvals), disposal proposals, and user management; integrated type-safe REST APIs and anti-clickjacking security headers."
+        "IMAPS BPJS Kesehatan: Mengembangkan antarmuka inventaris dan persetujuan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan dengan Angular 18, TypeScript, NG-ZORRO, dan RxJS. Mengerjakan detail aset, filter satuan kerja, usulan penghapusan, serta layar manajemen pengguna dan peran. Mengintegrasikan REST API untuk alur pengajuan dan persetujuan serta mengonfigurasi header anti-clickjacking.",
+        "IMAPS BPJS Kesehatan: Built fixed-asset inventory and approval interfaces used across all BPJS Kesehatan branch offices with Angular 18, TypeScript, NG-ZORRO, and RxJS. Built asset details, organization-unit filters, disposal proposal screens, and user and role management screens. Integrated REST APIs for submissions and approvals and configured anti-clickjacking headers."
       ),
       bi(
-        "CART (Continuous Automated Red Teaming): Memelihara dan menyempurnakan antarmuka manajemen kerentanan dan intelijen ancaman siber (CART) untuk pemantauan postur keamanan aset digital korporat menggunakan Nuxt 3, Vue.js, TypeScript, dan Tailwind CSS; mengimplementasikan modul konfigurasi paket pengujian (packages), manajemen domain klien, serta modal template pemindaian; mengintegrasikan formulir validasi skema (Vee-Validate + Yup) dengan REST API dan manajemen state Pinia.",
-        "CART (Continuous Automated Red Teaming): Maintained and enhanced vulnerability management and cyber threat intelligence interfaces to monitor corporate attack surfaces using Nuxt 3, Vue.js, TypeScript, and Tailwind CSS; implemented security testing package configuration modules (packages), client domain management, and scan template modals; integrated schema-validated forms (Vee-Validate + Yup) with REST APIs and Pinia."
+        "CART (Continuous Automated Red Teaming): Memelihara antarmuka CART dengan Nuxt 3, Vue.js, TypeScript, dan Pinia. Menyempurnakan konfigurasi paket, pengelolaan domain klien, serta dialog tambah, detail, edit, dan hapus template pemindaian. Mengintegrasikan formulir dengan REST API dan validasi skema Vee-Validate serta Yup.",
+        "CART (Continuous Automated Red Teaming): Maintained CART interfaces using Nuxt 3, Vue.js, TypeScript, and Pinia. Improved package settings, client domain management, and dialogs to create, view, edit, and delete scan templates. Integrated forms with REST APIs and schema validation using Vee-Validate and Yup."
       ),
       bi(
-        "Info Tender (LPSE & SiRUP): Mengembangkan antarmuka aplikasi web intelijen pasar pengadaan barang dan jasa pemerintah menggunakan React 18, TypeScript, Vite, Tailwind CSS, dan Radix UI; mengimplementasikan dasbor analitik lelang (Recharts), katalog lelang LPSE dan rencana pengadaan SiRUP (TanStack Table), fitur komparasi data tender berdampingan, modul konfigurasi parameter scraping (kata kunci KBLI), serta pelacak durasi interaksi pengguna (dwell tracker) terintegrasi perutean.",
-        "Info Tender (LPSE & SiRUP): Developed government procurement market intelligence web application interfaces using React 18, TypeScript, Vite, Tailwind CSS, and Radix UI; implemented procurement analytics dashboards (Recharts), LPSE tender and SiRUP planning catalogs (TanStack Table), side-by-side tender comparisons, scraping parameter configuration modules (KBLI keywords), and route-integrated user dwell tracking."
+        "Info Tender (LPSE & SiRUP): Mengembangkan katalog tender LPSE pada 2025 dan menambahkan katalog SiRUP, dasbor Recharts, serta perbandingan berdampingan pada 2026. Mengintegrasikan pengaturan kata kunci dan kode KBLI dengan REST API serta pelacak durasi kunjungan berbasis rute.",
+        "Info Tender (LPSE & SiRUP): Developed the LPSE tender catalog in 2025 and added the SiRUP catalog, Recharts dashboards, and side-by-side comparisons in 2026. Integrated keyword and KBLI code settings with a REST API and built a route-based dwell tracker."
       ),
       bi(
-        "MONARA (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan antarmuka pemantauan operasional tiket layanan TI Service Desk siaga hari raya menggunakan Next.js (App Router), React 19, TypeScript, dan Tailwind CSS; mengimplementasikan dasbor tiket dengan pembaruan otomatis berkala (polling 30 detik), grafik analitik Recharts, master data shift kerja serta sekitar 40 unit penyedia layanan, formulir unggah bukti penanganan, dan validasi pergantian jadwal petugas.",
-        "MONARA (Christmas, New Year & Ramadan Monitoring): Developed IT service ticket monitoring web interfaces for holiday operations using Next.js (App Router), React 19, TypeScript, and Tailwind CSS; implemented ticket monitoring dashboards with automated polling (30-second intervals), Recharts analytics, shift schedules and master data for approximately 40 service-provider units, resolution evidence upload forms, and shift handover validation."
+        "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan fitur dasbor tiket dengan Recharts dan modul data master penyedia, kategori, serta shift untuk memantau sekitar 40 penyedia layanan selama periode siaga hari raya menggunakan Next.js (App Router) dan React 19. Menambahkan unggah bukti penanganan dan validasi jadwal shift. Dasbor memperbarui data setiap 30 detik.",
+        "MONARA 2.0 (Christmas, New Year & Ramadan Monitoring): Developed ticket dashboard features with Recharts and master data screens for providers, categories, and shifts used to monitor around 40 service providers during holiday standby operations using Next.js (App Router) and React 19. Added evidence uploads and shift schedule validation. The dashboard refreshes data every 30 seconds."
       ),
       bi(
-        "Alisa 2.0 (Smart Contracting): Mengembangkan modul Smart Contracting dan Host Shell dengan arsitektur micro-frontend (Module Federation) pada sisi frontend untuk sistem manajemen kontrak enterprise Infomedia Nusantara menggunakan Vite, React 19, Ant Design 5, dan Tailwind CSS; mengimplementasikan alur peninjauan pesanan legal, konfigurasi tahapan kontrak, form builder berbasis seret-dan-lepas (drag-and-drop), pratinjau dokumen PDF sisi klien (@react-pdf/renderer), dan perutean terfederasi (TanStack Router).",
-        "Alisa 2.0 (Smart Contracting): Developed Smart Contracting and Host Shell within a micro-frontend architecture (Module Federation) on the frontend for Infomedia Nusantara's enterprise contract management system using Vite, React 19, Ant Design 5, and Tailwind CSS; implemented legal order review workflows, contract stage configurations, drag-and-drop form builders, client-side PDF document previews (@react-pdf/renderer), and federated routing (TanStack Router)."
+        "Alisa 2.0 (Smart Contracting): Mengembangkan konfigurasi kontrak untuk Infomedia Nusantara, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas serta pratinjau template dari layanan. Berkontribusi pada konfigurasi Module Federation dan navigasi bersama di Host Shell dengan Vite dan TanStack Router.",
+        "Alisa 2.0 (Smart Contracting): Developed contract configuration features for Infomedia Nusantara, including drag-and-drop ordering for stages and approval roles and template previews loaded from an API. Contributed to Module Federation configuration and shared navigation in the Host Shell with Vite and TanStack Router."
       ),
       bi(
-        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan purwarupa aplikasi web sistem manajemen resi gudang terintegrasi dalam sprint 2 minggu untuk proposal teknis klien PT Kliring Berjangka Indonesia (Grup Danareksa) menggunakan Next.js (App Router), React 19, TypeScript, dan Tailwind CSS; mengimplementasikan alur penerbitan resi gudang (Warehouse Receipt), integrasi dokumen asuransi dan LPK, rekam jejak audit, serta RBAC 5 peran hingga proposal meraih peringkat #1 pada evaluasi teknis.",
-        "IS-WARE (Proof of Concept – PT KBI): Developed an integrated warehouse receipt management system prototype in a 2-week sprint for PT Kliring Berjangka Indonesia (Danareksa Group) using Next.js (App Router), React 19, TypeScript, and Tailwind CSS; implemented warehouse receipt issuance workflows, insurance and LPK inspection document integrations, audit trails, and 5-role RBAC, helping the proposal achieve rank #1 in client technical evaluation."
+        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan frontend purwarupa resi gudang dalam sprint 2 minggu untuk proposal teknis PT KBI (Grup Danareksa), termasuk alur dokumen LPK dan asuransi, riwayat status resi, dan tampilan untuk 5 peran pengguna. Dalam rapat disampaikan bahwa proposal tim meraih peringkat pertama pada evaluasi teknis.",
+        "IS-WARE (Proof of Concept – PT KBI): Developed the frontend of a warehouse receipt prototype in a 2-week sprint for PT KBI (Danareksa Group), including inspection and insurance document workflows, receipt status history, and interfaces for 5 user roles. The team’s proposal was reported as first in the technical evaluation during a meeting."
       ),
       bi(
-        "Caterine (Change Management): Memelihara antarmuka modul Change Management pada platform ITSM enterprise Telkomsigma menggunakan Vue 3, TypeScript, Vite, dan Pinia dalam penanganan tiket bug dan Change Request (CR); mengimplementasikan alur persetujuan CAB (penambahan, pendelegasian ulang, dan penghapusan peninjau), matriks 35 dokumen justifikasi perubahan wajib, modul pembagian tugas teknis, serta validasi hak akses koordinator perubahan.",
-        "Caterine (Change Management): Maintained Change Management module interfaces for Telkomsigma's enterprise ITSM platform using Vue 3, TypeScript, Vite, and Pinia, resolving bug-fix tickets and Change Request (CR) tasks; implemented CAB approval workflows (assign, re-assign, and remove approvers), a 35-item mandatory justification document matrix, technical task assignments, and change coordinator access validation."
+        "Caterine (Change Management): Memelihara frontend Change Management Telkomsigma dengan Vue 3, TypeScript, dan Pinia. Mengerjakan penambahan, penugasan ulang, penghapusan, dan pengambilalihan peninjauan CAB. Mengembangkan alur matriks 35 jenis dokumen justifikasi dan menyesuaikan izin aksi koordinator.",
+        "Caterine (Change Management): Maintained Telkomsigma's Change Management frontend with Vue 3, TypeScript, and Pinia. Built CAB reviewer workflows for adding, reassigning, removing, and taking over reviews. Developed a justification workflow covering 35 document types and updated coordinator permissions."
       ),
       bi(
-        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka aplikasi web Whistleblowing System internal (ISO 37002) menggunakan Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, dan TanStack Query; mengimplementasikan dasbor analitik eksekutif dengan grafik Recharts, tabel penelaahan kasus multi-tahap, registrasi pengaduan multi-kanal, formulir kuesioner kustom, serta lapisan keamanan unggah berkas berbasis magic bytes dan integrasi pemindaian virus ClamAV.",
-        "Whistleblowing System (Internal WBS): Developed internal Whistleblowing System web interfaces (ISO 37002) using Next.js (App Router), React 19, TypeScript, Tailwind CSS v4, and TanStack Query; implemented executive analytics dashboards with Recharts, multi-stage case assessment data tables, multi-channel intake, custom questionnaires, and file upload security via binary magic bytes with ClamAV antivirus integration."
+        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dasbor Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
+        "Whistleblowing System (Internal WBS): Developed Telkomsigma's internal WBS interfaces with Next.js (App Router), React 19, TypeScript, and TanStack Query. Built Recharts dashboards, staged case review, multi-channel report registration, and questionnaires. Added client-side file type validation and integrated evidence uploads with the ClamAV scanning service."
       ),
       bi(
-        "PIS MARS (Pertamina International Shipping): Mengembangkan dan memelihara portal web enterprise dan CMS PT Pertamina International Shipping menggunakan C#, .NET 8.0, ASP.NET Core, dan Blazor Server dalam arsitektur microservices; menstandardisasi pewarisan kelas dasar pustaka antarmuka Oktaf.UI lintas ratusan berkas komponen Razor, memperbaiki deserialisasi null pada editor CMS, merancang navigasi bertingkat StickyMenu, serta mengintegrasikan Mock Authentication Middleware pada 6 microservice backend.",
-        "PIS MARS (Pertamina International Shipping): Developed and maintained enterprise web portal and CMS interfaces for PT Pertamina International Shipping using C#, .NET 8.0, ASP.NET Core, and Blazor Server within a microservices architecture; standardized Oktaf.UI base component inheritance across hundreds of Razor components, resolved null deserialization in CMS editors, designed StickyMenu navigation, and integrated Mock Authentication Middleware across 6 backend microservices."
+        "PIS MARS (Pertamina International Shipping): Mengembangkan dan memelihara antarmuka portal serta CMS Pertamina International Shipping menggunakan C#, .NET 8, dan Blazor Server. Menstandarkan komponen dan kontrak parameter pada 384 berkas C#, memperbaiki penanganan parameter null dan serialisasi pada editor CMS, serta memperbarui navigasi StickyMenu.",
+        "PIS MARS (Pertamina International Shipping): Developed and maintained Pertamina International Shipping’s portal and CMS interfaces using C#, .NET 8, and Blazor Server. Standardized component and parameter contracts across 384 C# files, improved null handling and serialization in the CMS editor, and updated StickyMenu navigation."
       ),
       bi(
-        "Pemeliharaan Aplikasi Web Enterprise & Portal Operasional: Mengembangkan pembaruan antarmuka dan mengimplementasikan perbaikan keamanan frontend pada 2 aplikasi web enterprise menggunakan Vue.js, Nuxt, TypeScript, dan Tailwind CSS; mengimplementasikan composable sanitasi data (useSanitize, useSvgSanitizer) dan Content Security Policy (CSP) untuk mitigasi XSS, sanitasi URL pengalihan login pencegah Open Redirect, serta pelindung SSR di lingkungan Node 22.",
-        "Enterprise Web Applications Maintenance & Operations Portal: Developed frontend updates and implemented frontend security remediations across 2 enterprise web applications using Vue.js, Nuxt, TypeScript, and Tailwind CSS; implemented data sanitization composables (useSanitize, useSvgSanitizer) and Content Security Policy (CSP) headers for XSS mitigation, login redirect sanitization preventing Open Redirects, and Node 22 SSR compatibility guards."
+        "Pemeliharaan Aplikasi Web Enterprise & Portal Operasional: Memelihara dua aplikasi web enterprise berbasis Vue dan Nuxt. Memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan. Menyesuaikan header keamanan dan memvalidasi tujuan pengalihan login pada portal kemitraan.",
+        "Enterprise Web Applications Maintenance & Operations Portal: Maintained two enterprise web applications built with Vue and Nuxt. Improved procurement workflows, data sanitization, and Node.js 22 SSR compatibility in the procurement application. Updated security headers and validated login redirect destinations in the partner portal."
       ),
     ],
     projectIds: [
@@ -92,15 +92,19 @@ export const experience: ExperienceEntry[] = [
       "Yogyakarta, Indonesia (Remote)",
       "Yogyakarta, Indonesia (Remote)"
     ),
-    employmentType: bi("Paruh Waktu", "Part-Time"),
+    employmentType: bi("Freelance", "Freelance"),
     points: [
       bi(
         "Merancang arsitektur state keranjang belanja e-commerce pesanan partai besar menggunakan Next.js 16 (App Router), TypeScript, Zustand, dan TanStack Query v5; menerapkan pembaruan antarmuka optimistis dengan pemulihan state otomatis saat terjadi gangguan jaringan.",
         "Designed shopping cart state architecture for a bulk-order e-commerce platform using Next.js 16 (App Router), TypeScript, Zustand, and TanStack Query v5; implemented optimistic UI updates with automatic state rollback on network failures."
       ),
       bi(
-        "Mengembangkan alur split-payment dan panel pemenuhan pesanan per item dengan pencegahan duplikasi resi pengiriman, serta memelihara sanitasi input sisi klien (isomorphic-dompurify) untuk mitigasi risiko XSS.",
-        "Developed split-payment workflows and an item-level order fulfillment panel that prevented duplicate shipment-tracking entries, maintaining client-side input sanitization (isomorphic-dompurify) for XSS risk mitigation."
+        "Mengembangkan alur konfirmasi pelunasan dan memisahkan tampilan barang yang sudah dibayar dari barang yang masih menunggu pembayaran.",
+        "Built the second-payment confirmation flow and separated paid items from items awaiting payment."
+      ),
+      bi(
+        "Mengembangkan panel pemenuhan pesanan per item, membatasi kuantitas input sesuai sisa pesanan, dan menampilkan satu kartu resi untuk detail pelacakan yang sama.",
+        "Built an item-level fulfillment panel, capped quantities at the remaining order amounts, and displayed a single shipment card for matching tracking details."
       ),
     ],
     projectIds: ["bulk-orders"],
@@ -114,12 +118,12 @@ export const experience: ExperienceEntry[] = [
     employmentType: bi("Magang", "Internship"),
     points: [
       bi(
-        "Mengembangkan purwarupa aplikasi web analitik operasional telekomunikasi Netmonk Analytics menggunakan React, Tailwind CSS, Redux Toolkit, dan RTK Query untuk memantau progres pemenuhan pesanan di 7 divisi regional (TREG) dan 40+ wilayah telekomunikasi (Witel); merancang arsitektur keamanan akses dasbor Metabase tertanam menggunakan token JWT bertanda tangan kriptografis (dipertahankan sebagai skripsi sarjana di UGM).",
-        "Developed the Netmonk Analytics operational analytics web prototype using React, Tailwind CSS, Redux Toolkit, and RTK Query to monitor order fulfillment across 7 regional divisions (TREG) and 40+ branch offices (Witel); designed secure access architecture for embedded Metabase dashboards using cryptographically signed JWTs (defended as undergraduate thesis at UGM)."
+        "Mengawali magang dengan memelihara antarmuka modul monitoring Netmonk HI, lalu mulai mengembangkan purwarupa Netmonk Analytics untuk memantau pesanan layanan telekomunikasi.",
+        "Started the internship by maintaining the Netmonk HI monitoring interface, then began developing the Netmonk Analytics prototype for tracking telecom service orders."
       ),
       bi(
-        "Mengintegrasikan sistem autentikasi dual-token dengan penanganan silent refresh pada RTK Query, mengimplementasikan kontrol akses berbasis peran (RBAC), serta memelihara antarmuka modul monitoring Netmonk HI.",
-        "Integrated dual-token authentication with silent refresh handling via RTK Query, implemented role-based access control (RBAC), and maintained frontend interfaces for the Netmonk HI monitoring module."
+        "Untuk versi skripsi pada 2024, saya mempertahankan alur pemantauan pesanan, membangun backend sendiri, dan meneliti pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan.",
+        "For the 2024 thesis version, I kept the order-tracking workflow, built my own backend, and studied how signed JWTs could secure access to embedded Metabase dashboards."
       ),
     ],
     projectIds: ["netmonk"],
@@ -180,12 +184,8 @@ export const projects: ProjectEntry[] = [
     highlights: [
       {
         value: "296",
-        label: bi(
-          "rute pabrik dengan tarif otomatis",
-          "factory routes with automated rates"
-        ),
+        label: bi("entri tarif rute pabrik", "factory-route tariff entries"),
       },
-      { value: "297", label: bi("tes Vitest lulus", "Vitest tests passed") },
     ],
     technicalDetails: [
       technicalDetail(
@@ -195,8 +195,8 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Kalkulasi tarif dan keuangan", "Rates and financial calculations"),
-        "Membangun Pure Domain Engine untuk mengotomatiskan tarif angkutan, potongan PPh 23 (1,2%), dan pembagian keuntungan investor.",
-        "Built a Pure Domain Engine to automate freight rates, PPh 23 deductions (1.2%), and investor profit sharing."
+        "Membangun Pure Domain Engine untuk menghitung ongkos angkutan, mencatat potongan pajak, dan mengelola bagi hasil investor. Menambahkan pengujian otomatis dengan Vitest.",
+        "Built a Pure Domain Engine to calculate freight charges, record tax withholding, and manage investor profit sharing. Added automated testing with Vitest."
       ),
       technicalDetail(
         bi("Basis data dan hak akses", "Database and access control"),
@@ -247,15 +247,15 @@ export const projects: ProjectEntry[] = [
       "A warehouse receipt prototype built for a technical proposal to PT Kliring Berjangka Indonesia. It covers receipt issuance through document verification."
     ),
     role: bi(
-      "Saya mengembangkan arsitektur purwarupa dan alur penerbitan resi gudang untuk proposal teknis klien.",
-      "I developed the prototype architecture and warehouse receipt issuance workflow for the client’s technical proposal."
+      "Saya mengembangkan fondasi frontend dan alur penerbitan resi gudang pada purwarupa untuk proposal teknis PT KBI.",
+      "I built the frontend foundation and warehouse receipt issuance workflow of the prototype for PT KBI’s technical proposal."
     ),
     highlights: [
       {
         value: "#1",
         label: bi(
-          "peringkat proposal dalam evaluasi teknis",
-          "in the technical proposal evaluation"
+          "proposal tim pada evaluasi teknis, sebagaimana disampaikan dalam rapat",
+          "for the team’s proposal in the technical evaluation, as reported in a meeting"
         ),
       },
       {
@@ -269,28 +269,36 @@ export const projects: ProjectEntry[] = [
     technicalDetails: [
       technicalDetail(
         bi("Penerbitan resi gudang", "Warehouse receipt issuance"),
-        "Mengembangkan antarmuka penerbitan resi gudang dalam sprint 2 minggu, termasuk formulir registrasi bertahap, perhitungan bobot komoditas, dan alur persetujuan dokumen.",
-        "Developed warehouse receipt issuance interfaces in a 2-week sprint, including multi-step registration forms, commodity weight calculations, and document approval workflows."
+        "Mengembangkan formulir draf resi bertahap dengan validasi input bobot, perhitungan nilai komoditas dan biaya penyimpanan, serta alur persetujuan dokumen.",
+        "Built multi-step receipt draft forms with weight input validation, commodity value and storage fee calculations, and document approval workflows."
+      ),
+      technicalDetail(
+        bi("Dokumen LPK dan asuransi", "Inspection and insurance documents"),
+        "Membangun alur unggah, verifikasi, dan unduh dokumen LPK serta asuransi pada detail resi.",
+        "Built workflows for uploading, verifying, and downloading inspection and insurance documents from the receipt detail view."
       ),
       technicalDetail(
         bi("Jejak audit", "Audit trail"),
-        "Mengembangkan fitur rekam jejak audit (audit trail) untuk mencatat perubahan status resi dari pembuatan draf hingga verifikasi akhir.",
-        "Built audit trail tracking to record warehouse receipt status changes from initial draft to final verification."
+        "Mengembangkan antarmuka riwayat status resi dan mengintegrasikan pencatatan aktivitas pengguna.",
+        "Built the receipt status history interface and integrated user activity logging."
       ),
       technicalDetail(
         bi("Pengelolaan data master", "Master data management"),
-        "Mengembangkan modul data master untuk gudang, jenis komoditas, perusahaan asuransi, dan Lembaga Pemeriksa Kesesuaian (LPK), lengkap dengan fitur pencarian dan unduh lampiran.",
-        "Built master data modules for warehouses, commodity types, insurance companies, and inspection agencies (LPK), with search and attachment download features."
+        "Mengembangkan tabel, pencarian, dan paginasi untuk data gudang, komoditas, perusahaan asuransi, dan Lembaga Pemeriksa Kesesuaian (LPK).",
+        "Built tables, search, and pagination for warehouses, commodities, insurers, and inspection agencies (LPK)."
       ),
       technicalDetail(
         bi("Tata letak dan navigasi", "Layout and navigation"),
-        "Merancang tata letak aplikasi dan navigasi responsif berbasis Next.js App Router, Tailwind CSS v4, dan Radix UI (shadcn/ui).",
-        "Designed responsive application layouts and navigation components using Next.js App Router, Tailwind CSS v4, and Radix UI (shadcn/ui)."
+        "Merancang tata letak aplikasi dan navigasi responsif berbasis Next.js 15 (App Router), Tailwind CSS v4, dan Radix UI (shadcn/ui).",
+        "Designed responsive application layouts and navigation components using Next.js 15 (App Router), Tailwind CSS v4, and Radix UI (shadcn/ui)."
       ),
       technicalDetail(
-        bi("Integrasi API dan hak akses", "API integration and access control"),
-        "Mengintegrasikan REST API menggunakan TanStack Query dan Zustand serta menerapkan kontrol akses berbasis 5 peran pengguna; kontribusi ini mendukung proposal yang meraih peringkat pertama dalam evaluasi teknis klien.",
-        "Integrated REST APIs using TanStack Query and Zustand and maintained access control for 5 user roles, contributing to the proposal's first-place ranking in the client's technical evaluation."
+        bi(
+          "Integrasi API dan tampilan per peran",
+          "API integration and role-based interfaces"
+        ),
+        "Menghubungkan frontend ke REST API dengan TanStack Query, memakai Zustand untuk state antarmuka, serta menyesuaikan navigasi dan tindakan pada alur resi untuk 5 peran pengguna.",
+        "Connected the frontend to REST APIs with TanStack Query, used Zustand for UI state, and adapted navigation and receipt actions for 5 user roles."
       ),
     ],
     tech: [
@@ -320,41 +328,38 @@ export const projects: ProjectEntry[] = [
       "A system for reviewing, managing, and configuring contracts."
     ),
     description: bi(
-      "CMS untuk Infomedia Nusantara yang mempertemukan peninjauan, pemantauan, dan konfigurasi kontrak dalam satu portal. Sistem ini memakai arsitektur microservices dan micro-frontend.",
-      "A CMS for Infomedia Nusantara that brings contract review, tracking, and configuration into one portal. It uses a microservices and micro-frontend architecture."
+      "Portal pengelolaan kontrak untuk Infomedia Nusantara yang menyatukan peninjauan pesanan legal, pemantauan kontrak, dan pengaturan kontrak. Frontend-nya memuat modul dengan Module Federation.",
+      "A contract management portal for Infomedia Nusantara with legal order reviews, contract monitoring, and contract configuration. Its frontend loads modules through Module Federation."
     ),
     role: bi(
-      "Saya mengembangkan modul Smart Contracting dan merancang Host Shell yang menghubungkan modul micro-frontend.",
-      "I built Smart Contracting features and designed the Host Shell that connects the micro-frontends."
+      "Saya mengembangkan konfigurasi dan pemantauan kontrak pada Smart Contracting serta berkontribusi pada integrasi modul dan navigasi bersama di Host Shell.",
+      "I developed contract configuration and monitoring features in Smart Contracting and contributed to module integration and shared navigation in the Host Shell."
     ),
     technicalDetails: [
       technicalDetail(
-        bi("Peninjauan kontrak", "Contract review"),
-        "Mengembangkan antarmuka Smart Contracting untuk peninjauan pesanan legal, pemantauan kontrak aktif, dan validasi dokumen.",
-        "Built Smart Contracting interfaces for legal order reviews, active contract tracking, and document validation."
+        bi("Pemantauan kontrak", "Contract monitoring"),
+        "Mengembangkan header, filter, dan tabel untuk memantau kontrak aktif, kontrak yang segera berakhir, dan kemajuan kontrak.",
+        "Developed headers, filters, and tables for active contracts, expiring contracts, and contract progress."
       ),
       technicalDetail(
         bi("Konfigurasi kontrak", "Contract configuration"),
-        "Mengimplementasikan modul konfigurasi kontrak (Configurations) mencakup pengelolaan tipe kontrak, tahapan (stages), alur kerja (workflows), dan template klausul.",
-        "Implemented contract configuration modules (Configurations) covering contract types, lifecycle stages, workflows, and clause templates."
+        "Mengembangkan pengaturan tipe kontrak dan alur kerja, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas.",
+        "Developed contract type and workflow settings, including drag-and-drop ordering for stages and approval roles."
       ),
       technicalDetail(
-        bi(
-          "Pembuat formulir dan pratinjau PDF",
-          "Form builder and PDF previews"
-        ),
-        "Merancang antarmuka pembuat formulir dengan fitur seret dan lepas (drag and drop) serta pratinjau PDF di sisi klien menggunakan @react-pdf/renderer.",
-        "Designed a drag-and-drop form builder and client-side PDF previews using @react-pdf/renderer."
+        bi("Pratinjau template kontrak", "Contract template previews"),
+        "Mengembangkan antarmuka untuk menampilkan pratinjau template kontrak yang dimuat dari layanan.",
+        "Built an interface for previewing contract templates loaded from an API."
       ),
       technicalDetail(
         bi("Host Shell micro-frontend", "Micro-frontend Host Shell"),
-        "Merancang kerangka Host Shell berbasis arsitektur micro-frontend (Module Federation) menggunakan Vite, React 19, Ant Design 5, dan TanStack Router untuk routing lintas micro-frontend.",
-        "Designed the micro-frontend Host Shell architecture (Module Federation) using Vite, React 19, Ant Design 5, and TanStack Router for federated navigation."
+        "Berkontribusi pada konfigurasi Module Federation dan perutean dengan TanStack Router. Mengembangkan header, sidebar, dan breadcrumb bersama di Host Shell.",
+        "Contributed to Module Federation configuration and routing with TanStack Router. Developed the shared header, sidebar, and breadcrumbs in the Host Shell."
       ),
       technicalDetail(
-        bi("Integrasi API dan state", "API integration and state"),
-        "Mengintegrasikan REST API dengan TanStack Query dan Zustand serta memelihara konsistensi state dan penanganan error respons API.",
-        "Integrated REST APIs with TanStack Query and Zustand while maintaining state consistency and API error handling."
+        bi("Integrasi API konfigurasi", "Configuration API integration"),
+        "Mengintegrasikan REST API konfigurasi kontrak menggunakan TanStack Query untuk pengambilan, perubahan, dan sinkronisasi data.",
+        "Integrated contract configuration REST APIs with TanStack Query for fetching, updating, and synchronizing data."
       ),
     ],
     tech: [
@@ -364,7 +369,6 @@ export const projects: ProjectEntry[] = [
       "Module Federation",
       "TanStack Router",
       "TanStack Query",
-      "@react-pdf/renderer",
       "Tailwind CSS",
       "Zustand",
     ],
@@ -382,12 +386,12 @@ export const projects: ProjectEntry[] = [
       "An internal system for logging and reviewing reports of suspected misconduct."
     ),
     description: bi(
-      "Sistem internal Telkomsigma untuk mencatat dan menelaah dugaan pelanggaran etika dan tata kelola, sesuai prinsip ISO 37002.",
-      "An internal system for Telkomsigma to log and review suspected ethics and governance violations in line with ISO 37002."
+      "Sistem internal bagi tim pengelola WBS Telkomsigma untuk mencatat dan menelaah laporan dugaan pelanggaran etika dan tata kelola.",
+      "An internal system for Telkomsigma’s WBS team to register and review reports of suspected ethics and governance violations."
     ),
     role: bi(
-      "Saya mengembangkan antarmuka pelaporan dan penelaahan kasus serta merancang validasi keamanan untuk unggahan bukti.",
-      "I developed the reporting and case review interfaces and designed security checks for evidence uploads."
+      "Saya mengembangkan antarmuka pencatatan dan penelaahan kasus, menambahkan validasi tipe berkas, dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
+      "I developed report registration and case review interfaces, added file type validation, and integrated evidence uploads with the ClamAV scanning service."
     ),
     technicalDetails: [
       technicalDetail(
@@ -397,23 +401,23 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Penelaahan kasus", "Case review"),
-        "Mengimplementasikan manajemen data pengaduan dan alur penelaahan multi-tahap (validasi-verifikasi, pemeriksaan, dan pelaporan publik) dengan tabel TanStack Table, panel samping interaktif, dan sinkronisasi data antar tab terpusat.",
-        "Implemented complaint data management and multi-stage case assessment workflows (validation-verification, inspection, and public reporting) with TanStack Table, interactive side panels, and centralized multi-tab data synchronization."
+        "Mengembangkan antarmuka validasi, verifikasi, dan pemeriksaan kasus dengan TanStack Table. Mengerjakan menu Pengaduan Publik di dashboard pengelola untuk meninjau laporan yang masuk dari kanal publik.",
+        "Built case validation, verification, and investigation interfaces with TanStack Table. Worked on the dashboard’s Public Reports section, where staff review reports received through public channels."
       ),
       technicalDetail(
         bi("Pencatatan laporan", "Report registration"),
-        "Mengembangkan formulir pencatatan pengaduan dari berbagai kanal, termasuk surat, telepon, dan tatap muka, beserta informasi kejadian dan lampiran bukti pendukung.",
-        "Built complaint registration forms for reports received by letter, phone, or in person, including incident details and supporting evidence attachments."
+        "Mengembangkan formulir internal pencatatan pengaduan dengan opsi sumber Email, Telepon, Surat, Web, dan Lainnya, serta isian detail kejadian dan lampiran bukti.",
+        "Built an internal report registration form with source options for email, phone, letter, web, and other sources, plus fields for incident details and evidence attachments."
       ),
       technicalDetail(
         bi("Keamanan unggahan bukti", "Evidence upload security"),
-        "Merancang validasi unggahan bukti dengan memeriksa tanda tangan biner (magic bytes) pada 4.096 byte pertama untuk mendeteksi ketidaksesuaian jenis berkas, serta mengintegrasikan pemindaian antivirus ClamAV di sisi server.",
-        "Designed evidence upload validation by inspecting binary file signatures (magic bytes) within the first 4,096 bytes to detect file type mismatches, and integrated server-side ClamAV antivirus scanning."
+        "Menambahkan validasi tipe berkas di frontend melalui pemeriksaan tanda tangan biner (magic bytes) dan mengintegrasikan formulir unggahan bukti dengan layanan pemindaian ClamAV.",
+        "Added client-side file type validation using file signatures (magic bytes) and integrated the evidence upload form with the ClamAV scanning service."
       ),
       technicalDetail(
         bi("Kuesioner dan hak akses", "Questionnaires and access control"),
-        "Mengintegrasikan dukungan multibahasa dengan i18next dan modul konfigurasi kuesioner, termasuk pengelompokan pertanyaan dan validasi isian wajib, serta mengelola kontrol akses berbasis peran (RBAC).",
-        "Integrated multilingual support with i18next and configurable questionnaires, including question grouping and required-field validation, while maintaining role-based access control (RBAC)."
+        "Mengintegrasikan dukungan multibahasa dengan i18next dan konfigurasi kuesioner. Menyesuaikan navigasi dan akses menu frontend berdasarkan izin pengguna.",
+        "Integrated i18next and configurable questionnaires. Updated frontend navigation and menu access based on user permissions."
       ),
     ],
     tech: [
@@ -433,8 +437,8 @@ export const projects: ProjectEntry[] = [
   },
   {
     id: "monara",
-    name: "MONARA (Monitoring Natal-Tahun Baru dan Ramadan)",
-    period: bi("Feb 2025 – Des 2025", "Feb 2025 – Dec 2025"),
+    name: "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan)",
+    period: bi("Feb–Mar 2025 dan Des 2025", "Feb–Mar 2025 and Dec 2025"),
     company: bi(
       "PT Sigma Cipta Caraka (Tim Service Desk & Operasional Layanan TI)",
       "PT Sigma Cipta Caraka (Service Desk & IT Operations Team)"
@@ -444,31 +448,34 @@ export const projects: ProjectEntry[] = [
       "A dashboard for tracking IT service tickets during Ramadan, Christmas, and New Year."
     ),
     description: bi(
-      "Aplikasi web terpusat untuk memantau status tiket layanan TI selama periode sibuk Ramadan, Natal, dan Tahun Baru, dengan pembaruan data berkala.",
-      "A centralized web app that helps Service Desk and Operations teams track IT service tickets during the Ramadan, Christmas, and New Year periods."
+      "Aplikasi web terpusat yang digunakan untuk memantau status tiket layanan TI sekitar 40 penyedia layanan selama periode siaga Ramadan, Natal, dan Tahun Baru, dengan pembaruan data berkala.",
+      "A centralized web app used to monitor IT service tickets across around 40 service providers during Ramadan, Christmas, and New Year standby operations, with periodic data refreshes."
     ),
     role: bi(
-      "Saya mengembangkan arsitektur frontend, dasbor status tiket, dan antarmuka untuk pencatatan kendala serta pengelolaan data operasional.",
-      "I developed the frontend architecture, ticket status dashboards, and interfaces for issue reporting and operational data management."
+      "Saya mengembangkan fitur dasbor tiket, pencatatan kendala, dan data operasional pada Februari–Maret 2025, lalu memelihara antarmuka pada Desember 2025.",
+      "I developed ticket dashboard, issue reporting, and operations data features in February–March 2025, then maintained the frontend in December 2025."
     ),
     highlights: [
       {
-        value: "30",
+        value: "~40",
         label: bi(
-          "detik antar pembaruan tiket",
-          "seconds between ticket refreshes"
+          "penyedia layanan dipantau saat siaga",
+          "service providers monitored during standby"
         ),
       },
       {
-        value: "~40",
-        label: bi("unit penyedia layanan", "service-provider units"),
+        value: "30",
+        label: bi(
+          "detik antar pembaruan dasbor",
+          "seconds between dashboard refreshes"
+        ),
       },
     ],
     technicalDetails: [
       technicalDetail(
         bi("Dasbor tiket", "Ticket dashboards"),
-        "Mengembangkan dasbor pemantauan tiket dengan pembaruan data otomatis setiap 30 detik dan visualisasi menggunakan Recharts.",
-        "Built ticket monitoring dashboards with automatic data refresh every 30 seconds and Recharts visualizations."
+        "Mengembangkan tampilan saat data kosong pada kartu pemantauan dan grafik Recharts. Dasbor memperbarui data setiap 30 detik.",
+        "Built empty-data states for monitoring cards and Recharts visualizations. The dashboard refreshes data every 30 seconds."
       ),
       technicalDetail(
         bi("Pencatatan kendala layanan", "Service issue reporting"),
@@ -480,8 +487,8 @@ export const projects: ProjectEntry[] = [
           "Data operasional dan riwayat tiket",
           "Operations data and ticket history"
         ),
-        "Membangun modul data master untuk kategori tiket, sekitar 40 unit penyedia layanan, dan jadwal shift, serta dialog riwayat penanganan tiket.",
-        "Built master data for approximately 40 service-provider units, as well as modules for ticket categories, shift schedules, and ticket resolution history."
+        "Membangun modul data master untuk penyedia layanan, kategori tiket, dan jadwal shift, serta dialog riwayat penanganan tiket.",
+        "Built master data screens for service providers, ticket categories, and shift schedules, as well as ticket resolution history dialogs."
       ),
       technicalDetail(
         bi("Validasi jadwal shift", "Shift schedule validation"),
@@ -512,7 +519,10 @@ export const projects: ProjectEntry[] = [
   {
     id: "info-tender",
     name: "Info Tender (LPSE & SiRUP)",
-    period: bi("Mei 2025 – Agu 2026", "May 2025 – Aug 2026"),
+    period: bi(
+      "Jan–Jul 2025 dan Jul–Agu 2026",
+      "Jan–Jul 2025 and Jul–Aug 2026"
+    ),
     company: bi(
       "PT Sigma Cipta Caraka (Tim Sales Support & Presales)",
       "PT Sigma Cipta Caraka (Sales Support & Presales Team)"
@@ -526,8 +536,8 @@ export const projects: ProjectEntry[] = [
       "A public procurement app that combines LPSE and SiRUP data to help Sales Support and Presales teams find IT tenders and compare them with procurement plans."
     ),
     role: bi(
-      "Saya membangun antarmuka untuk pencarian, analisis, dan perbandingan tender, serta konfigurasi pengambilan data otomatis.",
-      "I built interfaces for searching, analyzing, and comparing tenders, as well as settings for automated data collection."
+      "Pada 2025, saya mengembangkan antarmuka pemantauan tender LPSE. Pada Juli–Agustus 2026, saya menambahkan katalog SiRUP, dasbor analitik, perbandingan tender, dan pengaturan pengambilan data.",
+      "In 2025, I developed the LPSE tender monitoring interface. In July–August 2026, I added the SiRUP catalog, analytics dashboards, tender comparisons, and data collection settings."
     ),
     technicalDetails: [
       technicalDetail(
@@ -542,18 +552,18 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Perbandingan tender", "Tender comparison"),
-        "Mengimplementasikan fitur komparasi tender berdampingan (side-by-side) antara paket rencana SiRUP dan lelang LPSE untuk validasi kode RUP.",
-        "Implemented side-by-side tender comparison tools between SiRUP procurement plans and LPSE tenders for RUP code verification."
+        "Membangun tampilan hasil perbandingan paket SiRUP dan tender LPSE dari API, termasuk kode RUP yang dapat ditinjau secara berdampingan.",
+        "Built a side-by-side view of SiRUP plans and LPSE tenders using API results, including RUP codes for review."
       ),
       technicalDetail(
         bi("Konfigurasi pengambilan data", "Data collection settings"),
-        "Merancang modul konfigurasi sistem untuk kata kunci KBLI yang digunakan dalam scraping serta fitur pelacakan durasi interaksi pengguna (Dwell Tracker).",
-        "Designed system settings for KBLI keyword-based scraping and a user interaction duration tracker (Dwell Tracker)."
+        "Mengembangkan pengaturan kata kunci pencarian dan kode KBLI untuk pengambilan data melalui REST API serta pelacak durasi kunjungan berbasis rute.",
+        "Built REST API-backed settings for search keywords and KBLI codes, and a route-based dwell tracker."
       ),
       technicalDetail(
         bi("Integrasi API dan hak akses", "API integration and access control"),
-        "Mengintegrasikan REST API dengan TanStack Query dan Zustand serta mengelola kontrol akses berbasis peran (RBAC).",
-        "Integrated REST APIs with TanStack Query and Zustand while maintaining role-based access control (RBAC)."
+        "Mengintegrasikan REST API dengan TanStack Query dan Zustand serta memelihara antarmuka manajemen pengguna dan pembatasan rute berdasarkan peran.",
+        "Integrated REST APIs with TanStack Query and Zustand and maintained user-management screens and role-based route checks."
       ),
     ],
     tech: [
@@ -584,8 +594,8 @@ export const projects: ProjectEntry[] = [
       "A fixed asset management app for BPJS Kesehatan."
     ),
     description: bi(
-      "Integrated Management Asset and Procurement System — aplikasi manajemen aset untuk BPJS Kesehatan.",
-      "Integrated Management Asset and Procurement System — an enterprise asset management application for BPJS Kesehatan."
+      "Integrated Management Asset and Procurement System — aplikasi pengelolaan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan dan mendukung berbagai satuan kerja pengelola aset.",
+      "Integrated Management Asset and Procurement System — a fixed-asset management application used across all BPJS Kesehatan branch offices, supporting multiple organizational units responsible for asset management."
     ),
     role: bi(
       "Saya mengembangkan antarmuka inventaris, persetujuan aset, dan manajemen pengguna menggunakan Angular 18 dan NG-ZORRO.",
@@ -599,18 +609,18 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Inventaris aset tetap", "Fixed asset inventory"),
-        "Mengembangkan direktori inventaris aset tetap dengan tabel data padat, paginasi di sisi server, dan format mata uang rupiah.",
-        "Built a fixed asset inventory directory with dense data tables, server-side pagination, and Indonesian rupiah currency formatting."
+        "Mengembangkan daftar dan detail inventaris aset tetap dengan filter satuan kerja, paginasi di sisi server, dan format mata uang rupiah.",
+        "Built fixed-asset inventory listings and detail views with organization-unit filters, server-side pagination, and Indonesian rupiah formatting."
       ),
       technicalDetail(
         bi("Usulan penghapusan", "Disposal proposals"),
-        "Mengembangkan formulir usulan penghapusan aset, termasuk fitur pengelompokan data dan peninjauan akhir.",
-        "Built asset disposal proposal forms, including data grouping and final review workflows."
+        "Memperbarui formulir dan pengelompokan usulan penghapusan aset serta memelihara tampilan detail finalisasi.",
+        "Updated asset disposal proposal forms and grouping, and maintained the finalization detail view."
       ),
       technicalDetail(
         bi("Manajemen pengguna", "User management"),
-        "Mengimplementasikan modul manajemen pengguna (User Management) dan peran dengan kontrol akses berbasis peran (RBAC).",
-        "Implemented user and role management modules with role-based access control (RBAC)."
+        "Mengembangkan antarmuka daftar pengguna dan peran serta formulir penambahan pengguna.",
+        "Built user and role listings and the add-user form."
       ),
       technicalDetail(
         bi("Integrasi API dan keamanan", "API integration and security"),
@@ -632,49 +642,58 @@ export const projects: ProjectEntry[] = [
     publicRef: "enterprise-web-maintenance-operations",
     name: "Enterprise Web Applications Maintenance & Operations Portal",
     period: bi("Mar 2026 – Sep 2026", "Mar 2026 – Sep 2026"),
-    company: bi(
-      "PT Sigma Cipta Caraka (Divisi Corporate Information System)",
-      "PT Sigma Cipta Caraka (Corporate Information System Division)"
-    ),
+    company: bi("Telkomsigma", "Telkomsigma"),
     shortDescription: bi(
       "Pemeliharaan antarmuka dan keamanan dua aplikasi web perusahaan.",
       "Frontend and security maintenance for two enterprise web applications."
     ),
     description: bi(
-      "Pemeliharaan frontend dan peningkatan keamanan untuk dua aplikasi web enterprise dalam layanan terkelola, termasuk perbaikan alur pengadaan dan kompatibilitas SSR.",
-      "Frontend maintenance and security improvements for two enterprise web applications, including procurement workflow fixes and SSR compatibility."
+      "Pemeliharaan frontend dan penyesuaian keamanan pada dua aplikasi web enterprise berbasis Vue dan Nuxt: aplikasi pengadaan (Nuxt 3) serta portal kemitraan (Nuxt 2).",
+      "Frontend maintenance and security updates across two Vue and Nuxt enterprise web applications: a procurement application (Nuxt 3) and a partner portal (Nuxt 2)."
     ),
     role: bi(
-      "Saya memelihara antarmuka, memperbaiki alur pengadaan, dan menangani temuan keamanan frontend pada dua aplikasi web.",
-      "I maintained the interfaces, fixed procurement workflows, and addressed frontend security findings across two web applications."
+      "Saya memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan, serta menyesuaikan header keamanan dan validasi tujuan pengalihan login pada portal kemitraan.",
+      "I improved procurement workflows, data sanitization, and Node.js 22 SSR compatibility in the procurement application, and updated security headers and login redirect validation in the partner portal."
     ),
     technicalDetails: [
       technicalDetail(
-        bi("Sanitasi data", "Data sanitization"),
-        "Mengembangkan composable sanitasi data (useSanitize dan useSvgSanitizer) untuk membersihkan input teks, parameter URL, dan markup SVG kode QR guna menutup celah Cross-Site Scripting (XSS) pada dokumen pengadaan.",
-        "Built data sanitization composables (useSanitize and useSvgSanitizer) for text inputs, URL parameters, and QR code SVG markup to address Cross-Site Scripting (XSS) vulnerabilities in procurement documents."
-      ),
-      technicalDetail(
-        bi("Keamanan alur login", "Login flow security"),
-        "Mengimplementasikan proteksi Content Security Policy (CSP) dan sanitasi pengalihan URL pada alur login portal kemitraan guna mencegah serangan injeksi skrip dan celah Open Redirect.",
-        "Implemented Content Security Policy (CSP) protections and URL redirect sanitization on partner portal login flows to prevent script injection and Open Redirect exploits."
-      ),
-      technicalDetail(
-        bi("Kompatibilitas SSR", "SSR compatibility"),
-        "Membangun pelindung kompatibilitas Server-Side Rendering (SSR), termasuk mock aman untuk objek peramban (localStorage) dan pembungkus ClientOnly, guna mencegah kegagalan hidrasi di lingkungan Node.js 22.",
-        "Built Server-Side Rendering (SSR) compatibility guards, including safe browser API mocks (localStorage) and ClientOnly wrappers, to prevent hydration failures in Node.js 22 environments."
-      ),
-      technicalDetail(
-        bi("Penguraian ID pesanan pembelian", "Purchase order ID parsing"),
-        "Memperbaiki penguraian ID Purchase Order (PO) dari parameter URL untuk mencegah data transaksi satu formulir menimpa formulir lainnya.",
-        "Fixed Purchase Order (PO) ID parsing from URL parameters to prevent transaction data from one procurement form from overwriting another."
+        bi(
+          "Sanitasi data dan CSP (aplikasi pengadaan)",
+          "Data sanitization and CSP (procurement app)"
+        ),
+        "Mengembangkan composable sanitasi data (useSanitize dan useSvgSanitizer) untuk input teks, parameter URL, dan markup SVG kode QR, serta menyesuaikan Content Security Policy (CSP) pada aplikasi pengadaan untuk memitigasi risiko XSS.",
+        "Built data sanitization composables (useSanitize and useSvgSanitizer) for text inputs, URL parameters, and QR code SVG markup, and adjusted Content Security Policy (CSP) settings in the procurement application to mitigate XSS risks."
       ),
       technicalDetail(
         bi(
-          "Konsistensi API dan tabel transaksi",
-          "API consistency and transaction tables"
+          "Header keamanan dan pengalihan login (portal kemitraan)",
+          "Security headers and login redirects (partner portal)"
         ),
-        "Menyeragamkan konfigurasi klien REST API publik (BASE_URL_PUBLIC) serta memperbaiki paginasi dan filter pencarian pada tabel transaksi pengadaan.",
+        "Menyesuaikan header keamanan HTTP (termasuk konfigurasi CSP) serta memvalidasi tujuan pengalihan login pada portal kemitraan untuk mencegah pengalihan ke domain tidak sah (Open Redirect).",
+        "Updated HTTP security headers (including CSP configuration) and validated login redirect destinations in the partner portal to prevent unauthorized domain redirects (Open Redirect)."
+      ),
+      technicalDetail(
+        bi(
+          "Kompatibilitas SSR Node.js 22 (aplikasi pengadaan)",
+          "Node.js 22 SSR compatibility (procurement app)"
+        ),
+        "Membangun pelindung kompatibilitas Server-Side Rendering (SSR), termasuk mock aman untuk objek peramban (localStorage) dan pembungkus ClientOnly, guna menjaga stabilitas SSR aplikasi pengadaan di lingkungan Node.js 22.",
+        "Built Server-Side Rendering (SSR) compatibility guards, including safe browser API mocks (localStorage) and ClientOnly wrappers, to maintain SSR stability for the procurement application in Node.js 22 environments."
+      ),
+      technicalDetail(
+        bi(
+          "Penguraian ID pesanan pembelian (aplikasi pengadaan)",
+          "Purchase order ID parsing (procurement app)"
+        ),
+        "Memperbaiki penguraian ID Purchase Order (PO) dari parameter URL dan mengisolasi state formulir pada aplikasi pengadaan untuk mencegah data transaksi satu formulir menimpa formulir lainnya.",
+        "Fixed Purchase Order (PO) ID parsing from URL parameters and isolated form state in the procurement application to prevent transaction data from one form from overwriting another."
+      ),
+      technicalDetail(
+        bi(
+          "Konsistensi API dan tabel transaksi (aplikasi pengadaan)",
+          "API consistency and transaction tables (procurement app)"
+        ),
+        "Menyeragamkan konfigurasi klien REST API publik (BASE_URL_PUBLIC) serta memperbaiki paginasi dan filter pencarian pada tabel transaksi aplikasi pengadaan.",
         "Standardized public REST API client configuration (BASE_URL_PUBLIC) and improved pagination and search filters in procurement transaction tables."
       ),
     ],
@@ -713,32 +732,35 @@ export const projects: ProjectEntry[] = [
     highlights: [
       {
         value: "384",
-        label: bi("berkas Razor distandarkan", "Razor files standardized"),
+        label: bi(
+          "berkas C# diperbarui dalam standardisasi komponen Blazor",
+          "C# files updated in Blazor component standardization"
+        ),
       },
     ],
     technicalDetails: [
       technicalDetail(
         bi("Standardisasi komponen Blazor", "Blazor component standardization"),
-        "Menstandarkan pustaka komponen UI Blazor Oktaf.UI pada 384 berkas Razor, meliputi pewarisan kelas dasar, metode siklus hidup komponen (OnParametersSetAsync), dan keamanan tipe referensi nullable.",
-        "Standardized the Oktaf.UI Blazor component library across 384 Razor files, including base class inheritance, component lifecycle handling (OnParametersSetAsync), and nullable reference type safety."
+        "Menstandarkan komponen dan kontrak parameter Blazor pada 384 berkas C# (termasuk pustaka Oktaf.UI.Components, form builder, dan portal terkait), meliputi pewarisan kelas dasar, penanganan siklus hidup (OnParametersSetAsync), dan keamanan tipe referensi nullable.",
+        "Standardized Blazor component and parameter contracts across 384 C# files (including Oktaf.UI.Components, form builder, and related portal modules), covering base class inheritance, lifecycle handling (OnParametersSetAsync), and nullable reference type safety."
       ),
       technicalDetail(
         bi("Pembuat formulir dan editor CMS", "Form builder and CMS editor"),
-        "Memperbaiki modul Form Builder dan editor CMS dengan menangani deserialisasi parameter null secara aman, mengatasi kegagalan serialisasi komponen, dan meningkatkan respons antarmuka penyuntingan konten.",
-        "Improved the Form Builder and CMS editor by safely handling null parameter deserialization, resolving component serialization crashes, and improving content editing responsiveness."
+        "Memperbaiki modul Form Builder dan editor CMS dengan menangani deserialisasi parameter null secara aman, mengatasi kegagalan serialisasi komponen, serta mengoptimalkan editor CMS.",
+        "Improved the Form Builder and CMS editor by safely handling null parameter deserialization, resolving component serialization crashes, and optimizing the CMS editor."
       ),
       technicalDetail(
         bi(
           "Formulir dan navigasi bertingkat",
           "Forms and multi-level navigation"
         ),
-        "Merancang komponen formulir dan navigasi bertingkat (StickyMenu) dengan indikator langkah, pemisah arah navigasi, serta jarak antarelemen input yang konsisten (InputTextArea, LOV, FbDatePicker, UploadFile).",
-        "Designed structured forms and multi-level navigation (StickyMenu) with step indicators, breadcrumb separators, and consistent input spacing (InputTextArea, LOV, FbDatePicker, UploadFile)."
+        "Memperbarui komponen formulir dan navigasi bertingkat (StickyMenu) dengan indikator langkah, pemisah arah navigasi, serta jarak antarelemen input yang konsisten (InputTextArea, LOV, FbDatePicker, UploadFile).",
+        "Updated structured forms and multi-level navigation (StickyMenu) with step indicators, breadcrumb separators, and consistent input spacing (InputTextArea, LOV, FbDatePicker, UploadFile)."
       ),
       technicalDetail(
         bi("Simulasi autentikasi lokal", "Local authentication simulation"),
-        "Mengintegrasikan Mock Authentication Middleware di enam layanan ASP.NET Core untuk menyimulasikan login dan akses Admin BUSOL/Admin APP saat pengembangan lokal tanpa server SSO eksternal.",
-        "Integrated Mock Authentication Middleware in six ASP.NET Core services to simulate logins and Admin BUSOL/Admin APP permissions in local development without an external SSO server."
+        "Mengintegrasikan simulasi autentikasi untuk pengembangan lokal pada enam layanan ASP.NET Core agar sesi dan peran pengembangan dapat diuji secara lokal tanpa server SSO eksternal.",
+        "Integrated authentication simulation for local development across six ASP.NET Core services so development sessions and roles can be tested locally without an external SSO server."
       ),
       technicalDetail(
         bi(
@@ -776,50 +798,50 @@ export const projects: ProjectEntry[] = [
       "An app for managing and reviewing IT service change requests."
     ),
     description: bi(
-      "Aplikasi manajemen layanan TI untuk permintaan perubahan sistem, peninjauan oleh Change Advisory Board (CAB), dan verifikasi dokumen risiko sesuai praktik ITIL.",
-      "An IT service management app for change requests, Change Advisory Board (CAB) reviews, and risk document checks in line with ITIL."
+      "Aplikasi manajemen layanan TI untuk permintaan perubahan sistem, peninjauan oleh Change Advisory Board (CAB), dan verifikasi dokumen risiko.",
+      "An IT service management app for change requests, Change Advisory Board (CAB) reviews, and risk document checks."
     ),
     role: bi(
-      "Saya memelihara modul Change Management dan mengembangkan alur persetujuan serta validasi dokumen.",
-      "I maintained the Change Management module and built approval and document validation workflows."
+      "Saya memelihara frontend Change Management dan mengembangkan alur penambahan, penugasan ulang, penghapusan, dan pengambilalihan peninjauan CAB.",
+      "I maintained the Change Management frontend and built workflows to add CAB reviewers, reassign or remove them, and take over reviews."
     ),
     highlights: [
       {
         value: "35",
         label: bi(
-          "dokumen justifikasi dalam matriks",
-          "justification documents in the matrix"
+          "jenis dokumen justifikasi dalam matriks",
+          "justification document types in the matrix"
         ),
       },
     ],
     technicalDetails: [
       technicalDetail(
         bi("Persetujuan perubahan", "Change approvals"),
-        "Memelihara dan mengembangkan modul persetujuan Change Advisory Board (CAB) untuk manajemen perubahan TI, mencakup dialog penambahan peninjau, delegasi ulang (re-assign), dan penghapusan hak persetujuan pada tiket Change Request (CR).",
-        "Maintained and developed Change Advisory Board (CAB) approval modules for IT change management, including dialogs to assign, re-assign, and revoke approver permissions on Change Request (CR) tasks."
+        "Mengembangkan antarmuka Change Advisory Board (CAB) untuk menambah, menugaskan ulang, dan menghapus peninjau, serta mengambil alih peninjauan pada tiket Change Request.",
+        "Built Change Advisory Board (CAB) interfaces for adding, reassigning, and removing reviewers and taking over reviews on change requests."
       ),
       technicalDetail(
         bi("Validasi dokumen risiko", "Risk document validation"),
-        "Mengembangkan matriks 35 dokumen justifikasi wajib dengan validasi berkas dalam berbagai format hingga 15 MB, pratinjau dokumen, dan penanganan unggahan sementara.",
-        "Built a matrix of 35 required justification documents, with validation for multiple file formats up to 15 MB, document previews, and temporary upload handling."
+        "Mengembangkan alur matriks untuk 35 jenis dokumen justifikasi. Daftar dokumen tiap tiket dimuat dari API. Antarmuka menangani pratinjau dan unggahan sementara, dengan batas 10 MB per berkas dan 10 MB total.",
+        "Built a justification matrix workflow covering 35 document types. Each ticket loads its document requirements from the API. The interface supports previews and temporary uploads, with a 10 MB limit per file and 10 MB total."
       ),
       technicalDetail(
         bi("Pengelolaan dan filter tiket", "Ticket management and filters"),
-        "Memelihara modul manajemen tugas perubahan dan filter pencarian tiket lanjutan dengan state filter yang tetap tersimpan.",
-        "Maintained change task management modules and advanced ticket search filters with persistent filter settings."
+        "Memelihara antarmuka penugasan teknis dan mempertahankan filter lanjutan saat pengguna kembali ke daftar tiket.",
+        "Maintained technical task assignment screens and restored advanced filters when users returned to the ticket list."
       ),
       technicalDetail(
         bi("Hak akses Change Coordinator", "Change Coordinator permissions"),
-        "Merancang validasi hak akses dan alur kerja untuk peran Change Coordinator sesuai tata kelola ITIL.",
-        "Designed access validation and workflows for the Change Coordinator role in line with ITIL governance practices."
+        "Menyesuaikan visibilitas aksi dan validasi formulir di antarmuka untuk peran Change Coordinator.",
+        "Updated action visibility and form validation for the Change Coordinator role."
       ),
       technicalDetail(
         bi(
           "Integrasi API dan sinkronisasi draf",
           "API integration and draft syncing"
         ),
-        "Mengintegrasikan REST API dengan manajemen state Pinia serta memelihara konsistensi sinkronisasi draf perubahan lokal (applyLocalPendingChanges).",
-        "Integrated REST APIs with Pinia state management and ensured local pending change synchronization workflows (applyLocalPendingChanges)."
+        "Mengintegrasikan REST API dengan Pinia dan menangani perubahan dokumen sementara pada draf di sisi klien.",
+        "Integrated REST APIs with Pinia and handled pending document changes in client-side drafts."
       ),
     ],
     tech: [
@@ -851,8 +873,8 @@ export const projects: ProjectEntry[] = [
       "A Continuous Automated Red Teaming and Attack Surface Management app for tracking digital asset vulnerabilities, credential leaks, and remediation."
     ),
     role: bi(
-      "Saya memelihara antarmuka konfigurasi audit dan pengelolaan domain klien serta menyeragamkan tampilan.",
-      "I maintained the audit configuration and client domain interfaces and standardized their visual design."
+      "Saya memelihara antarmuka konfigurasi paket, pengelolaan domain klien, dan dialog template pemindaian.",
+      "I maintained package settings, client domain management, and scan template dialogs."
     ),
     technicalDetails: [
       technicalDetail(
@@ -867,8 +889,13 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Pengelolaan domain klien", "Client domain management"),
-        "Merancang komponen dialog penambahan dan pengeditan domain klien serta formulir filter penelusuran aset digital.",
-        "Designed client domain creation and editing dialogs and digital asset search filter forms."
+        "Memelihara antarmuka pengelolaan domain klien, termasuk dialog penyuntingan dan tampilan detail.",
+        "Maintained client domain management interfaces, including edit dialogs and detail views."
+      ),
+      technicalDetail(
+        bi("Dialog template pemindaian", "Scan template dialogs"),
+        "Memperbaiki dialog untuk menambah, melihat detail, mengedit, dan menghapus template pemindaian.",
+        "Fixed dialogs for creating, viewing, editing, and deleting scan templates."
       ),
       technicalDetail(
         bi("Konsistensi desain", "Design consistency"),
@@ -901,8 +928,8 @@ export const projects: ProjectEntry[] = [
       "A bulk-order e-commerce website with split payments, item-level order fulfillment, and sales reports and analytics."
     ),
     role: bi(
-      "Saya mengembangkan pengelolaan keranjang belanja, alur pemesanan dan pembayaran, serta panel pemenuhan pesanan per item.",
-      "I developed shopping cart state management, checkout and payment workflows, and the item-level fulfillment panel."
+      "Saya mengembangkan pengelolaan keranjang belanja, konfirmasi pelunasan, dan panel pemenuhan pesanan per item.",
+      "I developed shopping cart state management, final-payment confirmation, and the item-level fulfillment panel."
     ),
     technicalDetails: [
       technicalDetail(
@@ -912,26 +939,23 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Pembayaran bertahap", "Split payments"),
-        "Mengembangkan alur pembayaran bertahap (split payment) dan dialog konfirmasi pelunasan tahap kedua, dengan pemisahan yang jelas antara barang yang sudah dan belum dilunasi.",
-        "Developed split-payment workflows and second-installment confirmation dialogs, clearly separating paid and unpaid items."
+        "Mengembangkan dialog konfirmasi pelunasan dan memisahkan tampilan barang yang sudah dibayar dari barang yang masih menunggu pembayaran.",
+        "Built the final-payment confirmation dialog and separated paid items from items awaiting payment."
       ),
       technicalDetail(
         bi("Pemenuhan pesanan per item", "Item-level order fulfillment"),
-        "Mengembangkan panel pemenuhan pesanan per item yang membatasi jumlah sesuai rentang yang valid dan mencegah duplikasi entri resi pengiriman.",
-        "Built an item-level fulfillment panel, validated quantity ranges, and prevented duplicate shipment-tracking entries."
+        "Mengembangkan panel pemenuhan pesanan per item, membatasi kuantitas input sesuai sisa pesanan, dan menampilkan satu kartu resi untuk detail pelacakan yang sama.",
+        "Built an item-level fulfillment panel, capped quantities at the remaining order amounts, and displayed a single shipment card for matching tracking details."
       ),
       technicalDetail(
         bi("Katalog dan laporan penjualan", "Catalog and sales reports"),
-        "Mengembangkan katalog produk responsif dengan filter yang tersinkron dengan parameter URL, serta dialog detail laporan penjualan menggunakan Embla Carousel.",
-        "Built a responsive product catalog with URL-synchronized filters and an Embla Carousel-based sales report detail dialog."
+        "Mengembangkan katalog responsif, menyinkronkan filter daftar produk admin dengan URL, serta mengembangkan dialog laporan penjualan dengan Embla Carousel dan grafik dasbor dengan Recharts.",
+        "Built a responsive catalog, synchronized filters on the admin product list with the URL, and developed a sales report dialog with Embla Carousel and dashboard charts with Recharts."
       ),
       technicalDetail(
-        bi(
-          "Pemeliharaan kode dan sanitasi input",
-          "Code maintenance and input sanitization"
-        ),
-        "Melakukan refactoring untuk meningkatkan keterbacaan dan pemeliharaan kode, serta menerapkan sanitasi input sisi klien menggunakan isomorphic-dompurify guna mengurangi risiko Cross-Site Scripting (XSS).",
-        "Refactored code to improve readability and maintainability, and implemented client-side input sanitization with isomorphic-dompurify to reduce Cross-Site Scripting (XSS) risks."
+        bi("Pemeliharaan kode", "Code maintenance"),
+        "Merapikan struktur hooks, stores, dan services agar lebih mudah dibaca dan dipelihara.",
+        "Refactored hooks, stores, and services to make the code easier to read and maintain."
       ),
     ],
     tech: [
@@ -944,8 +968,6 @@ export const projects: ProjectEntry[] = [
       "shadcn/ui (@base-ui/react)",
       "Embla Carousel",
       "Recharts",
-      "TanStack Table",
-      "isomorphic-dompurify",
       "Zod",
       "React Hook Form",
     ],
@@ -963,43 +985,46 @@ export const projects: ProjectEntry[] = [
       "An analytics dashboard prototype for tracking telecommunications service orders."
     ),
     description: bi(
-      "Purwarupa analitik Netmonk untuk PT Telkom Indonesia yang memantau pesanan layanan regional (NCX dan Scone) melalui antarmuka web dan dasbor Metabase.",
-      "An operational analytics prototype for PT Telkom Indonesia that tracks regional service orders (NCX and Scone) through a web interface and embedded Metabase dashboards."
+      "Purwarupa pemantauan pesanan layanan yang dimulai saat magang di Telkom Indonesia pada 2023. Versi skripsi UGM pada 2024 mempertahankan alur pemantauan, mencakup pesanan NCX dan Scone, serta menggunakan backend yang saya kembangkan sendiri untuk penelitian akses dasbor Metabase.",
+      "A service order-tracking prototype started during my 2023 internship at Telkom Indonesia. The 2024 UGM thesis version kept the tracking workflow, supported NCX and Scone orders, and used a backend I built to study access to Metabase dashboards."
     ),
     role: bi(
-      "Saya mengembangkan purwarupa antarmuka pemantauan pesanan dan merancang pengamanan akses ke dasbor Metabase tertanam.",
-      "I built the order monitoring prototype and designed secure access for its embedded Metabase dashboards."
+      "Saya mengembangkan antarmuka pemantauan pesanan saat magang. Untuk versi skripsi, saya mengembangkan backend dan merancang pengamanan akses ke dasbor Metabase tertanam.",
+      "I developed the order-tracking interface during the internship. For the thesis version, I built the backend and designed secure access to embedded Metabase dashboards."
     ),
     highlights: [
       {
         value: "7",
-        label: bi("divisi regional (TREG)", "regional divisions (TREG)"),
+        label: bi(
+          "opsi divisi regional (TREG)",
+          "regional filter options (TREG)"
+        ),
       },
-      { value: "40+", label: bi("Witel tercakup", "Witel covered") },
+      { value: "40+", label: bi("opsi wilayah Witel", "Witel filter options") },
     ],
     technicalDetails: [
       technicalDetail(
         bi("Pelacakan pesanan layanan", "Service order tracking"),
-        "Mengembangkan antarmuka pemantauan pesanan regional (NCX dan Scone) menggunakan React, Tailwind CSS, dan Netmonk Design System untuk 7 divisi regional (TREG) dan lebih dari 40 Witel di Indonesia.",
-        "Built regional service order tracking interfaces (NCX and Scone) with React, Tailwind CSS, and the Netmonk Design System for 7 regional divisions (TREG) and more than 40 Witel across Indonesia."
+        "Mengembangkan antarmuka pemantauan pesanan NCX dan Scone dengan React, Tailwind CSS, dan Netmonk Design System. Filter pada purwarupa versi skripsi menyediakan 7 pilihan TREG dan lebih dari 40 pilihan Witel.",
+        "Built NCX and Scone order-tracking interfaces with React, Tailwind CSS, and the Netmonk Design System. Filters in the thesis prototype offer 7 TREG options and more than 40 Witel options."
       ),
       technicalDetail(
         bi("Akses dasbor Metabase", "Metabase dashboard access"),
-        "Merancang arsitektur keamanan akses dasbor Metabase tertanam menggunakan token JWT bertanda tangan kriptografis dengan masa aktif 10 menit guna mengamankan visualisasi analitik operasional (dipertahankan sebagai skripsi sarjana di UGM).",
-        "Designed access security architectures for embedded Metabase dashboards leveraging cryptographic JWT signing with a 10-minute validity period to protect operational analytics (defended as undergraduate thesis at UGM)."
+        "Untuk skripsi UGM pada 2024, merancang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan yang berlaku selama 10 menit.",
+        "For my 2024 undergraduate thesis at UGM, I designed secure access to embedded Metabase dashboards using signed JWTs with a 10-minute lifetime."
       ),
       technicalDetail(
         bi("Autentikasi dual-token", "Dual-token authentication"),
-        "Mengimplementasikan sistem autentikasi dual-token dan mekanisme silent refresh menggunakan RTK Query untuk menangani penyegaran access token di latar belakang secara transparan tanpa mengganggu alur kerja pengguna.",
-        "Implemented dual-token authentication and silent refresh mechanisms utilizing RTK Query to execute background access token renewals without interrupting user workflows."
+        "Pada versi skripsi, mengimplementasikan autentikasi dengan access token dan refresh token, serta memperbarui access token di latar belakang menggunakan RTK Query.",
+        "In the thesis version, I implemented access and refresh tokens and used RTK Query to renew access tokens in the background."
       ),
       technicalDetail(
         bi(
           "Integrasi backend dan hak akses",
           "Backend integration and access control"
         ),
-        "Mengintegrasikan frontend dengan REST API Express.js dan basis data MongoDB (Mongoose), termasuk penerapan kontrol akses berbasis peran (RBAC) bertingkat.",
-        "Integrated the frontend with Express.js REST APIs and MongoDB (Mongoose), including multi-level role-based access control (RBAC)."
+        "Untuk versi skripsi, membangun REST API Express.js dengan MongoDB dan Mongoose, menerapkan kontrol akses berbasis peran, dan menghubungkan antarmuka ke API tersebut.",
+        "For the thesis version, I built an Express.js REST API backed by MongoDB and Mongoose, implemented role-based access control, and connected the frontend to the API."
       ),
       technicalDetail(
         bi("Pemeliharaan setelah magang", "Post-internship maintenance"),

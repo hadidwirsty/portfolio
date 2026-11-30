@@ -26,3 +26,15 @@ test("certifications filtering yields valid slices", () => {
   const other = filterCertifications(certifications, "other")
   assert.strictEqual(other.length, 2)
 })
+
+test("About shows the verified issue dates for its LinkedIn Learning certificates", () => {
+  assert.deepEqual(
+    certifications
+      .filter(({ issuer }) => issuer === "LinkedIn Learning")
+      .map(({ name, period }) => [name, period]),
+    [
+      ["Agile Foundations", { id: "18 Juni 2025", en: "18 June 2025" }],
+      ["React Essential Training", { id: "3 Juli 2025", en: "3 July 2025" }],
+    ]
+  )
+})

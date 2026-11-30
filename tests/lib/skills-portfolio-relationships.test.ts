@@ -71,7 +71,7 @@ test("public registry covers the approved explicit project evidence without orph
     assert.deepEqual(new Set(actual), expected, ref)
     relationships += actual.length
   }
-  assert.equal(relationships, 98)
+  assert.equal(relationships, 97)
 })
 
 test("selectors return the same relationships in either direction and handle unsupported inputs", () => {
@@ -177,10 +177,18 @@ test("P08 uses the approved public reference in the registry and both Portfolio 
   assert.ok(project)
   assert.ok(!isPublicProjectRef(project.id))
   assert.ok(!Object.hasOwn(publicSelectedWorks.projectsByRef, project.id))
-  assert.equal(publicSelectedWorks.projectsByRef[ref].ref, ref)
+  const card = publicSelectedWorks.projectsByRef[ref]
+  assert.equal(card.ref, ref)
   const timeline = publicProjectTimelineItems.find((item) => item.ref === ref)
   assert.ok(timeline)
   assert.equal(timeline.name, project.name)
+  for (const entry of [card, timeline]) {
+    assert.deepEqual(entry.company, { id: "Telkomsigma", en: "Telkomsigma" })
+    assert.equal(
+      entry.coverImage,
+      "/images/portfolio/10-maintenance-operations.png"
+    )
+  }
   assert.ok(!Object.hasOwn(timeline, "projectEntryId"))
   assert.ok(!Object.hasOwn(timeline, "id"))
   assert.deepEqual(getTechnologiesForProject(ref), [

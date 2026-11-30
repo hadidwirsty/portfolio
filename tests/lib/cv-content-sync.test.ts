@@ -10,6 +10,7 @@ import {
   getProjectTimelineItemById,
 } from "../../lib/portfolio-project-timeline-data.ts"
 import { PROJECT_WORK_AFFILIATION } from "../../lib/portfolio-experience-filter.ts"
+import { getStickerMetadata } from "../../lib/sticker-metadata.ts"
 import { TECH_CATEGORIES } from "../../lib/tech-stack-data.ts"
 
 // ---------------------------------------------------------------------------
@@ -25,6 +26,7 @@ test("CV language mapping routes to exact bilingual public PDF paths", () => {
     profile.cvFile.en,
     "/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf"
   )
+  assert.deepEqual(getStickerMetadata("cv")?.href, profile.cvFile)
 
   const idPdfPath = path.join(process.cwd(), "public", profile.cvFile.id)
   const enPdfPath = path.join(process.cwd(), "public", profile.cvFile.en)
@@ -141,8 +143,8 @@ test("Telkom Indonesia and Tumbuhin Digital experiences have accurate parameters
   assert.ok(tumbuhin, "Tumbuhin Digital entry must exist")
   assert.strictEqual(tumbuhin.period.id, "Mei 2026 – Jun 2026")
   assert.strictEqual(tumbuhin.period.en, "May 2026 – Jun 2026")
-  assert.strictEqual(tumbuhin.employmentType.id, "Paruh Waktu")
-  assert.strictEqual(tumbuhin.employmentType.en, "Part-Time")
+  assert.strictEqual(tumbuhin.employmentType.id, "Freelance")
+  assert.strictEqual(tumbuhin.employmentType.en, "Freelance")
 })
 
 // ---------------------------------------------------------------------------
@@ -309,9 +311,106 @@ test("IMAPS attributes Angular 18, NG-ZORRO, and RxJS without claiming Ant Desig
     assert.doesNotMatch(role, /Ant Design/i)
   }
 
+  const userManagement = imaps.technicalDetails?.find(
+    ({ title }) => title.en === "User management"
+  )
+  assert.ok(userManagement)
+  assert.doesNotMatch(JSON.stringify(userManagement), /\bRBAC\b/i)
+  assert.match(imaps.description.id, /seluruh kantor cabang BPJS Kesehatan/)
+  assert.match(imaps.description.en, /all BPJS Kesehatan branch offices/)
+
   const timeline = getProjectTimelineItemById("imaps")
   assert.ok(timeline)
   assert.deepStrictEqual(timeline.techStack, imaps.tech.slice(0, -1))
+})
+
+test("MONARA reflects confirmed ~40 standby service providers, 30-second refresh, and two work phases", () => {
+  const monara = projects.find(({ id }) => id === "monara")
+  assert.ok(monara)
+  assert.match(monara.period.en, /Feb–Mar 2025 and Dec 2025/)
+  assert.match(monara.description.id, /sekitar 40 penyedia layanan/)
+  assert.match(monara.description.en, /around 40 service providers/)
+  assert.ok(
+    monara.highlights?.some(
+      ({ value, label }) =>
+        value === "~40" &&
+        /penyedia layanan/.test(label.id) &&
+        /service providers/.test(label.en)
+    )
+  )
+
+  const dashboard = monara.technicalDetails?.find(
+    ({ title }) => title.en === "Ticket dashboards"
+  )
+  assert.ok(dashboard)
+  assert.match(
+    dashboard.description.en,
+    /The dashboard refreshes data every 30 seconds/
+  )
+  assert.match(
+    dashboard.description.id,
+    /Dasbor memperbarui data setiap 30 detik/
+  )
+})
+
+test("Info Tender distinguishes LPSE development from the SiRUP phase", () => {
+  const timeline = getProjectTimelineItemById("info-tender")
+  assert.ok(timeline)
+  assert.equal(timeline.startMonth, "2025-01")
+  assert.equal(timeline.period.en, "Jan–Jul 2025 and Jul–Aug 2026")
+
+  const project = projects.find(({ id }) => id === "info-tender")
+  assert.ok(project)
+  assert.match(project.role.en, /In 2025.*LPSE.*In July–August 2026.*SiRUP/)
+})
+
+test("Caterine documents the confirmed CAB workflows and current upload limits", () => {
+  const project = projects.find(({ id }) => id === "caterine-cm")
+  assert.ok(project)
+  const approvals = project.technicalDetails?.find(
+    ({ title }) => title.en === "Change approvals"
+  )
+  const documents = project.technicalDetails?.find(
+    ({ title }) => title.en === "Risk document validation"
+  )
+  assert.ok(approvals && documents)
+  assert.match(
+    approvals.description.en,
+    /adding, reassigning, and removing reviewers and taking over reviews/
+  )
+  assert.match(documents.description.en, /35 document types/)
+  assert.match(documents.description.en, /10 MB limit per file and 10 MB total/)
+})
+
+test("WBS describes the verified intake sources and ClamAV integration", () => {
+  const project = projects.find(({ id }) => id === "wbs")
+  assert.ok(project)
+  assert.doesNotMatch(JSON.stringify(project), /ISO 37002/)
+  const registration = project.technicalDetails?.find(
+    ({ title }) => title.en === "Report registration"
+  )
+  assert.ok(registration)
+  assert.match(
+    registration.description.id,
+    /Email, Telepon, Surat, Web, dan Lainnya/
+  )
+  assert.match(
+    project.role.en,
+    /integrated evidence uploads with the ClamAV scanning service/
+  )
+})
+
+test("CART describes maintenance of scan template dialogs", () => {
+  const project = projects.find(({ id }) => id === "cart")
+  assert.ok(project)
+  const templates = project.technicalDetails?.find(
+    ({ title }) => title.en === "Scan template dialogs"
+  )
+  assert.ok(templates)
+  assert.match(
+    templates.description.en,
+    /Fixed dialogs for creating, viewing, editing, and deleting scan templates/
+  )
 })
 
 test("Tech Stack evidence keeps Ant Design and NG-ZORRO separate and Vitest attributed to HiBlow Fleet", () => {
@@ -332,12 +431,14 @@ test("Tech Stack evidence keeps Ant Design and NG-ZORRO separate and Vitest attr
   )
 })
 
-test("The public-safe enterprise maintenance project wording is preserved", () => {
+test("The public-safe enterprise maintenance project wording is preserved and separates procurement vs partner portal", () => {
   const titleEn = "Enterprise Web Applications Maintenance & Operations Portal"
   const titleId = "Pemeliharaan Aplikasi Web Enterprise & Portal Operasional"
   const project = projects.find(({ name }) => name === titleEn)
   assert.ok(project)
   assert.strictEqual(getProjectTimelineItemById(project.id)?.name, titleEn)
+  assert.match(project.role.id, /aplikasi pengadaan[\s\S]*portal kemitraan/)
+  assert.match(project.role.en, /procurement application[\s\S]*partner portal/)
   assert.ok(
     experience.some(({ points }) =>
       points.some(
@@ -347,6 +448,26 @@ test("The public-safe enterprise maintenance project wording is preserved", () =
       )
     )
   )
+})
+
+test("PIS MARS attributes Blazor component standardization to 384 C# files rather than Razor files", () => {
+  const pisMars = projects.find(({ id }) => id === "pis-mars")
+  assert.ok(pisMars)
+  assert.doesNotMatch(JSON.stringify(pisMars), /\bRazor\b/i)
+  assert.ok(
+    pisMars.highlights?.some(
+      ({ value, label }) =>
+        value === "384" &&
+        label.id.includes("berkas C#") &&
+        label.en.includes("C# files")
+    )
+  )
+  const standardization = pisMars.technicalDetails?.find(
+    ({ title }) => title.en === "Blazor component standardization"
+  )
+  assert.ok(standardization)
+  assert.match(standardization.description.id, /384 berkas C#/)
+  assert.match(standardization.description.en, /384 C# files/)
 })
 
 test("Project timeline items reflect verified tech stacks (IMAPS Angular 18, CART Nuxt/Vue, etc.)", () => {
