@@ -228,6 +228,7 @@ export const projects: ProjectEntry[] = [
       "Vitest",
       "Zod",
     ],
+    link: "https://github.com/hadidwirsty/hiblow-fleet-demo",
   },
   {
     id: "is-ware",
