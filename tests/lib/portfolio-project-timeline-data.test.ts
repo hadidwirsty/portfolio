@@ -132,10 +132,10 @@ test("Chronology: items are strictly sorted from oldest (2023-01) to newest (202
   const expectedOrder = [
     "netmonk", // 2023-01
     "imaps", // 2024-11
-    "cart", // 2025-01
+    "cart", // 2025-01 (tie 1)
+    "info-tender", // 2025-01 (tie 2)
     "monara", // 2025-02
     "alisa", // 2025-04
-    "info-tender", // 2025-05
     "is-ware", // 2025-07
     "caterine-cm", // 2025-08
     "wbs", // 2025-12

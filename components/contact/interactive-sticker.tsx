@@ -45,6 +45,10 @@ export function InteractiveSticker({
   onDragEnd,
 }: InteractiveStickerProps) {
   const meta = getStickerMetadata(id)
+  const localizedHref = useT(
+    typeof meta?.href === "object" ? meta.href : undefined
+  )
+  const href = typeof meta?.href === "string" ? meta.href : localizedHref
   const popoverData = ui.stickerPopovers[id as keyof typeof ui.stickerPopovers]
   const translatedPopover = useT(popoverData)
   const popoverText = translatedPopover || meta?.name || id
@@ -257,14 +261,13 @@ export function InteractiveSticker({
       </div>
     ) : null
 
-  if (meta?.type === "link" && meta.href) {
-    const isExternal =
-      meta.href.startsWith("http://") || meta.href.startsWith("https://")
+  if (meta?.type === "link" && href) {
+    const isExternal = href.startsWith("http://") || href.startsWith("https://")
 
     return (
       <motion.a
         {...commonProps}
-        href={meta.href}
+        href={href}
         target={isExternal ? "_blank" : undefined}
         rel={isExternal ? "noopener noreferrer" : undefined}
         download={meta.download ? true : undefined}

@@ -95,7 +95,6 @@ export const PUBLIC_PROJECT_TECHNOLOGIES = {
     "tanstack-query",
     "zustand",
     "react-hook-form",
-    "tanstack-table",
     "recharts",
     "zod",
   ],

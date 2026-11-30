@@ -26,6 +26,7 @@ function CertificationsSection() {
 
   const showAllLabel = useT(ui.showAllCerts)
   const showLessLabel = useT(ui.showLessCerts)
+  const remainingLabel = useT({ id: "lainnya", en: "more" })
 
   const counts = React.useMemo(() => getCertificationCounts(certifications), [])
 
@@ -89,7 +90,7 @@ function CertificationsSection() {
               text={
                 expanded
                   ? showLessLabel
-                  : `${showAllLabel} (${filteredCerts.length - INITIAL_VISIBLE_COUNT} lainnya)`
+                  : `${showAllLabel} (${filteredCerts.length - INITIAL_VISIBLE_COUNT} ${remainingLabel})`
               }
             />
             <ChevronDown

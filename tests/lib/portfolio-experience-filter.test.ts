@@ -123,9 +123,9 @@ test("Telkomsigma filter returns all 10 Telkomsigma projects sorted newest first
     "wbs",
     "caterine-cm",
     "is-ware",
-    "info-tender",
     "alisa",
     "monara",
+    "info-tender",
     "cart",
     "imaps",
   ]

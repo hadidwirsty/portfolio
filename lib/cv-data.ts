@@ -1,5 +1,11 @@
 import type { Lang } from "@/lib/language-context"
 
+import {
+  CERTIFICATES_DATA,
+  CERTIFICATION_ISSUERS,
+  OTHER_CREDENTIALS,
+} from "./certifications-data.ts"
+
 export type Bi = Record<Lang, string>
 
 export function bi(id: string, en: string): Bi {
@@ -22,8 +28,8 @@ export const profile = {
     "Building clean, fast, and maintainable web interfaces."
   ),
   summary: bi(
-    "Frontend Engineer lulusan Ilmu Komputer UGM (IPK 3,74/4,00) dengan 2 tahun pengalaman profesional mengembangkan aplikasi web enterprise di Telkomsigma, serta 1 tahun pengalaman magang di Telkom Indonesia. Berfokus pada TypeScript, React, dan Next.js, dengan penerapan antarmuka modular, pengujian frontend komprehensif, serta praktik keamanan web sisi klien yang andal.",
-    "Frontend Engineer and UGM Computer Science graduate (GPA 3.74/4.00) with 2 years of professional experience developing enterprise web applications at Telkomsigma, plus a 1-year software development internship at Telkom Indonesia. Specializing in TypeScript, React, and Next.js, with a strong focus on modular architecture, comprehensive frontend testing, and client-side web security."
+    "Frontend Engineer lulusan Ilmu Komputer UGM (IPK 3,74/4,00) dengan 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun magang di Telkom Indonesia. Membangun antarmuka web modular dengan TypeScript, React, dan Next.js. Berpengalaman mengerjakan alur kerja enterprise, dasbor operasional, pengujian frontend dengan Vitest, dan keamanan sisi klien.",
+    "Frontend Engineer and UGM Computer Science graduate (GPA 3.74/4.00) with 2 years of professional experience at Telkomsigma and a 1-year internship at Telkom Indonesia. Builds modular web interfaces with TypeScript, React, and Next.js. Experience includes enterprise workflows, operational dashboards, frontend testing with Vitest, and client-side security."
   ),
   email: "m.hadid.2001@gmail.com",
   linkedin: {
@@ -56,20 +62,17 @@ export const profile = {
   },
   metrics: [
     {
-      value: "2+",
-      label: bi("Tahun Pengalaman", "Years of Experience"),
-      description: bi(
-        "Frontend & Aplikasi Enterprise",
-        "Frontend & Enterprise Web"
+      value: "2",
+      label: bi(
+        "Tahun Pengalaman Profesional",
+        "Years of Professional Experience"
       ),
+      description: bi("Telkomsigma", "Telkomsigma"),
     },
     {
-      value: "10+",
-      label: bi("Aplikasi Web Enterprise", "Enterprise Web Apps"),
-      description: bi(
-        "Telkomsigma & Produk Digital",
-        "Telkomsigma & Digital Products"
-      ),
+      value: "10",
+      label: bi("Inisiatif Web Enterprise", "Enterprise Web Initiatives"),
+      description: bi("Telkomsigma", "Telkomsigma"),
     },
     {
       value: "3,74",
@@ -81,12 +84,9 @@ export const profile = {
       ),
     },
     {
-      value: "100%",
-      label: bi("Tingkat Kelulusan Tes", "Automated Test Pass Rate"),
-      description: bi(
-        "297 Pengujian Vitest & Audit Dokumen",
-        "297 Vitest Tests & Document Audit"
-      ),
+      value: "1",
+      label: bi("Tahun Magang", "Year of Internship Experience"),
+      description: bi("Telkom Indonesia", "Telkom Indonesia"),
     },
   ],
 }
@@ -349,102 +349,58 @@ export type CertificationEntry = {
   period: Bi | string
 }
 
+const ABOUT_CERTIFICATION_IDS = [
+  "dicoding-react-expert",
+  "dicoding-fe-tools",
+  "dicoding-fe-fundamental",
+  "dicoding-aws-cloud",
+  "linkedin-agile-foundations",
+  "linkedin-react-essential",
+  "dicoding-backend-pemula",
+  "dicoding-react-fundamental",
+  "dicoding-react-pemula",
+  "dicoding-sql-dasar",
+  "dicoding-data-science",
+  "dicoding-python-dasar",
+  "dicoding-python-prosedural",
+  "dicoding-js-dasar",
+  "dicoding-fe-pemula",
+  "dicoding-web-dasar",
+  "dicoding-project-management",
+]
+
 export const certifications: CertificationEntry[] = [
-  {
-    name: "Menjadi React Web Developer Expert",
-    issuer: "Dicoding Indonesia",
-    period: bi("Okt 2024 – Okt 2027", "Oct 2024 – Oct 2027"),
-  },
-  {
-    name: "Belajar Tools Front-End Web Intermediate",
-    issuer: "Dicoding Indonesia",
-    period: bi("Okt 2024 – Okt 2027", "Oct 2024 – Oct 2027"),
-  },
-  {
-    name: "Belajar Fundamental Front-End Web Development",
-    issuer: "Dicoding Indonesia",
-    period: bi("Sep 2024 – Sep 2027", "Sep 2024 – Sep 2027"),
-  },
-  {
-    name: "Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)",
-    issuer: "Dicoding Indonesia",
-    period: bi("Sep 2024 – Sep 2027", "Sep 2024 – Sep 2027"),
-  },
-  {
-    name: "Agile Foundations",
-    issuer: "LinkedIn Learning",
-    period: bi("Jul 2025", "Jul 2025"),
-  },
-  {
-    name: "React Essential Training",
-    issuer: "LinkedIn Learning",
-    period: "Jul 2025",
-  },
-  {
-    name: "Belajar Back-End Pemula dengan JavaScript",
-    issuer: "Dicoding Indonesia",
-    period: bi("Okt 2024 – Okt 2027", "Oct 2024 – Oct 2027"),
-  },
-  {
-    name: "Belajar Fundamental Aplikasi Web dengan React",
-    issuer: "Dicoding Indonesia",
-    period: bi("Agu 2024 – Agu 2027", "Aug 2024 – Aug 2027"),
-  },
-  {
-    name: "Belajar Membuat Aplikasi Web dengan React",
-    issuer: "Dicoding Indonesia",
-    period: bi("Agu 2024 – Agu 2027", "Aug 2024 – Aug 2027"),
-  },
-  {
-    name: "Belajar Dasar Structured Query Language (SQL)",
-    issuer: "Dicoding Indonesia",
-    period: bi("Jan 2025 – Jan 2028", "Jan 2025 – Jan 2028"),
-  },
-  {
-    name: "Belajar Dasar Data Science",
-    issuer: "Dicoding Indonesia",
-    period: bi("Jan 2025 – Jan 2028", "Jan 2025 – Jan 2028"),
-  },
-  {
-    name: "Memulai Pemrograman dengan Python",
-    issuer: "Dicoding Indonesia",
-    period: bi("Jan 2025 – Jan 2028", "Jan 2025 – Jan 2028"),
-  },
-  {
-    name: "Belajar Pemrograman Prosedural dengan Python",
-    issuer: "Dicoding Indonesia",
-    period: bi("Jan 2024 – Jan 2027", "Jan 2024 – Jan 2027"),
-  },
-  {
-    name: "Belajar Dasar Pemrograman JavaScript",
-    issuer: "Dicoding Indonesia",
-    period: bi("Agu 2024 – Agu 2027", "Aug 2024 – Aug 2027"),
-  },
-  {
-    name: "Belajar Membuat Front-End Web untuk Pemula",
-    issuer: "Dicoding Indonesia",
-    period: bi("Agu 2024 – Agu 2027", "Aug 2024 – Aug 2027"),
-  },
-  {
-    name: "Belajar Dasar Pemrograman Web",
-    issuer: "Dicoding Indonesia",
-    period: bi("Agu 2024 – Agu 2027", "Aug 2024 – Aug 2027"),
-  },
-  {
-    name: "Belajar Dasar Manajemen Proyek",
-    issuer: "Dicoding Indonesia",
-    period: bi("Jan 2024 – Jan 2027", "Jan 2024 – Jan 2027"),
-  },
-  {
-    name: "EF SET English Certification",
-    issuer: "English First",
-    period: "Aug 2024",
-  },
-  {
-    name: "Magang Generasi Bertalenta BUMN (MAGENTA)",
-    issuer: "FHCI BUMN",
-    period: bi("Feb 2024 – Berlaku Seumur Hidup", "Feb 2024 – No Expiration"),
-  },
+  ...ABOUT_CERTIFICATION_IDS.map((id) => {
+    const certificate = CERTIFICATES_DATA.find((item) => item.id === id)
+    if (!certificate?.issuedAt) {
+      throw new Error(`Missing issue date for ${id}`)
+    }
+
+    const { issuedAt, expiresAt, issuerId, title } = certificate
+    const period = (locale: string) => {
+      const formatter = new Intl.DateTimeFormat(locale, {
+        timeZone: "UTC",
+        year: "numeric",
+        month: expiresAt ? "short" : "long",
+        day: expiresAt ? undefined : "numeric",
+      })
+      const issued = formatter.format(new Date(issuedAt))
+      return expiresAt
+        ? `${issued} – ${formatter.format(new Date(expiresAt))}`
+        : issued
+    }
+
+    return {
+      name: title,
+      issuer: CERTIFICATION_ISSUERS[issuerId].name,
+      period: bi(period("id-ID"), period("en-GB")),
+    }
+  }),
+  ...OTHER_CREDENTIALS.map(({ title, issuer, period }) => ({
+    name: title,
+    issuer,
+    period,
+  })),
 ]
 
 export type AchievementEntry = {

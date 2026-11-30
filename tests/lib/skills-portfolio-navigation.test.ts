@@ -23,12 +23,12 @@ const skills = publicSkillsInPractice.flatMap(({ skills }) => skills)
 const skillIds = new Set(skills.map(({ id }) => id))
 const p08 = "enterprise-web-maintenance-operations"
 
-test("the picker projects all 98 public relations in Selected Works order", () => {
+test("the picker projects all 97 public relations in Selected Works order", () => {
   const all = publicSelectedWorks.filters.find(({ id }) => id === "all")
   assert.ok(all)
   assert.equal(publicSkillsInPractice.length, 6)
   assert.equal(skillIds.size, 25)
-  assert.equal(skills.flatMap(({ projects }) => projects).length, 98)
+  assert.equal(skills.flatMap(({ projects }) => projects).length, 97)
   for (const skill of skills) {
     const related = new Set(getProjectsForTechnology(skill.id))
     assert.deepEqual(
