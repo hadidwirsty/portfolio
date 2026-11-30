@@ -1,40 +1,46 @@
 import test from "node:test"
 import assert from "node:assert"
-import { certifications } from "../../lib/cv-data.ts"
+import { aboutCertifications } from "../../lib/cv-data.ts"
 import {
-  filterCertifications,
-  getCertificationCounts,
-} from "../../lib/certifications-helper.ts"
+  CERTIFICATES_DATA,
+  OTHER_CREDENTIALS,
+} from "../../lib/certifications-data.ts"
 
-test("certifications data has all required attributes", () => {
-  assert.strictEqual(certifications.length, 19)
-  for (const cert of certifications) {
-    assert.ok(cert.name)
-    assert.doesNotMatch(cert.name, /\bAcEPT\b/)
-    assert.ok(cert.issuer)
-    assert.ok(cert.period)
-  }
-})
+test("About shows two selected credentials with their official verification links", () => {
+  const reactExpert = CERTIFICATES_DATA.find(
+    ({ id }) => id === "dicoding-react-expert"
+  )
+  const efSet = OTHER_CREDENTIALS.find(({ id }) => id === "other-ef-set")
+  assert.ok(reactExpert && efSet)
 
-test("certifications filtering yields valid slices", () => {
-  const counts = getCertificationCounts(certifications)
-  assert.strictEqual(counts.all, 19)
-  const dicoding = filterCertifications(certifications, "dicoding")
-  assert.strictEqual(dicoding.length, 15)
-  const linkedin = filterCertifications(certifications, "linkedin")
-  assert.strictEqual(linkedin.length, 2)
-  const other = filterCertifications(certifications, "other")
-  assert.strictEqual(other.length, 2)
-})
-
-test("About shows the verified issue dates for its LinkedIn Learning certificates", () => {
   assert.deepEqual(
-    certifications
-      .filter(({ issuer }) => issuer === "LinkedIn Learning")
-      .map(({ name, period }) => [name, period]),
-    [
-      ["Agile Foundations", { id: "18 Juni 2025", en: "18 June 2025" }],
-      ["React Essential Training", { id: "3 Juli 2025", en: "3 July 2025" }],
-    ]
+    aboutCertifications.map(({ id, name, credentialUrl }) => ({
+      id,
+      name,
+      credentialUrl,
+    })),
+    [reactExpert, efSet].map(({ id, title, credentialUrl }) => ({
+      id,
+      name: title,
+      credentialUrl,
+    }))
+  )
+  assert.deepEqual(aboutCertifications[0].period, {
+    id: "Okt 2024 – Okt 2027",
+    en: "Oct 2024 – Oct 2027",
+  })
+  assert.deepEqual(aboutCertifications[1].detail, efSet.assessment?.level)
+})
+
+test("Learning Archive retains the verified LinkedIn Learning issue dates", () => {
+  assert.equal(
+    CERTIFICATES_DATA.find(({ id }) => id === "linkedin-agile-foundations")
+      ?.issuedAt,
+    "2025-06-18"
+  )
+  assert.equal(
+    CERTIFICATES_DATA.find(({ id }) => id === "linkedin-react-essential")
+      ?.issuedAt,
+    "2025-07-03"
   )
 })

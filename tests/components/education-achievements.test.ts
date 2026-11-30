@@ -11,7 +11,10 @@ test("education has UGM CS entry with thesis details", () => {
   assert.strictEqual(education.length, 2)
   const ugm = education[0]
   assert.ok(ugm.institution.includes("Universitas Gadjah Mada"))
-  assert.ok(ugm.extra)
+  assert.strictEqual(
+    ugm.thesis?.url,
+    "https://etd.repository.ugm.ac.id/penelitian/detail/239217"
+  )
   assert.strictEqual(ugm.period, "2020 – 2024")
 })
 

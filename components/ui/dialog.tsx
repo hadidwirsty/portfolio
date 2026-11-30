@@ -6,6 +6,9 @@ import { X } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
+const floatingDialogCloseClassName =
+  "absolute top-0 right-0 grid size-11 cursor-pointer place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none motion-reduce:transition-none"
+
 function Dialog(props: React.ComponentProps<typeof DialogPrimitive.Root>) {
   return <DialogPrimitive.Root data-slot="dialog" {...props} />
 }
@@ -49,18 +52,28 @@ function DialogContent({
   className,
   children,
   hideCloseButton = false,
+  variant = "default",
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Popup> & {
   backdropClassName?: string
   hideCloseButton?: boolean
+  variant?: "default" | "floating"
 }) {
   return (
     <DialogPortal>
-      <DialogBackdrop className={backdropClassName} />
+      <DialogBackdrop
+        className={cn(
+          variant === "floating" &&
+            "bg-black/90 backdrop-blur-sm motion-reduce:transition-none",
+          backdropClassName
+        )}
+      />
       <DialogPrimitive.Popup
         data-slot="dialog-content"
         className={cn(
           "fixed top-1/2 left-1/2 z-50 grid w-[calc(100%-2rem)] max-w-xl -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-border/50 bg-background p-6 shadow-2xl transition-all duration-200 outline-none select-text data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 sm:max-w-2xl",
+          variant === "floating" &&
+            "max-h-[calc(100dvh-2rem)] gap-0 rounded-none border-0 bg-transparent text-white shadow-none motion-reduce:transition-none sm:max-w-3xl",
           className
         )}
         {...props}
@@ -143,4 +156,5 @@ export {
   DialogTitle,
   DialogDescription,
   DialogClose,
+  floatingDialogCloseClassName,
 }

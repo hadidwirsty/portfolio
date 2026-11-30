@@ -1,126 +1,60 @@
 "use client"
 
-import * as React from "react"
-import { Award, Calendar, HeartHandshake, Trophy, Users } from "lucide-react"
-
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { SectionHeading } from "@/components/section-heading"
-import {
-  achievements,
-  nav,
-  organizations,
-  ui,
-  volunteering,
-  type AchievementEntry,
-  type OrganizationEntry,
-} from "@/lib/cv-data"
-import { useT } from "@/lib/language-context"
+import { Card, CardContent } from "@/components/ui/card"
+import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
+import { achievements, himakomLeadership, nav } from "@/lib/cv-data"
+import { useLanguage } from "@/lib/language-context"
 
 function AchievementsSection() {
-  const orgLabel = useT(ui.organization)
-  const volunteerLabel = useT(ui.volunteering)
+  const { lang } = useLanguage()
+  const entries = [
+    ...achievements.map(({ title, issuer, period }) => ({
+      title: title[lang],
+      name: issuer,
+      period: period[lang],
+    })),
+    {
+      title: himakomLeadership.role[lang],
+      name: himakomLeadership.org,
+      period: himakomLeadership.period,
+    },
+  ]
 
   return (
     <section
       id="achievements"
-      className="scroll-mt-20 bg-muted/30 py-16 sm:py-24"
+      className="min-w-0 scroll-mt-20 md:row-span-2 md:grid md:grid-rows-subgrid"
     >
-      <div className="mx-auto max-w-5xl px-6">
-        <SectionHeading index="06" title={nav.achievements} />
+      <SectionHeading
+        title={nav.achievements}
+        className="mb-4 sm:mb-6 lg:mb-8"
+      />
 
-        {/* Achievements / Awards Grid */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {achievements.map((item, idx) => (
-            <AchievementCard
-              key={item.title.id}
-              item={item}
-              isFirst={idx === 0}
-            />
-          ))}
-        </div>
-
-        {/* Organizations & Volunteering Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2">
-          {/* Organizations Card */}
-          <Card className="border-border/50 bg-card/80 p-6 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:border-border hover:shadow-md">
-            <CardHeader className="flex flex-row items-center gap-2.5 border-b border-border/50 p-0 pb-4">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                <Users className="size-4" />
-              </div>
-              <CardTitle className="font-heading text-sm font-medium tracking-wide uppercase">
-                {orgLabel}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 p-0 pt-4">
-              {organizations.map((org) => (
-                <OrgRow key={`${org.org}-${org.period}`} entry={org} />
-              ))}
-            </CardContent>
-          </Card>
-
-          {/* Volunteering Card */}
-          <Card className="border-border/50 bg-card/80 p-6 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:border-border hover:shadow-md">
-            <CardHeader className="flex flex-row items-center gap-2.5 border-b border-border/50 p-0 pb-4">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
-                <HeartHandshake className="size-4" />
-              </div>
-              <CardTitle className="font-heading text-sm font-medium tracking-wide uppercase">
-                {volunteerLabel}
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-4 p-0 pt-4">
-              {volunteering.map((org) => (
-                <OrgRow key={`${org.org}-${org.period}`} entry={org} />
-              ))}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
+      <Card className="feature-panel @container p-4 sm:p-6">
+        <FeaturePanelBackground />
+        <CardContent className="p-0">
+          <ul className="divide-y divide-border/50">
+            {entries.map(({ title, name, period }) => (
+              <li
+                key={`${name}-${period}`}
+                className="grid grid-cols-1 items-baseline gap-x-4 gap-y-1 py-3 first:pt-0 last:pb-0 sm:py-4 @lg:grid-cols-[minmax(0,1fr)_auto]"
+              >
+                <div>
+                  <p className="font-heading font-medium text-foreground">
+                    {title}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">{name}</p>
+                </div>
+                <span className="font-mono text-xs text-muted-foreground">
+                  {period}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </CardContent>
+      </Card>
     </section>
-  )
-}
-
-function AchievementCard({
-  item,
-  isFirst,
-}: {
-  item: AchievementEntry
-  isFirst: boolean
-}) {
-  const title = useT(item.title)
-
-  return (
-    <Card className="flex flex-row items-start gap-4 border-border/50 bg-card/80 p-5 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:border-border hover:shadow-md">
-      <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400">
-        {isFirst ? <Trophy className="size-5" /> : <Award className="size-5" />}
-      </div>
-      <CardContent className="space-y-1 p-0">
-        <p className="font-heading text-sm leading-snug font-medium text-foreground">
-          {title}
-        </p>
-        <p className="text-xs text-muted-foreground">{item.issuer}</p>
-        <span className="flex items-center gap-1 font-mono text-[0.7rem] text-muted-foreground/80">
-          <Calendar className="size-2.5" />
-          {item.period}
-        </span>
-      </CardContent>
-    </Card>
-  )
-}
-
-function OrgRow({ entry }: { entry: OrganizationEntry }) {
-  const role = useT(entry.role)
-
-  return (
-    <div className="flex items-start justify-between gap-3 text-sm">
-      <div>
-        <p className="font-medium text-foreground/90">{role}</p>
-        <p className="text-xs text-muted-foreground">{entry.org}</p>
-      </div>
-      <span className="shrink-0 font-mono text-[0.7rem] text-muted-foreground">
-        {entry.period}
-      </span>
-    </div>
   )
 }
 

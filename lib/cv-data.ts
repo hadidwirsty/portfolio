@@ -99,18 +99,17 @@ export const nav = {
   skills: bi("Keahlian", "Skills"),
   education: bi("Pendidikan", "Education"),
   certifications: bi("Sertifikasi", "Certifications"),
-  achievements: bi("Prestasi & Organisasi", "Achievements & Organizations"),
+  achievements: bi("Prestasi & Kepemimpinan", "Achievements & Leadership"),
   contact: bi("Kontak", "Contact"),
 }
 
 export const ui = {
   downloadCv: bi("Unduh CV", "Download CV"),
+  viewPortfolio: bi("Lihat Portofolio", "View Portfolio"),
   contactMe: bi("Hubungi Saya", "Contact Me"),
   contactPrompt: bi("Mari berdiskusi.", "Let’s connect."),
   present: bi("Sekarang", "Present"),
   keyProjects: bi("Proyek Terkait", "Related Projects"),
-  showAllCerts: bi("Tampilkan Semua Sertifikasi", "Show All Certifications"),
-  showLessCerts: bi("Tampilkan Lebih Sedikit", "Show Less"),
   viewProject: bi("Lihat Detail", "View Details"),
   experienceDialog: {
     viewDetails: bi("Lihat detail", "View details"),
@@ -217,8 +216,8 @@ export const subpages = {
   about: {
     title: bi("Tentang", "About"),
     description: bi(
-      "Frontend Engineer yang berfokus pada TypeScript, React, Next.js, dan pengembangan aplikasi web enterprise berperforma tinggi.",
-      "Frontend Engineer specializing in TypeScript, React, Next.js, and high-performance enterprise web applications."
+      "Saya membangun dasbor operasional dan alur persetujuan untuk aplikasi enterprise. Saya menggunakan TypeScript, React, dan Next.js untuk menerjemahkan kebutuhan bisnis menjadi antarmuka yang mudah digunakan dan dipelihara.",
+      "I build operational dashboards and approval workflows for enterprise applications. I use TypeScript, React, and Next.js to turn business requirements into interfaces that are easy to use and maintain."
     ),
   },
   contact: {
@@ -326,7 +325,10 @@ export type EducationEntry = {
   degree: Bi
   period: string
   score: Bi
-  extra?: Bi
+  thesis?: {
+    title: Bi
+    url: string
+  }
 }
 
 export const education: EducationEntry[] = [
@@ -339,10 +341,13 @@ export const education: EducationEntry[] = [
     ),
     period: "2020 – 2024",
     score: bi("3,74 / 4,00", "3.74 / 4.00"),
-    extra: bi(
-      "Skripsi: Keamanan Akses Embed Dashboard Metabase dengan JSON Web Token (JWT) pada Purwarupa Web Analytics Netmonk.",
-      "Thesis: Securing Access to Embed Metabase Dashboards With JSON Web Token (JWT) in Netmonk's Prototype Web Analytics."
-    ),
+    thesis: {
+      title: bi(
+        "Keamanan Akses Embed Dashboard Metabase dengan JSON Web Token (JWT) pada Purwarupa Web Analytics Netmonk",
+        "Securing Access to Embed Metabase Dashboards With JSON Web Token (JWT) in Netmonk's Prototype Web Analytics"
+      ),
+      url: "https://etd.repository.ugm.ac.id/penelitian/detail/239217",
+    },
   },
   {
     id: "sman1-smg",
@@ -354,69 +359,67 @@ export const education: EducationEntry[] = [
 ]
 
 export type CertificationEntry = {
+  id: string
   name: string
   issuer: string
-  period: Bi | string
+  period: Bi
+  credentialUrl: string
+  detail?: Bi
 }
 
-const ABOUT_CERTIFICATION_IDS = [
-  "dicoding-react-expert",
-  "dicoding-fe-tools",
-  "dicoding-fe-fundamental",
-  "dicoding-aws-cloud",
-  "linkedin-agile-foundations",
-  "linkedin-react-essential",
-  "dicoding-backend-pemula",
-  "dicoding-react-fundamental",
-  "dicoding-react-pemula",
-  "dicoding-sql-dasar",
-  "dicoding-data-science",
-  "dicoding-python-dasar",
-  "dicoding-python-prosedural",
-  "dicoding-js-dasar",
-  "dicoding-fe-pemula",
-  "dicoding-web-dasar",
-  "dicoding-project-management",
-]
+const reactExpert = CERTIFICATES_DATA.find(
+  (certificate) => certificate.id === "dicoding-react-expert"
+)
+const efSet = OTHER_CREDENTIALS.find(
+  (certificate) => certificate.id === "other-ef-set"
+)
 
-export const certifications: CertificationEntry[] = [
-  ...ABOUT_CERTIFICATION_IDS.map((id) => {
-    const certificate = CERTIFICATES_DATA.find((item) => item.id === id)
-    if (!certificate?.issuedAt) {
-      throw new Error(`Missing issue date for ${id}`)
-    }
+if (
+  !reactExpert?.issuedAt ||
+  !reactExpert.expiresAt ||
+  !reactExpert.credentialUrl
+) {
+  throw new Error(
+    "Missing dates or credential URL for React Web Developer Expert"
+  )
+}
+if (!efSet?.credentialUrl) {
+  throw new Error("Missing credential URL for EF SET")
+}
 
-    const { issuedAt, expiresAt, issuerId, title } = certificate
-    const period = (locale: string) => {
-      const formatter = new Intl.DateTimeFormat(locale, {
-        timeZone: "UTC",
-        year: "numeric",
-        month: expiresAt ? "short" : "long",
-        day: expiresAt ? undefined : "numeric",
-      })
-      const issued = formatter.format(new Date(issuedAt))
-      return expiresAt
-        ? `${issued} – ${formatter.format(new Date(expiresAt))}`
-        : issued
-    }
+const reactIssuedAt = new Date(reactExpert.issuedAt)
+const reactExpiresAt = new Date(reactExpert.expiresAt)
+const formatReactPeriod = (locale: string) => {
+  const monthYear = new Intl.DateTimeFormat(locale, {
+    timeZone: "UTC",
+    year: "numeric",
+    month: "short",
+  })
+  return `${monthYear.format(reactIssuedAt)} – ${monthYear.format(reactExpiresAt)}`
+}
 
-    return {
-      name: title,
-      issuer: CERTIFICATION_ISSUERS[issuerId].name,
-      period: bi(period("id-ID"), period("en-GB")),
-    }
-  }),
-  ...OTHER_CREDENTIALS.map(({ title, issuer, period }) => ({
-    name: title,
-    issuer,
-    period,
-  })),
+export const aboutCertifications: CertificationEntry[] = [
+  {
+    id: reactExpert.id,
+    name: reactExpert.title,
+    issuer: CERTIFICATION_ISSUERS[reactExpert.issuerId].name,
+    period: bi(formatReactPeriod("id-ID"), formatReactPeriod("en-GB")),
+    credentialUrl: reactExpert.credentialUrl,
+  },
+  {
+    id: efSet.id,
+    name: efSet.title,
+    issuer: efSet.issuer,
+    period: efSet.period,
+    credentialUrl: efSet.credentialUrl,
+    detail: efSet.assessment?.level,
+  },
 ]
 
 export type AchievementEntry = {
   title: Bi
   issuer: string
-  period: string
+  period: Bi
 }
 
 export const achievements: AchievementEntry[] = [
@@ -426,7 +429,7 @@ export const achievements: AchievementEntry[] = [
       "3rd Place, Data Analysis Category – DEXA-DIKE Innovation Award 2022"
     ),
     issuer: "DIKE (Lab RPDL) & Dexa Group",
-    period: "Oct 2022",
+    period: bi("Okt 2022", "Oct 2022"),
   },
   {
     title: bi(
@@ -434,7 +437,7 @@ export const achievements: AchievementEntry[] = [
       "Hackathon Finalist – HackGov UGM 2021"
     ),
     issuer: "HackGov UGM",
-    period: "Aug 2021",
+    period: bi("Agu 2021", "Aug 2021"),
   },
 ]
 
@@ -444,15 +447,17 @@ export type OrganizationEntry = {
   period: string
 }
 
+export const himakomLeadership: OrganizationEntry = {
+  org: "Himpunan Mahasiswa Ilmu Komputer UGM (HIMAKOM)",
+  role: bi(
+    "Kepala Divisi Minat dan Bakat",
+    "Head of Interests and Talents Division"
+  ),
+  period: "Feb 2022 – Feb 2023",
+}
+
 export const organizations: OrganizationEntry[] = [
-  {
-    org: "Himpunan Mahasiswa Ilmu Komputer UGM (HIMAKOM)",
-    role: bi(
-      "Kepala Divisi Minat dan Bakat",
-      "Head of Interests and Talents Division"
-    ),
-    period: "Feb 2022 – Feb 2023",
-  },
+  himakomLeadership,
   {
     org: "Google Developer Student Clubs UGM (GDSC)",
     role: bi("Anggota Divisi Hacker", "Hacker Division Member"),

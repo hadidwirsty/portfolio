@@ -690,33 +690,33 @@ html.theme-switching *::after {
   aspect-ratio: var(--certificate-paper-ratio);
 }
 
-:is(.certificate-sheets, .certificate-archive-list) [data-certificate-sticker="linkedin"] .certificate-miniature-frame {
+:is(.certificate-sheets, .certificate-paper-layout) [data-certificate-sticker="linkedin"] .certificate-miniature-frame {
   padding: 3cqi;
 }
 
-:is(.certificate-sheets, .certificate-archive-list) [data-certificate-sticker="linkedin"] .certificate-miniature-paper {
+:is(.certificate-sheets, .certificate-paper-layout) [data-certificate-sticker="linkedin"] .certificate-miniature-paper {
   min-height: 0;
   padding: 3.5cqi 4cqi 2cqi;
   gap: 1.35cqi;
   font-size: 2cqi;
 }
 
-:is(.certificate-sheets, .certificate-archive-list) [data-certificate-sticker="linkedin"] .certificate-miniature-title {
+:is(.certificate-sheets, .certificate-paper-layout) [data-certificate-sticker="linkedin"] .certificate-miniature-title {
   font-size: 3.65cqi;
 }
 
-:is(.certificate-sheets, .certificate-archive-list) .certificate-miniature-linkedin-wordmark { width: 29cqi; }
-:is(.certificate-sheets, .certificate-archive-list) .certificate-miniature-linkedin-signature { width: 20cqi; }
+:is(.certificate-sheets, .certificate-paper-layout) .certificate-miniature-linkedin-wordmark { width: 29cqi; }
+:is(.certificate-sheets, .certificate-paper-layout) .certificate-miniature-linkedin-signature { width: 20cqi; }
 
-:is(.certificate-sheets, .certificate-archive-list) .certificate-miniature-category {
+:is(.certificate-sheets, .certificate-paper-layout) .certificate-miniature-category {
   border-width: max(.35px, .3cqi);
 }
 
-:is(.certificate-sheets, .certificate-archive-list) [data-certificate-sticker="linkedin"] .certificate-miniature-footer {
+:is(.certificate-sheets, .certificate-paper-layout) [data-certificate-sticker="linkedin"] .certificate-miniature-footer {
   font-size: 1.35cqi;
 }
 
-:is(.certificate-sheets, .certificate-archive-list) [data-certificate-sticker="linkedin"] .certificate-miniature-seal {
+:is(.certificate-sheets, .certificate-paper-layout) [data-certificate-sticker="linkedin"] .certificate-miniature-seal {
   width: min(100%, 11cqi);
 }
 
@@ -948,56 +948,56 @@ html.theme-switching *::after {
   image-rendering: pixelated;
 }
 
-/* Both archive lists use the same outer dimensions across issuers. */
-.certificate-archive-list .certificate-miniature {
+/* Archive cards and detail previews share the same paper proportions. */
+.certificate-paper-layout .certificate-miniature {
   height: auto;
   min-height: 0;
   aspect-ratio: var(--certificate-paper-ratio);
 }
 
-.certificate-archive-list :is(.certificate-miniature-trim, .certificate-miniature-frame, .certificate-miniature-paper) {
+.certificate-paper-layout :is(.certificate-miniature-trim, .certificate-miniature-frame, .certificate-miniature-paper) {
   min-height: 0;
 }
 
-.certificate-archive-list [data-certificate-sticker="dicoding"] .certificate-miniature-paper {
+.certificate-paper-layout [data-certificate-sticker="dicoding"] .certificate-miniature-paper {
   flex: 1;
   aspect-ratio: auto;
 }
 
-.certificate-archive-list [data-certificate-sticker="other-ef-set"] .certificate-miniature-paper {
+.certificate-paper-layout [data-certificate-sticker="other-ef-set"] .certificate-miniature-paper {
   --efset-padding: 4cqi;
   padding-block-start: 3cqi;
   gap: 1.25cqi;
   font-size: 1.8cqi;
 }
 
-.certificate-archive-list .certificate-miniature-efset-header { gap: 1.5cqi; }
-.certificate-archive-list .certificate-miniature-efset-wordmark { width: 11.5cqi; }
-.certificate-archive-list .certificate-miniature-efset-statement { margin-top: .9cqi; }
-.certificate-archive-list .certificate-miniature-efset-badge { width: 30cqi; }
+.certificate-paper-layout .certificate-miniature-efset-header { gap: 1.5cqi; }
+.certificate-paper-layout .certificate-miniature-efset-wordmark { width: 11.5cqi; }
+.certificate-paper-layout .certificate-miniature-efset-statement { margin-top: .9cqi; }
+.certificate-paper-layout .certificate-miniature-efset-badge { width: 30cqi; }
 
-.certificate-archive-list [data-certificate-sticker="other-ef-set"] .certificate-miniature-title { font-size: 2.1cqi; }
-.certificate-archive-list [data-certificate-sticker="other-ef-set"] .certificate-miniature-recipient { font-size: 4cqi; }
-.certificate-archive-list [data-certificate-sticker="other-ef-set"] .certificate-miniature-footer { font-size: 1.55cqi; }
+.certificate-paper-layout [data-certificate-sticker="other-ef-set"] .certificate-miniature-title { font-size: 2.1cqi; }
+.certificate-paper-layout [data-certificate-sticker="other-ef-set"] .certificate-miniature-recipient { font-size: 4cqi; }
+.certificate-paper-layout [data-certificate-sticker="other-ef-set"] .certificate-miniature-footer { font-size: 1.55cqi; }
 
-.certificate-archive-list [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-frame {
+.certificate-paper-layout [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-frame {
   padding: 1.25cqi;
 }
 
-.certificate-archive-list [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-paper {
+.certificate-paper-layout [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-paper {
   padding: 3cqi 2.8cqi;
   gap: 1.4cqi;
   font-size: 1.65cqi;
 }
 
-.certificate-archive-list .certificate-miniature-magenta-heading { margin-top: 2.6cqi; }
-.certificate-archive-list .certificate-miniature-diploma { font-size: 4.25cqi; }
-.certificate-archive-list .certificate-miniature-magenta-recipient .certificate-miniature-recipient { font-size: 3.65cqi; }
-.certificate-archive-list .certificate-miniature-magenta-signature { width: 12.8cqi; }
+.certificate-paper-layout .certificate-miniature-magenta-heading { margin-top: 2.6cqi; }
+.certificate-paper-layout .certificate-miniature-diploma { font-size: 4.25cqi; }
+.certificate-paper-layout .certificate-miniature-magenta-recipient .certificate-miniature-recipient { font-size: 3.65cqi; }
+.certificate-paper-layout .certificate-miniature-magenta-signature { width: 12.8cqi; }
 
-.certificate-archive-list [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-footer { padding-top: 2cqi; }
+.certificate-paper-layout [data-certificate-sticker="other-fhci-magenta"] .certificate-miniature-footer { padding-top: 2cqi; }
 
-.certificate-archive-list .certificate-miniature-magenta-verification {
+.certificate-paper-layout .certificate-miniature-magenta-verification {
   width: min(100%, 13cqi);
   font-size: 1cqi;
 }

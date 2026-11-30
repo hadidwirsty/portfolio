@@ -21,6 +21,7 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  floatingDialogCloseClassName,
 } from "@/components/ui/dialog"
 import {
   CERTIFICATION_ISSUERS,
@@ -92,7 +93,7 @@ function CertificatePaper({ certificate }: { certificate: CertificateRecord }) {
           }}
         >
           <motion.div
-            className="relative drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)]"
+            className="certificate-paper-layout relative drop-shadow-[0_18px_28px_rgba(0,0,0,0.55)]"
             style={
               reduceMotion ? undefined : { rotateX: tiltX, rotateY: tiltY }
             }
@@ -135,8 +136,8 @@ export function CertificateDetail({
       hideCloseButton
       initialFocus={titleRef}
       finalFocus
-      backdropClassName="bg-black/90 backdrop-blur-sm motion-reduce:transition-none"
-      className="max-h-[calc(100dvh-2rem)] gap-0 overflow-y-auto overscroll-contain rounded-none border-0 bg-transparent px-1 py-3 text-center text-white shadow-none motion-reduce:transition-none sm:max-w-3xl"
+      variant="floating"
+      className="overflow-y-auto overscroll-contain px-1 py-3 text-center"
     >
       <DialogHeader className="relative px-12 pt-2 text-center sm:px-14">
         <p className="font-mono text-xs font-semibold tracking-wider text-zinc-300 uppercase">
@@ -154,8 +155,8 @@ export function CertificateDetail({
             (lang === "id" ? "Detail kredensial" : "Credential details")}
         </DialogDescription>
         <DialogClose
+          className={floatingDialogCloseClassName}
           aria-label={lang === "id" ? "Tutup detail" : "Close details"}
-          className="absolute top-0 right-0 grid size-11 cursor-pointer place-items-center rounded-full text-zinc-300 transition-colors hover:bg-white/10 hover:text-white focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
         >
           <X aria-hidden="true" className="size-5" />
         </DialogClose>

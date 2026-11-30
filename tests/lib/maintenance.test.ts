@@ -10,16 +10,14 @@ import {
 } from "../../lib/maintenance.ts"
 import { resolveHeadingEmWidth } from "../../lib/status-heading.ts"
 
-test("HIDDEN_PATHS contains the exact 1 page under maintenance", () => {
-  assert.deepEqual(Array.from(HIDDEN_PATHS), ["/about"])
+test("HIDDEN_PATHS is empty now that all pages including /about are live", () => {
+  assert.deepEqual(Array.from(HIDDEN_PATHS), [])
 })
 
-test("isPageHidden correctly matches hidden routes and subroutes", () => {
-  // Exact match for hidden routes (/about remains protected under maintenance)
-  assert.equal(isPageHidden("/about"), true)
-  assert.equal(isPageHidden("/about/"), true)
-
-  // Released routes MUST NOT be hidden (/stack is now publicly released)
+test("isPageHidden returns false for all released routes and subroutes", () => {
+  // All primary pages including /about are now publicly released
+  assert.equal(isPageHidden("/about"), false)
+  assert.equal(isPageHidden("/about/"), false)
   assert.equal(isPageHidden("/stack"), false)
   assert.equal(isPageHidden("/stack/"), false)
   assert.equal(isPageHidden("/contact"), false)
@@ -27,10 +25,8 @@ test("isPageHidden correctly matches hidden routes and subroutes", () => {
   assert.equal(isPageHidden("/portfolio"), false)
   assert.equal(isPageHidden("/portfolio/"), false)
 
-  // Subroutes under hidden pages
-  assert.equal(isPageHidden("/about/team"), true)
-
   // Subroutes under released pages MUST NOT be hidden
+  assert.equal(isPageHidden("/about/team"), false)
   assert.equal(isPageHidden("/stack/detail"), false)
   assert.equal(isPageHidden("/contact/form/submit"), false)
   assert.equal(isPageHidden("/portfolio/project-1"), false)
@@ -87,11 +83,24 @@ test("isMaintenanceActive honors NODE_ENV and SHOW_ALL_PAGES", () => {
 test("proxy.ts config.matcher is strictly in sync with HIDDEN_PATHS", () => {
   const proxyFilePath = path.resolve(import.meta.dirname, "../../proxy.ts")
   const proxyContent = fs.readFileSync(proxyFilePath, "utf-8")
-  for (const path of HIDDEN_PATHS) {
-    const expectedPattern = `"${path}/:path*"`
+  if (HIDDEN_PATHS.length === 0) {
+    assert.match(
+      proxyContent,
+      /matcher:\s*\[\s*\]/,
+      "proxy.ts matcher must be empty when no paths are hidden"
+    )
+    assert.doesNotMatch(
+      proxyContent,
+      /\/about\/:path\*/,
+      "proxy.ts matcher must not block /about once released"
+    )
+    return
+  }
+  for (const hiddenPath of HIDDEN_PATHS) {
+    const expectedPattern = `"${hiddenPath}/:path*"`
     assert.ok(
       proxyContent.includes(expectedPattern),
-      `proxy.ts matcher missing required pattern: '${expectedPattern}' for HIDDEN_PATH: '${path}'`
+      `proxy.ts matcher missing required pattern: '${expectedPattern}' for HIDDEN_PATH: '${hiddenPath}'`
     )
   }
 })

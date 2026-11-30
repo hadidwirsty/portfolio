@@ -1,26 +1,37 @@
 "use client"
 
-import * as React from "react"
-import { Calendar, GraduationCap } from "lucide-react"
+import Link from "next/link"
+import { ArrowUpRight, Calendar, GraduationCap } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
+import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { SectionHeading } from "@/components/section-heading"
-import { education, nav, ui, type EducationEntry } from "@/lib/cv-data"
+import {
+  AboutActionLabel,
+  aboutActionStyles,
+} from "@/components/sections/about-action"
+import { bi, education, nav, ui, type EducationEntry } from "@/lib/cv-data"
 import { useT } from "@/lib/language-context"
+import { getProjectFragment } from "@/lib/skills-portfolio-navigation"
+
+const thesisLinkLabel = bi("Lihat Skripsi", "View Thesis")
+const netmonkLabel = bi("Lihat Netmonk Analytics", "View Netmonk Analytics")
 
 function EducationSection() {
   return (
-    <section id="education" className="scroll-mt-20 bg-muted/30 py-16 sm:py-24">
-      <div className="mx-auto max-w-5xl px-6">
-        <SectionHeading index="04" title={nav.education} />
+    <section
+      id="education"
+      className="min-w-0 scroll-mt-20 md:row-span-2 md:grid md:grid-rows-subgrid"
+    >
+      <SectionHeading title={nav.education} className="mb-4 sm:mb-6 lg:mb-8" />
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-          {education.map((entry) => (
-            <EducationCard key={entry.id} entry={entry} />
-          ))}
-        </div>
-      </div>
+      {education
+        .filter(({ id }) => id === "ugm")
+        .map((entry) => (
+          <EducationCard key={entry.id} entry={entry} />
+        ))}
     </section>
   )
 }
@@ -29,56 +40,76 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
   const degree = useT(entry.degree)
   const gpaLabel = useT(ui.gpa)
   const score = useT(entry.score)
-  const extra = useT(entry.extra ?? { id: "", en: "" })
-  const isUGM = entry.id === "ugm"
+  const thesisTitle = useT(entry.thesis?.title)
+  const thesisLabel = useT(ui.thesis)
+  const repositoryLabel = useT(thesisLinkLabel)
+  const projectLabel = useT(netmonkLabel)
 
   return (
-    <Card className="flex flex-col justify-between border-border/50 bg-card/80 p-6 shadow-2xs backdrop-blur-xs transition-all duration-200 hover:border-border hover:shadow-md">
-      <div>
-        <CardHeader className="flex flex-row items-start justify-between gap-3 p-0 pb-4">
-          <div className="flex items-start gap-3">
-            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-              <GraduationCap className="size-5" />
-            </div>
-            <div>
-              <CardTitle className="font-heading text-lg leading-snug font-medium text-foreground">
-                {entry.institution}
-              </CardTitle>
-              <p className="mt-0.5 text-xs text-muted-foreground sm:text-sm">
-                {degree}
-              </p>
-            </div>
+    <Card className="feature-panel @container p-4 sm:p-6">
+      <FeaturePanelBackground />
+      <CardHeader className="grid grid-cols-1 items-start gap-3 p-0 @lg:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="flex min-w-0 items-start gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <GraduationCap aria-hidden="true" className="size-5" />
           </div>
+          <div>
+            <CardTitle className="font-heading text-base leading-snug font-medium wrap-anywhere text-foreground sm:text-lg">
+              {entry.institution}
+            </CardTitle>
+            <p className="mt-0.5 text-sm text-muted-foreground">{degree}</p>
+          </div>
+        </div>
 
-          <span className="flex shrink-0 items-center gap-1 font-mono text-[0.7rem] text-muted-foreground sm:text-xs">
-            <Calendar className="size-3" />
-            {entry.period}
-          </span>
-        </CardHeader>
+        <span className="flex items-center gap-1 font-mono text-xs text-muted-foreground">
+          <Calendar aria-hidden="true" className="size-3" />
+          {entry.period}
+        </span>
+      </CardHeader>
 
-        <CardContent className="space-y-3 p-0 pt-1 text-sm">
-          {/* GPA Score Badge */}
-          <div className="flex items-center gap-2">
-            <span className="text-xs text-muted-foreground">{gpaLabel}:</span>
-            <Badge
-              variant={isUGM ? "default" : "secondary"}
-              className="font-mono text-xs font-semibold"
+      <CardContent className="p-0">
+        <div className="flex items-center gap-2">
+          <span className="text-muted-foreground">{gpaLabel}</span>
+          <Badge variant="outline" className="font-mono text-xs font-semibold">
+            {score}
+          </Badge>
+        </div>
+        {entry.thesis && (
+          <div className="space-y-1">
+            <h4 className="font-medium text-foreground">{thesisLabel}</h4>
+            <p className="max-w-prose leading-relaxed text-muted-foreground">
+              {thesisTitle}
+            </p>
+          </div>
+        )}
+        {entry.thesis && (
+          <div className="mt-1 flex flex-wrap gap-2">
+            <a
+              href={entry.thesis.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonVariants({
+                variant: "outline",
+                className: aboutActionStyles.outline,
+              })}
             >
-              {score}
-            </Badge>
+              <AboutActionLabel text={repositoryLabel} />
+              <ArrowUpRight aria-hidden="true" />
+            </a>
+            <Link
+              href={`/portfolio${getProjectFragment("netmonk")}`}
+              scroll={false}
+              className={buttonVariants({
+                variant: "outline",
+                className: aboutActionStyles.outline,
+              })}
+            >
+              <AboutActionLabel text={projectLabel} />
+              <ArrowUpRight aria-hidden="true" />
+            </Link>
           </div>
-
-          {/* Undergraduate Thesis Box */}
-          {extra && (
-            <div className="mt-3 rounded-xl border border-border/50 bg-muted/40 p-3 text-xs leading-relaxed text-muted-foreground">
-              <p className="mb-1 font-medium text-foreground/90">
-                Fokus Skripsi Sarjana:
-              </p>
-              <p>{extra}</p>
-            </div>
-          )}
-        </CardContent>
-      </div>
+        )}
+      </CardContent>
     </Card>
   )
 }

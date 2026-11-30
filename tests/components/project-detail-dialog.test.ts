@@ -68,14 +68,12 @@ test("project-detail-dialog file exists and exports ProjectDetailDialog componen
   )
 })
 
-test("project detail gives the mobile bottom sheet more reading space and centers the dialog from tablet up", () => {
+test("project detail uses the shared floating dialog with a readable content width", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
   assert.match(
     source,
-    /<DialogContent[\s\S]*?className="[^"]*bottom-0[^"]*h-\[92dvh\][^"]*rounded-t-3xl/
+    /<DialogContent\s+hideCloseButton\s+initialFocus=\{titleRef\}\s+finalFocus\s+variant="floating"/
   )
-  assert.match(source, /sm:top-1\/2[^"]*sm:h-auto[^"]*sm:max-h-\[88dvh\]/)
-  assert.match(source, /sm:max-w-3xl/)
   assert.match(source, /max-w-\[68ch\]/)
 })
 
@@ -85,7 +83,7 @@ test("project detail leads with the title, followed by role, affiliation, and pe
   assert.ok(header)
   assert.match(
     header,
-    /<DialogTitle[^>]*wrap-break-word[^>]*>\s*\{project\.name\}/
+    /<DialogTitle[^>]*wrap-anywhere[^>]*>\s*\{project\.name\}/
   )
   assert.match(
     header,

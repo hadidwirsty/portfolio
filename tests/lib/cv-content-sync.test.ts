@@ -192,15 +192,7 @@ test("Thesis titles match exact official wording across education and milestones
 
   // Check in cv-data education
   const ugmEdu = education.find((e) => e.id === "ugm")
-  assert.ok(ugmEdu && ugmEdu.extra)
-  assert.ok(
-    ugmEdu.extra.id.includes(expectedId),
-    "Education extra.id must contain exact official thesis title"
-  )
-  assert.ok(
-    ugmEdu.extra.en.includes(expectedEn),
-    "Education extra.en must contain exact official thesis title"
-  )
+  assert.deepEqual(ugmEdu?.thesis?.title, { id: expectedId, en: expectedEn })
 
   // Check in portfolio-timeline-data milestone
   const ugmMilestone = timelineMilestones.find((m) => m.id === "ugm-cs")
