@@ -65,18 +65,26 @@ test("interactive-sticker implements bilingual popovers with accessibility roles
   )
 })
 
-test("interactive-sticker provides drag momentum and click threshold guard", () => {
+test("interactive-sticker saves its constrained position and guards link activation", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
+  assert.match(source, /dragMomentum: false/)
+  assert.match(source, /x: motionX\.get\(\), y: motionY\.get\(\)/)
+  assert.match(source, /e\.detail > 0 && \(hasDraggedRef\.current \|\| moved\)/)
+  assert.match(source, /\btouch-none\b/)
+})
+
+test("sticker tooltips share the sticker coordinates in a layer above the sticker stack", () => {
+  const sticker = fs.readFileSync(COMPONENT_PATH, "utf-8")
+  const board = fs.readFileSync("components/contact/sticker-board.tsx", "utf-8")
+
   assert.match(
-    source,
-    /dragMomentum/,
-    "interactive-sticker.tsx must configure dragMomentum"
+    sticker,
+    /createPortal\([\s\S]*?style=\{\{ x: motionX, y: motionY \}\}[\s\S]*?role="tooltip"[\s\S]*?<\/AnimatePresence>,\s*tooltipLayer/
   )
   assert.match(
-    source,
-    /touch-pan-y|touch-action/,
-    "interactive-sticker.tsx must support touch scrolling via pan-y"
+    board,
+    /<div className="absolute inset-0 isolate">[\s\S]*?<InteractiveSticker[\s\S]*?tooltipLayer=\{tooltipLayer\}[\s\S]*?<\/div>\s*<div\s+ref=\{setTooltipLayer\}\s+className="pointer-events-none absolute inset-0 z-10"/
   )
 })
 

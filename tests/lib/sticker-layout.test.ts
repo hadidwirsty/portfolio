@@ -3,6 +3,7 @@ import assert from "node:assert"
 import {
   STICKER_ORDER,
   PILE_LAYOUTS,
+  clampStickerPosition,
   computeGridLayout,
   computeShuffleLayout,
 } from "../../lib/sticker-layout.ts"
@@ -50,5 +51,21 @@ test("computeShuffleLayout generates valid bounded coordinates for all 15 items"
     assert.ok(item.x >= 0 && item.x <= 800)
     assert.ok(item.y >= 0 && item.y <= 600)
     assert.ok(item.rotate >= -15 && item.rotate <= 15)
+  })
+})
+
+test("clampStickerPosition preserves fractional drops and keeps stickers inside resized boards", () => {
+  const board = { width: 320, height: 420, stickerSize: 52 }
+  assert.deepEqual(clampStickerPosition({ x: 7.25, y: 62.5 }, board), {
+    x: 7.25,
+    y: 62.5,
+  })
+  assert.deepEqual(clampStickerPosition({ x: 300, y: -4 }, board), {
+    x: 268,
+    y: 0,
+  })
+  assert.deepEqual(clampStickerPosition({ x: -4, y: 400 }, board), {
+    x: 0,
+    y: 368,
   })
 })

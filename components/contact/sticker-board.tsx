@@ -4,35 +4,41 @@ import * as React from "react"
 import { useReducedMotion } from "framer-motion"
 import { ArrowDownRight, Shuffle, Sparkles } from "lucide-react"
 
+import { Button } from "@/components/ui/button"
+import { LetterRoll } from "@/components/ui/letter-roll"
+import { InteractiveSticker } from "@/components/contact/interactive-sticker"
 import { ui } from "@/lib/cv-data"
 import { useT } from "@/lib/language-context"
 import {
   STICKER_ORDER,
   PILE_LAYOUTS,
+  clampStickerPosition,
   computeGridLayout,
   computeShuffleLayout,
+  type StickerBoardDimensions,
+  type StickerPosition,
 } from "@/lib/sticker-layout"
-import { InteractiveSticker } from "@/components/contact/interactive-sticker"
-import { Button } from "@/components/ui/button"
-import { LetterRoll } from "@/components/ui/letter-roll"
 
 type BoardMode = "pile" | "tidy" | "custom"
 
-interface StickerState {
-  x: number
-  y: number
-  rotate: number
-  zIndex: number
+type StickerState = Omit<StickerPosition, "id">
+
+interface BoardLayout {
+  mode: BoardMode
+  dimensions: StickerBoardDimensions
+  positions: Record<string, StickerState>
 }
 
-function getPilePositions(w: number, h: number): Record<string, StickerState> {
-  const isWide = w >= 640
-  const isDesktop = w >= 1024
+function getPilePositions({
+  width,
+  height,
+  stickerSize,
+}: StickerBoardDimensions): BoardLayout["positions"] {
+  const isWide = width >= 640
   const pile = isWide ? PILE_LAYOUTS.wide : PILE_LAYOUTS.narrow
-  const stickerSize = isDesktop ? 60 : isWide ? 52 : 44
   const rulerOffset = isWide ? 28 : 24
-  const usableW = Math.max(0, w - rulerOffset - stickerSize - 12)
-  const usableH = Math.max(0, h - rulerOffset - stickerSize - 12)
+  const usableW = Math.max(0, width - rulerOffset - stickerSize - 12)
+  const usableH = Math.max(0, height - rulerOffset - stickerSize - 12)
 
   const result: Record<string, StickerState> = {}
   pile.forEach((item) => {
@@ -46,6 +52,32 @@ function getPilePositions(w: number, h: number): Record<string, StickerState> {
   return result
 }
 
+function positionFromCenter(
+  { x, y, rotate, zIndex }: StickerPosition,
+  dimensions: StickerBoardDimensions
+): StickerState {
+  const halfSticker = dimensions.stickerSize / 2
+  return {
+    ...clampStickerPosition(
+      { x: x - halfSticker, y: y - halfSticker },
+      dimensions
+    ),
+    rotate,
+    zIndex,
+  }
+}
+
+function getGridPositions(
+  dimensions: StickerBoardDimensions
+): BoardLayout["positions"] {
+  const { width, height } = dimensions
+  const isWide = width >= 640
+  const grid = computeGridLayout(isWide ? 5 : 3, isWide ? 3 : 5, width, height)
+  return Object.fromEntries(
+    grid.map((item) => [item.id, positionFromCenter(item, dimensions)])
+  )
+}
+
 export function StickerBoard() {
   const shouldReduceMotion = useReducedMotion() ?? false
   const areaLabel = useT(ui.stickerAreaLabel)
@@ -54,121 +86,144 @@ export function StickerBoard() {
   const tidyUpLabel = useT(ui.tidyUp)
 
   const boardRef = React.useRef<HTMLDivElement>(null)
+  const [tooltipLayer, setTooltipLayer] = React.useState<HTMLDivElement | null>(
+    null
+  )
   const topZRef = React.useRef(20)
-  const [boardDimensions, setBoardDimensions] = React.useState<{
-    width: number
-    height: number
-  }>({ width: 0, height: 0 })
-
-  const [mode, setMode] = React.useState<BoardMode>("pile")
+  const [{ mode, dimensions, positions }, setLayout] =
+    React.useState<BoardLayout>({
+      mode: "pile",
+      dimensions: { width: 0, height: 0, stickerSize: 44 },
+      positions: {},
+    })
   const modeLabel = useT(ui.stickerBoardModes[mode])
-  const [positions, setPositions] = React.useState<
-    Record<string, StickerState>
-  >({})
+  const dragConstraints = React.useMemo(
+    () => ({
+      top: 0,
+      right: Math.max(0, dimensions.width - dimensions.stickerSize),
+      bottom: Math.max(0, dimensions.height - dimensions.stickerSize),
+      left: 0,
+    }),
+    [dimensions.width, dimensions.height, dimensions.stickerSize]
+  )
 
   React.useEffect(() => {
     const el = boardRef.current
     if (!el) return
 
+    // The sticker sizes follow viewport breakpoints, and the grid follows the board width.
+    const tabletViewport = window.matchMedia("(min-width: 40rem)")
+    const desktopViewport = window.matchMedia("(min-width: 64rem)")
     const updateSize = () => {
-      const rect = el.getBoundingClientRect()
-      if (rect.width > 0 && rect.height > 0) {
-        const w = Math.round(rect.width)
-        const h = Math.round(rect.height)
-        setBoardDimensions({ width: w, height: h })
-        setPositions((current) => {
-          if (Object.keys(current).length === 0) {
-            return getPilePositions(w, h)
-          }
+      const width = el.clientWidth
+      const height = el.clientHeight
+      if (!width || !height) return
+
+      const stickerSize = desktopViewport.matches
+        ? 60
+        : tabletViewport.matches
+          ? 52
+          : 44
+      const nextDimensions = { width, height, stickerSize }
+      setLayout((current) => {
+        const previous = current.dimensions
+        if (
+          previous.width === width &&
+          previous.height === height &&
+          previous.stickerSize === stickerSize
+        )
           return current
-        })
-      }
+
+        const resized = { ...current, dimensions: nextDimensions }
+        if (current.mode === "pile") {
+          return { ...resized, positions: getPilePositions(nextDimensions) }
+        }
+        if (current.mode === "tidy") {
+          return { ...resized, positions: getGridPositions(nextDimensions) }
+        }
+        return {
+          ...resized,
+          positions: Object.fromEntries(
+            Object.entries(current.positions).map(([id, item]) => [
+              id,
+              { ...item, ...clampStickerPosition(item, nextDimensions) },
+            ])
+          ),
+        }
+      })
     }
 
     updateSize()
     const observer = new ResizeObserver(updateSize)
     observer.observe(el)
-    return () => observer.disconnect()
+    tabletViewport.addEventListener("change", updateSize)
+    desktopViewport.addEventListener("change", updateSize)
+    return () => {
+      observer.disconnect()
+      tabletViewport.removeEventListener("change", updateSize)
+      desktopViewport.removeEventListener("change", updateSize)
+    }
   }, [])
 
   const handleTidyUp = () => {
-    const { width, height } = boardDimensions
-    if (width === 0 || height === 0) return
-
-    const isWide = width >= 640
-    const isDesktop = width >= 1024
-    const cols = isWide ? 5 : 3
-    const rows = isWide ? 3 : 5
-    const halfSticker = isDesktop ? 30 : isWide ? 26 : 22
-
-    const grid = computeGridLayout(cols, rows, width, height, STICKER_ORDER)
-    const newPos: Record<string, StickerState> = {}
-
-    grid.forEach((item) => {
-      newPos[item.id] = {
-        x: Math.round(item.x - halfSticker),
-        y: Math.round(item.y - halfSticker),
-        rotate: 0,
-        zIndex: item.zIndex,
-      }
-    })
-
-    setMode("tidy")
-    setPositions(newPos)
+    if (!dimensions.width) return
+    topZRef.current = 20
+    setLayout((current) => ({
+      ...current,
+      mode: "tidy",
+      positions: getGridPositions(current.dimensions),
+    }))
   }
 
   const handleShuffle = () => {
-    const { width, height } = boardDimensions
-    if (width === 0 || height === 0) return
-
-    const isWide = width >= 640
-    const isDesktop = width >= 1024
-    const halfSticker = isDesktop ? 30 : isWide ? 26 : 22
-
-    const shuffled = computeShuffleLayout(width, height, STICKER_ORDER)
-    const newPos: Record<string, StickerState> = {}
-
-    shuffled.forEach((item) => {
-      newPos[item.id] = {
-        x: Math.round(item.x - halfSticker),
-        y: Math.round(item.y - halfSticker),
-        rotate: item.rotate,
-        zIndex: item.zIndex,
-      }
-    })
-
-    setMode("custom")
-    setPositions(newPos)
+    if (!dimensions.width) return
+    const shuffled = computeShuffleLayout(dimensions.width, dimensions.height)
+    topZRef.current = 20
+    setLayout((current) => ({
+      ...current,
+      mode: "custom",
+      positions: Object.fromEntries(
+        shuffled.map((item) => [
+          item.id,
+          positionFromCenter(item, current.dimensions),
+        ])
+      ),
+    }))
   }
 
   const handleDragStart = (id: string) => {
     topZRef.current += 1
     const nextZ = topZRef.current
-    setPositions((current) => {
-      const item = current[id]
+    setLayout((current) => {
+      const item = current.positions[id]
       if (!item) return current
       return {
         ...current,
-        [id]: { ...item, zIndex: nextZ },
+        positions: {
+          ...current.positions,
+          [id]: { ...item, zIndex: nextZ },
+        },
       }
     })
   }
 
   const handleDragEnd = (
     id: string,
-    newPos: { x: number; y: number; rotate: number }
+    newPos: Pick<StickerPosition, "x" | "y" | "rotate">
   ) => {
-    setMode("custom")
-    setPositions((current) => {
-      const item = current[id]
+    setLayout((current) => {
+      const item = current.positions[id]
       if (!item) return current
       return {
         ...current,
-        [id]: {
-          ...item,
-          x: newPos.x,
-          y: newPos.y,
-          rotate: newPos.rotate,
+        mode: "custom",
+        positions: {
+          ...current.positions,
+          [id]: {
+            ...item,
+            ...newPos,
+            ...clampStickerPosition(newPos, current.dimensions),
+          },
         },
       }
     })
@@ -245,7 +300,7 @@ export function StickerBoard() {
 
       <div
         ref={boardRef}
-        className="relative aspect-3/4 w-full overflow-hidden rounded-xl border border-border/50 bg-zinc-950/2 sm:aspect-auto sm:min-h-96 sm:flex-1 dark:bg-zinc-950/40"
+        className="relative isolate aspect-3/4 w-full overflow-hidden rounded-xl border border-border/50 bg-zinc-950/2 sm:aspect-auto sm:min-h-96 sm:flex-1 dark:bg-zinc-950/40"
         style={{
           backgroundImage: `
             radial-gradient(circle, currentColor 0.85px, transparent 0.85px)
@@ -254,64 +309,72 @@ export function StickerBoard() {
           color: "oklch(var(--border) / 0.4)",
         }}
       >
-        <div
-          className="pointer-events-none absolute top-0 left-0 z-10 flex size-5 items-center justify-center border-r border-b border-border/50 font-mono text-[8px] text-muted-foreground/60 select-none sm:size-6"
-          aria-hidden="true"
-        >
-          +
+        {/* Keep every sticker's z-index below the tooltip layer. */}
+        <div className="absolute inset-0 isolate">
+          <div
+            className="pointer-events-none absolute top-0 left-0 z-10 flex size-5 items-center justify-center border-r border-b border-border/50 font-mono text-[8px] text-muted-foreground/60 select-none sm:size-6"
+            aria-hidden="true"
+          >
+            +
+          </div>
+
+          <div
+            className="pointer-events-none absolute top-0 right-0 left-5 z-10 flex h-5 items-center justify-between border-b border-border/50 px-3 font-mono text-[8px] text-muted-foreground/50 select-none sm:left-6 sm:h-6 sm:text-[9px]"
+            aria-hidden="true"
+          >
+            <span>00</span>
+            <span>10</span>
+            <span>20</span>
+            <span>30</span>
+            <span>40</span>
+            <span>50</span>
+            <span>60</span>
+            <span>70</span>
+            <span>80</span>
+            <span>90</span>
+          </div>
+
+          <div
+            className="pointer-events-none absolute top-5 bottom-0 left-0 z-10 flex w-5 flex-col items-center justify-between border-r border-border/50 py-3 font-mono text-[8px] text-muted-foreground/50 select-none sm:top-6 sm:w-6 sm:text-[9px]"
+            aria-hidden="true"
+          >
+            <span>00</span>
+            <span>10</span>
+            <span>20</span>
+            <span>30</span>
+            <span>40</span>
+            <span>50</span>
+          </div>
+
+          {STICKER_ORDER.map((id, index) => {
+            const state = positions[id]
+            if (!state) return null
+
+            const staggerDelay =
+              mode === "tidy" && !shouldReduceMotion ? index * 0.012 : 0
+
+            return (
+              <InteractiveSticker
+                key={id}
+                id={id}
+                x={state.x}
+                y={state.y}
+                rotate={state.rotate}
+                zIndex={state.zIndex}
+                tooltipLayer={tooltipLayer}
+                dragConstraints={dragConstraints}
+                shouldReduceMotion={shouldReduceMotion}
+                animationDelay={staggerDelay}
+                onDragStart={handleDragStart}
+                onDragEnd={handleDragEnd}
+              />
+            )
+          })}
         </div>
-
         <div
-          className="pointer-events-none absolute top-0 right-0 left-5 z-10 flex h-5 items-center justify-between border-b border-border/50 px-3 font-mono text-[8px] text-muted-foreground/50 select-none sm:left-6 sm:h-6 sm:text-[9px]"
-          aria-hidden="true"
-        >
-          <span>00</span>
-          <span>10</span>
-          <span>20</span>
-          <span>30</span>
-          <span>40</span>
-          <span>50</span>
-          <span>60</span>
-          <span>70</span>
-          <span>80</span>
-          <span>90</span>
-        </div>
-
-        <div
-          className="pointer-events-none absolute top-5 bottom-0 left-0 z-10 flex w-5 flex-col items-center justify-between border-r border-border/50 py-3 font-mono text-[8px] text-muted-foreground/50 select-none sm:top-6 sm:w-6 sm:text-[9px]"
-          aria-hidden="true"
-        >
-          <span>00</span>
-          <span>10</span>
-          <span>20</span>
-          <span>30</span>
-          <span>40</span>
-          <span>50</span>
-        </div>
-
-        {STICKER_ORDER.map((id, index) => {
-          const state = positions[id]
-          if (!state) return null
-
-          const staggerDelay =
-            mode === "tidy" && !shouldReduceMotion ? index * 0.02 : 0
-
-          return (
-            <InteractiveSticker
-              key={id}
-              id={id}
-              x={state.x}
-              y={state.y}
-              rotate={state.rotate}
-              zIndex={state.zIndex}
-              dragConstraints={boardRef}
-              shouldReduceMotion={shouldReduceMotion}
-              animationDelay={staggerDelay}
-              onDragStart={handleDragStart}
-              onDragEnd={handleDragEnd}
-            />
-          )
-        })}
+          ref={setTooltipLayer}
+          className="pointer-events-none absolute inset-0 z-10"
+        />
       </div>
     </div>
   )
