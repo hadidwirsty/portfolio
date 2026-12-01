@@ -26,6 +26,22 @@ export interface StickerPosition {
   zIndex: number
 }
 
+export interface StickerBoardDimensions {
+  width: number
+  height: number
+  stickerSize: number
+}
+
+export function clampStickerPosition(
+  { x, y }: Pick<StickerPosition, "x" | "y">,
+  { width, height, stickerSize }: StickerBoardDimensions
+) {
+  return {
+    x: Math.max(0, Math.min(x, width - stickerSize)),
+    y: Math.max(0, Math.min(y, height - stickerSize)),
+  }
+}
+
 export interface PileItem {
   id: string
   x: number

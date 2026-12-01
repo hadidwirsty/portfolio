@@ -93,18 +93,20 @@ test("sticker-board manages pile, tidy, and custom layout states for all 12 stic
   )
 })
 
-test("sticker-board uses responsive halfSticker offsets for centering without clipping", () => {
+test("sticker-board centers using sticker sizes at the CSS viewport breakpoints", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
-  // Must calculate halfSticker dynamically based on viewport breakpoints (22 for mobile, 26 for tablet, 30 for desktop)
   assert.match(
     source,
-    /halfSticker = isDesktop \? 30 : isWide \? 26 : 22/,
-    "sticker-board.tsx must adjust halfSticker centering offset for mobile, tablet, and desktop"
+    /tabletViewport = window\.matchMedia\("\(min-width: 40rem\)"\)/
   )
   assert.match(
     source,
-    /stickerSize = isDesktop \? 60 : isWide \? 52 : 44/,
-    "sticker-board.tsx must adjust pile usable area using responsive sticker sizes"
+    /desktopViewport = window\.matchMedia\("\(min-width: 64rem\)"\)/
   )
+  assert.match(
+    source,
+    /desktopViewport\.matches\s*\? 60\s*:\s*tabletViewport\.matches\s*\? 52\s*:\s*44/
+  )
+  assert.match(source, /halfSticker = dimensions\.stickerSize \/ 2/)
 })

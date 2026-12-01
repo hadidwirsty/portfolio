@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { motion, type Transition } from "framer-motion"
+import { createPortal } from "react-dom"
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  type PanInfo,
+} from "framer-motion"
 
 import {
   StickerVector,
@@ -11,6 +18,7 @@ import {
 } from "@/components/contact/sticker-vectors"
 import { ui } from "@/lib/cv-data"
 import { useT } from "@/lib/language-context"
+import { cn } from "@/lib/utils"
 
 export interface InteractiveStickerProps {
   id: string
@@ -18,7 +26,8 @@ export interface InteractiveStickerProps {
   y: number
   rotate: number
   zIndex: number
-  dragConstraints: React.RefObject<HTMLDivElement | null>
+  tooltipLayer: HTMLDivElement | null
+  dragConstraints: { top: number; right: number; bottom: number; left: number }
   shouldReduceMotion?: boolean
   animationDelay?: number
   onDragStart?: (id: string) => void
@@ -27,6 +36,8 @@ export interface InteractiveStickerProps {
     newPos: { x: number; y: number; rotate: number }
   ) => void
 }
+
+const stickerSizeClass = "size-11 sm:size-13 lg:size-15"
 
 function clamp(value: number, min: number, max: number): number {
   return Math.max(min, Math.min(max, value))
@@ -38,6 +49,7 @@ export function InteractiveSticker({
   y,
   rotate,
   zIndex,
+  tooltipLayer,
   dragConstraints,
   shouldReduceMotion = false,
   animationDelay = 0,
@@ -56,19 +68,11 @@ export function InteractiveSticker({
   const [isHovered, setIsHovered] = React.useState(false)
   const [isFocused, setIsFocused] = React.useState(false)
   const [isDragging, setIsDragging] = React.useState(false)
-  const [dragTilt, setDragTilt] = React.useState(0)
-
-  const dragStartPos = React.useRef<{ x: number; y: number }>({ x: 0, y: 0 })
+  const motionX = useMotionValue(x)
+  const motionY = useMotionValue(y)
+  const dragTilt = useSpring(0, { stiffness: 400, damping: 30 })
+  const pointerStart = React.useRef<{ x: number; y: number } | null>(null)
   const hasDraggedRef = React.useRef(false)
-  const dragTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
-    null
-  )
-
-  React.useEffect(() => {
-    return () => {
-      if (dragTimeoutRef.current) clearTimeout(dragTimeoutRef.current)
-    }
-  }, [])
 
   React.useEffect(() => {
     if (!isHovered && !isFocused) return
@@ -82,36 +86,15 @@ export function InteractiveSticker({
     }
   }, [isHovered, isFocused])
 
-  const springTransition: Transition = shouldReduceMotion
-    ? { duration: 0 }
-    : {
-        type: "spring",
-        stiffness: 320,
-        damping: 25,
-        delay: animationDelay,
-      }
-
   const handlePointerDown = (e: React.PointerEvent) => {
-    dragStartPos.current = { x: e.clientX, y: e.clientY }
+    if (!e.isPrimary || e.button !== 0) return
+    pointerStart.current = { x: e.clientX, y: e.clientY }
     hasDraggedRef.current = false
     setIsFocused(false)
   }
 
-  const handleMouseEnter = () => {
-    setIsHovered(true)
-  }
-
-  const handleMouseLeave = () => {
-    setIsHovered(false)
-    setIsFocused(false)
-  }
-
   const handleFocus = (e: React.FocusEvent) => {
-    try {
-      if ((e.target as HTMLElement).matches(":focus-visible")) {
-        setIsFocused(true)
-      }
-    } catch {}
+    setIsFocused(e.currentTarget.matches(":focus-visible"))
   }
 
   const handleBlur = () => {
@@ -126,48 +109,30 @@ export function InteractiveSticker({
   }
 
   const handleDragStart = () => {
+    hasDraggedRef.current = true
     setIsDragging(true)
     setIsHovered(false)
     setIsFocused(false)
     onDragStart?.(id)
   }
 
-  const handleDrag = (
-    _: MouseEvent | TouchEvent | PointerEvent,
-    info: { point: { x: number; y: number } }
-  ) => {
-    const deltaX = info.point.x - dragStartPos.current.x
-    const deltaY = info.point.y - dragStartPos.current.y
-    const distance = Math.hypot(deltaX, deltaY)
-
-    if (distance > 5) {
-      hasDraggedRef.current = true
-      if (!shouldReduceMotion) {
-        const nextTilt = Math.round(clamp(deltaX * 0.22, -8, 8) * 2) / 2
-        setDragTilt((prev) => (prev !== nextTilt ? nextTilt : prev))
-      }
-    }
+  const handleDrag = (_: PointerEvent, { velocity }: PanInfo) => {
+    dragTilt.set(clamp(velocity.x / 160, -8, 8))
   }
 
-  const handleDragEnd = (
-    _: MouseEvent | TouchEvent | PointerEvent,
-    info: { point: { x: number; y: number }; offset: { x: number; y: number } }
-  ) => {
+  const handleDragEnd = () => {
     setIsDragging(false)
-    setDragTilt(0)
-
-    const finalX = x + info.offset.x
-    const finalY = y + info.offset.y
-    onDragEnd?.(id, { x: finalX, y: finalY, rotate })
-
-    if (dragTimeoutRef.current) clearTimeout(dragTimeoutRef.current)
-    dragTimeoutRef.current = setTimeout(() => {
-      hasDraggedRef.current = false
-    }, 80)
+    dragTilt.set(0)
+    // Motion has already applied the drag limits to these values.
+    onDragEnd?.(id, { x: motionX.get(), y: motionY.get(), rotate })
   }
 
   const handleClick = (e: React.MouseEvent) => {
-    if (hasDraggedRef.current) {
+    const start = pointerStart.current
+    // A quick release can send the click before Motion's drag callback.
+    const moved =
+      start && Math.hypot(e.clientX - start.x, e.clientY - start.y) >= 3
+    if (e.detail > 0 && (hasDraggedRef.current || moved)) {
       e.preventDefault()
       e.stopPropagation()
       return
@@ -179,114 +144,148 @@ export function InteractiveSticker({
 
   const showTooltip = (isHovered || isFocused) && !isDragging
   const tooltipId = `sticker-tooltip-${id}`
-  const totalRotate = rotate + dragTilt
 
   const commonProps = {
     "data-sticker-id": id,
     drag: true,
     dragConstraints,
-    dragElastic: 0.12,
-    dragMomentum: true,
-    dragTransition: {
-      power: 0.18,
-      timeConstant: 180,
-      bounceStiffness: 380,
-      bounceDamping: 26,
-    },
+    dragElastic: 0,
+    dragMomentum: false,
     onPointerDown: handlePointerDown,
     onDragStart: handleDragStart,
-    onDrag: handleDrag,
+    onDrag: shouldReduceMotion ? undefined : handleDrag,
     onDragEnd: handleDragEnd,
-    onHoverStart: handleMouseEnter,
-    onHoverEnd: handleMouseLeave,
-    onMouseEnter: handleMouseEnter,
-    onMouseLeave: handleMouseLeave,
-    onPointerLeave: handleMouseLeave,
+    onHoverStart: () => setIsHovered(true),
+    onHoverEnd: () => setIsHovered(false),
     onFocus: handleFocus,
     onBlur: handleBlur,
     onKeyDown: handleKeyDown,
     onClick: handleClick,
-    animate: {
-      x,
-      y,
-      rotate: totalRotate,
-      scale: isDragging ? 1.08 : 1,
-    },
-    transition: springTransition,
-    whileHover: shouldReduceMotion
-      ? undefined
+    initial: false as const,
+    animate: { x, y },
+    transition: shouldReduceMotion
+      ? { duration: 0 }
       : {
-          scale: 1.06,
-          y: y - 4,
-          transition: { duration: 0.15 },
+          type: "spring" as const,
+          stiffness: 310,
+          damping: 34,
+          mass: 0.85,
+          delay: animationDelay,
         },
-    whileTap: shouldReduceMotion ? undefined : { scale: 0.96 },
-    className:
-      "group/sticker absolute touch-pan-y select-none cursor-grab active:cursor-grabbing outline-none focus-visible:ring-2 focus-visible:ring-foreground/40 rounded-xl size-11 sm:size-13 lg:size-15",
+    className: cn(
+      "group/sticker absolute top-0 left-0 cursor-grab touch-none rounded-xl outline-none select-none focus-visible:ring-2 focus-visible:ring-foreground/40 active:cursor-grabbing",
+      stickerSizeClass
+    ),
     style: {
-      zIndex: isDragging ? 60 : zIndex,
+      x: motionX,
+      y: motionY,
+      zIndex,
     },
     "aria-label": popoverText || meta?.name || id,
-    "aria-describedby": showTooltip ? tooltipId : undefined,
+    "aria-describedby": showTooltip && tooltipLayer ? tooltipId : undefined,
   }
 
   const isNaturalSticker = id !== "hi" && id !== "heart" && id !== "bolt"
 
   const stickerContent = (
-    <div
-      className="flex size-full items-center justify-center"
-      style={{
-        filter: isNaturalSticker
-          ? NATURAL_STICKER_FILTER_STYLE
-          : DIE_CUT_FILTER_STYLE,
-        contain: "paint layout",
-        transform: "translateZ(0)",
+    <motion.div
+      initial={false}
+      animate={{
+        rotate,
+        y: !shouldReduceMotion && showTooltip ? -3 : 0,
+        scale: shouldReduceMotion
+          ? 1
+          : isDragging
+            ? 1.07
+            : showTooltip
+              ? 1.05
+              : 1,
       }}
+      transition={
+        shouldReduceMotion
+          ? { duration: 0 }
+          : { type: "spring", stiffness: 390, damping: 28, mass: 0.65 }
+      }
+      className="pointer-events-none size-full"
     >
-      <StickerVector id={id} className="size-full object-contain" />
-    </div>
+      <motion.div
+        className="flex size-full items-center justify-center motion-safe:transition-[scale] motion-safe:duration-150 motion-safe:group-active/sticker:scale-95"
+        style={{
+          rotate: shouldReduceMotion ? 0 : dragTilt,
+          filter: isNaturalSticker
+            ? NATURAL_STICKER_FILTER_STYLE
+            : DIE_CUT_FILTER_STYLE,
+        }}
+      >
+        <StickerVector id={id} className="size-full object-contain" />
+      </motion.div>
+    </motion.div>
   )
 
   const isNearTop = y < 70
-  const tooltipPositionClass = isNearTop ? "top-full mt-2" : "-top-8"
+  const tooltipVerticalClass = isNearTop ? "top-full mt-2" : "-top-8"
+  const isNearLeft = x < 80
+  const isNearRight = dragConstraints.right - x < 80
+  const tooltipHorizontalClass = isNearLeft
+    ? "left-0"
+    : isNearRight
+      ? "right-0"
+      : "left-1/2 -translate-x-1/2"
 
   const tooltipElement =
-    showTooltip && popoverText ? (
-      <div
-        id={tooltipId}
-        role="tooltip"
-        className={`pointer-events-none absolute ${tooltipPositionClass} left-1/2 z-50 -translate-x-1/2 sticker-tooltip whitespace-nowrap transition-opacity duration-150`}
-      >
-        {popoverText}
-      </div>
-    ) : null
-
-  if (meta?.type === "link" && href) {
-    const isExternal = href.startsWith("http://") || href.startsWith("https://")
-
-    return (
-      <motion.a
-        {...commonProps}
-        href={href}
-        target={isExternal ? "_blank" : undefined}
-        rel={isExternal ? "noopener noreferrer" : undefined}
-        download={meta.download ? true : undefined}
-        onClick={handleClick}
-      >
-        {tooltipElement}
-        {stickerContent}
-      </motion.a>
+    tooltipLayer &&
+    createPortal(
+      <AnimatePresence>
+        {showTooltip && (
+          <motion.div
+            className={cn("absolute top-0 left-0", stickerSizeClass)}
+            style={{ x: motionX, y: motionY }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: shouldReduceMotion ? 0 : 0.15 }}
+          >
+            <div
+              id={tooltipId}
+              role="tooltip"
+              className={cn(
+                "pointer-events-none absolute sticker-tooltip whitespace-nowrap",
+                tooltipVerticalClass,
+                tooltipHorizontalClass
+              )}
+            >
+              {popoverText}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>,
+      tooltipLayer
     )
-  }
+
+  const isExternal = href?.startsWith("http://") || href?.startsWith("https://")
 
   return (
-    <motion.div
-      {...commonProps}
-      role={meta?.type === "avatar" ? "figure" : "img"}
-      tabIndex={0}
-    >
+    <>
+      {meta?.type === "link" && href ? (
+        <motion.a
+          {...commonProps}
+          href={href}
+          target={isExternal ? "_blank" : undefined}
+          rel={isExternal ? "noopener noreferrer" : undefined}
+          download={meta.download ? true : undefined}
+        >
+          {stickerContent}
+        </motion.a>
+      ) : (
+        <motion.div
+          {...commonProps}
+          role={meta?.type === "avatar" ? "figure" : "img"}
+          tabIndex={0}
+        >
+          {stickerContent}
+        </motion.div>
+      )}
       {tooltipElement}
-      {stickerContent}
-    </motion.div>
+    </>
   )
 }
