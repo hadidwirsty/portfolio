@@ -10,6 +10,7 @@ import { cn } from "@/lib/utils"
 
 export function VexooLanguageToggle() {
   const { lang, setLang } = useLanguage()
+  const languageLabel = lang === "id" ? "Pilih Bahasa" : "Choose Language"
   const [isLangOpen, setIsLangOpen] = React.useState(false)
   const langContainerRef = React.useRef<HTMLDivElement>(null)
   const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
@@ -90,8 +91,8 @@ export function VexooLanguageToggle() {
         }
         aria-haspopup="true"
         aria-expanded={isLangOpen}
-        aria-label="Pilih Bahasa"
-        title="Pilih Bahasa (ID / EN)"
+        aria-label={languageLabel}
+        title={`${languageLabel} (ID / EN)`}
         className={cn(
           "flex size-7 cursor-pointer items-center justify-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-8",
           isLangOpen

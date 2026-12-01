@@ -30,6 +30,10 @@ function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [])
 
+  React.useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
+
   const setLang = React.useCallback((next: Lang) => {
     setLangState(next)
     window.localStorage.setItem(STORAGE_KEY, next)
