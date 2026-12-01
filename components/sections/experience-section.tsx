@@ -1,22 +1,61 @@
 "use client"
 
-import { ArrowUpRight, Briefcase, Calendar } from "lucide-react"
+import Image from "next/image"
 
-import {
-  AboutActionLabel,
-  aboutActionStyles,
-} from "@/components/sections/about-action"
-import { ExperienceDetail } from "@/components/sections/experience-detail"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import { Dialog, DialogTrigger } from "@/components/ui/dialog"
-import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { SectionHeading } from "@/components/section-heading"
+import { ExperienceDetail } from "@/components/sections/experience-detail"
 import { nav, ui } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 import { cn } from "@/lib/utils"
 
 import type { PublicExperienceEntry } from "@/lib/public-experience-data"
+
+const experienceLabels: Record<string, string> = {
+  telkom: "Telkom Indonesia × Netmonk",
+  sigma: "Telkomsigma",
+}
+
+const experienceStickers: Record<
+  string,
+  readonly {
+    name: string
+    width: number
+    height: number
+    className: string
+  }[]
+> = {
+  telkom: [
+    {
+      name: "telkom-indonesia",
+      width: 288,
+      height: 288,
+      className: "h-full w-[42%] max-w-20",
+    },
+    {
+      name: "netmonk",
+      width: 432,
+      height: 144,
+      className: "h-auto w-1/2 max-w-28",
+    },
+  ],
+  tumbuhin: [
+    {
+      name: "tumbuhin-digital",
+      width: 288,
+      height: 288,
+      className: "h-full w-auto",
+    },
+  ],
+  sigma: [
+    {
+      name: "telkomsigma",
+      width: 576,
+      height: 192,
+      className: "h-auto w-full max-w-44",
+    },
+  ],
+}
 
 function ExperienceSection({
   entries,
@@ -25,9 +64,13 @@ function ExperienceSection({
 }) {
   return (
     <section id="experience" className="scroll-mt-20">
-      <SectionHeading title={nav.experience} className="mb-4 sm:mb-6 lg:mb-8" />
+      <SectionHeading
+        title={nav.experience}
+        className="mb-4 sm:mb-6 lg:mb-8"
+        showDivider={false}
+      />
 
-      <ol className="relative space-y-3 pl-6 before:absolute before:top-5 before:bottom-5 before:left-2.25 before:w-px before:bg-border sm:space-y-5 sm:pl-10 sm:before:left-4">
+      <ol className="grid gap-2 sm:grid-cols-3 sm:gap-4">
         {entries.map((entry) => (
           <ExperienceItem key={entry.id} entry={entry} />
         ))}
@@ -39,60 +82,84 @@ function ExperienceSection({
 function ExperienceItem({ entry }: { entry: PublicExperienceEntry }) {
   const { lang } = useLanguage()
   const detailsLabel = ui.experienceDialog.viewDetails[lang]
-  const period = entry.period[lang]
-  const role = entry.role[lang]
-  const employmentType = entry.employmentType[lang]
+  const name = experienceLabels[entry.id] ?? entry.company
 
   return (
-    <li className="relative">
-      <span
-        aria-hidden="true"
-        className="absolute top-5 -left-6 grid size-5 place-items-center rounded-full border border-border bg-background text-primary sm:-left-9.5 sm:size-6"
-      >
-        <Briefcase className="size-3" />
-      </span>
-      <article className="feature-panel min-w-0 p-4 sm:p-6 lg:p-7">
-        <FeaturePanelBackground />
-        <div className="grid gap-x-4 gap-y-1.5 md:grid-cols-[minmax(0,1fr)_auto] md:items-start">
-          <h3 className="min-w-0 font-heading text-lg font-semibold tracking-tight wrap-anywhere text-foreground sm:text-2xl">
-            {entry.company}
-          </h3>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground md:pt-1">
-            <Calendar aria-hidden="true" className="size-3.5" />
-            {period}
+    <li className="min-w-0">
+      <Dialog>
+        <DialogTrigger className="group grid h-full min-h-24 w-full cursor-pointer grid-cols-[clamp(5.5rem,24vw,8rem)_minmax(0,1fr)] items-center gap-x-3 rounded-xl px-2 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:flex sm:flex-col sm:justify-start sm:px-3 sm:pb-4 sm:text-center">
+          <span className="sr-only">{detailsLabel} </span>
+          <ExperienceStickers
+            id={entry.id}
+            className="h-14 w-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5 sm:h-20 sm:max-w-56"
+          />
+          <span className="flex min-w-0 flex-col gap-1 sm:mt-3 sm:items-center">
+            <span className="font-heading text-base leading-tight font-semibold text-foreground sm:text-lg">
+              {name}
+            </span>
+            <span className="text-sm text-foreground">
+              {entry.role[lang]} · {entry.employmentType[lang]}
+            </span>
+            <span className="font-mono text-xs text-muted-foreground">
+              {entry.period[lang]}
+            </span>
           </span>
-        </div>
-
-        <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2">
-          <p className="text-sm font-medium text-foreground">{role}</p>
-          <Badge variant="outline" className="font-mono">
-            {employmentType}
-          </Badge>
-        </div>
-
-        <div className="mt-3 flex min-w-0 flex-col gap-3 sm:mt-4 sm:gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <p className="max-w-prose text-sm leading-relaxed text-muted-foreground sm:text-base">
-            {entry.overview[lang]}
-          </p>
-
-          <Dialog>
-            <DialogTrigger
-              render={
-                <Button
-                  variant="outline"
-                  className={cn(aboutActionStyles.outline, "w-full sm:w-fit")}
-                />
-              }
-              aria-label={`${detailsLabel} · ${entry.company}`}
-            >
-              <AboutActionLabel text={detailsLabel} />
-              <ArrowUpRight aria-hidden="true" />
-            </DialogTrigger>
-            <ExperienceDetail entry={entry} />
-          </Dialog>
-        </div>
-      </article>
+        </DialogTrigger>
+        <ExperienceDetail
+          entry={entry}
+          branding={
+            <ExperienceStickers
+              id={entry.id}
+              className="mb-1 h-9 w-28 sm:mx-auto sm:h-11 sm:w-36"
+            />
+          }
+        />
+      </Dialog>
     </li>
+  )
+}
+
+function ExperienceStickers({
+  id,
+  className,
+}: {
+  id: string
+  className: string
+}) {
+  const stickers = experienceStickers[id]
+  if (!stickers) return null
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "flex min-w-0 items-center justify-center gap-1 sm:gap-2",
+        className
+      )}
+    >
+      {stickers.map(
+        ({ name, width, height, className: stickerClassName }, index) => (
+          <span key={name} className="contents">
+            {index > 0 && (
+              <span className="shrink-0 text-xs text-muted-foreground sm:text-sm">
+                ×
+              </span>
+            )}
+            <Image
+              src={`/images/experience/${name}-sticker.webp`}
+              alt=""
+              width={width}
+              height={height}
+              unoptimized
+              className={cn(
+                "max-h-full min-w-0 object-contain select-none [image-rendering:pixelated]",
+                stickerClassName
+              )}
+            />
+          </span>
+        )
+      )}
+    </span>
   )
 }
 

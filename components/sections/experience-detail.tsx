@@ -1,26 +1,46 @@
 "use client"
 
-import { useRef } from "react"
+import { useRef, type ReactNode } from "react"
 import Link from "next/link"
-import { ArrowUpRight, ChevronDown, MapPin, X } from "lucide-react"
+import { ArrowUpRight, ChevronDown, FileBadge, MapPin, X } from "lucide-react"
 
 import { buttonVariants } from "@/components/ui/button"
 import {
+  Dialog,
   DialogClose,
   DialogContent,
   DialogDescription,
   DialogHeader,
   DialogTitle,
+  DialogTrigger,
   floatingDialogCloseClassName,
 } from "@/components/ui/dialog"
 import { AboutActionLabel } from "@/components/sections/about-action"
+import { CertificateDetail } from "@/components/stack/certificate-detail"
+import { OTHER_CREDENTIALS } from "@/lib/certifications-data"
 import { ui } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 import { getProjectFragment } from "@/lib/skills-portfolio-navigation"
 
 import type { PublicExperienceEntry } from "@/lib/public-experience-data"
 
-export function ExperienceDetail({ entry }: { entry: PublicExperienceEntry }) {
+const magentaCertificate = OTHER_CREDENTIALS.find(
+  ({ id }) => id === "other-fhci-magenta"
+)
+
+const experienceActionClassName = buttonVariants({
+  variant: "outline",
+  className:
+    "mt-3 h-11 gap-2 rounded-full border-white/20 bg-white/10 px-4 text-white hover:border-white/40 hover:bg-white/20 hover:text-white focus-visible:border-white focus-visible:ring-white/50 dark:border-white/20 dark:bg-white/10 dark:hover:border-white/40 dark:hover:bg-white/20",
+})
+
+export function ExperienceDetail({
+  entry,
+  branding,
+}: {
+  entry: PublicExperienceEntry
+  branding?: ReactNode
+}) {
   const { lang } = useLanguage()
   const titleRef = useRef<HTMLHeadingElement>(null)
   const labels = ui.experienceDialog
@@ -35,6 +55,7 @@ export function ExperienceDetail({ entry }: { entry: PublicExperienceEntry }) {
       className="flex w-[calc(100%-1.5rem)] flex-col p-0 sm:w-[calc(100%-3rem)]"
     >
       <DialogHeader className="relative shrink-0 px-2 pt-2 pr-13 pb-4 sm:px-14 sm:pb-6 sm:text-center">
+        {branding}
         <DialogTitle
           ref={titleRef}
           tabIndex={-1}
@@ -65,6 +86,9 @@ export function ExperienceDetail({ entry }: { entry: PublicExperienceEntry }) {
         <p className="flex items-start gap-2 text-sm leading-relaxed text-zinc-300">
           <MapPin aria-hidden="true" className="mt-1 size-3.5 shrink-0" />
           {entry.location[lang]}
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-100 sm:text-base">
+          {entry.overview[lang]}
         </p>
         {entry.summary && (
           <p className="mt-3 text-sm leading-relaxed text-zinc-200 sm:text-base">
@@ -117,9 +141,31 @@ export function ExperienceDetail({ entry }: { entry: PublicExperienceEntry }) {
                 <li key={point.en}>{point[lang]}</li>
               ))}
             </ul>
-            {entry.relatedProjects.map((project) => (
-              <ProjectLink key={project.ref} project={project} />
-            ))}
+            <div className="flex flex-wrap gap-x-2">
+              {entry.relatedProjects.map((project) => (
+                <ProjectLink key={project.ref} project={project} />
+              ))}
+              {entry.id === "telkom" && magentaCertificate && (
+                <Dialog>
+                  <DialogTrigger
+                    className={`${experienceActionClassName} cursor-pointer`}
+                  >
+                    <AboutActionLabel
+                      text={
+                        lang === "id"
+                          ? "Lihat Sertifikat MAGENTA"
+                          : "View MAGENTA Certificate"
+                      }
+                    />
+                    <FileBadge aria-hidden="true" />
+                  </DialogTrigger>
+                  <CertificateDetail
+                    certificate={magentaCertificate}
+                    forceBackdrop
+                  />
+                </Dialog>
+              )}
+            </div>
           </>
         )}
       </div>
@@ -140,11 +186,7 @@ function ProjectLink({
       href={`/portfolio${getProjectFragment(project.ref)}`}
       scroll={false}
       aria-label={`${label} · ${project.name}`}
-      className={buttonVariants({
-        variant: "outline",
-        className:
-          "mt-3 h-11 gap-2 rounded-full border-white/20 bg-white/10 px-4 text-white hover:border-white/40 hover:bg-white/20 hover:text-white focus-visible:border-white focus-visible:ring-white/50 dark:border-white/20 dark:bg-white/10 dark:hover:border-white/40 dark:hover:bg-white/20",
-      })}
+      className={experienceActionClassName}
     >
       <AboutActionLabel text={label} />
       <ArrowUpRight aria-hidden="true" />

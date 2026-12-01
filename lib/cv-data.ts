@@ -4,6 +4,8 @@ import {
   CERTIFICATES_DATA,
   CERTIFICATION_ISSUERS,
   OTHER_CREDENTIALS,
+  type CertificationItem,
+  type OtherCredentialItem,
 } from "./certifications-data.ts"
 
 export type Bi = Record<Lang, string>
@@ -216,8 +218,8 @@ export const subpages = {
   about: {
     title: bi("Tentang", "About"),
     description: bi(
-      "Saya membangun dasbor operasional dan alur persetujuan untuk aplikasi enterprise. Saya menggunakan TypeScript, React, dan Next.js untuk menerjemahkan kebutuhan bisnis menjadi antarmuka yang mudah digunakan dan dipelihara.",
-      "I build operational dashboards and approval workflows for enterprise applications. I use TypeScript, React, and Next.js to turn business requirements into interfaces that are easy to use and maintain."
+      "Saya mengembangkan dasbor operasional dan alur persetujuan untuk aplikasi web enterprise. Fokus saya adalah membangun antarmuka dengan TypeScript, React, dan Next.js untuk membantu tim memantau pekerjaan dan memproses pengajuan.",
+      "I build operational dashboards and approval workflows for enterprise web applications. I use TypeScript, React, and Next.js to help teams track work and process requests."
     ),
   },
   contact: {
@@ -359,10 +361,12 @@ export const education: EducationEntry[] = [
 ]
 
 export type CertificationEntry = {
+  certificate: CertificationItem | OtherCredentialItem
   id: string
   name: string
   issuer: string
-  period: Bi
+  issuedAt: string
+  expiresAt?: string
   credentialUrl: string
   detail?: Bi
 }
@@ -383,36 +387,31 @@ if (
     "Missing dates or credential URL for React Web Developer Expert"
   )
 }
-if (!efSet?.credentialUrl) {
-  throw new Error("Missing credential URL for EF SET")
-}
-
-const reactIssuedAt = new Date(reactExpert.issuedAt)
-const reactExpiresAt = new Date(reactExpert.expiresAt)
-const formatReactPeriod = (locale: string) => {
-  const monthYear = new Intl.DateTimeFormat(locale, {
-    timeZone: "UTC",
-    year: "numeric",
-    month: "short",
-  })
-  return `${monthYear.format(reactIssuedAt)} – ${monthYear.format(reactExpiresAt)}`
+if (!efSet?.issuedAt || !efSet.credentialUrl || !efSet.assessment) {
+  throw new Error("Missing issue date, credential URL or assessment for EF SET")
 }
 
 export const aboutCertifications: CertificationEntry[] = [
   {
+    certificate: reactExpert,
     id: reactExpert.id,
     name: reactExpert.title,
     issuer: CERTIFICATION_ISSUERS[reactExpert.issuerId].name,
-    period: bi(formatReactPeriod("id-ID"), formatReactPeriod("en-GB")),
+    issuedAt: reactExpert.issuedAt,
+    expiresAt: reactExpert.expiresAt,
     credentialUrl: reactExpert.credentialUrl,
   },
   {
+    certificate: efSet,
     id: efSet.id,
     name: efSet.title,
     issuer: efSet.issuer,
-    period: efSet.period,
+    issuedAt: efSet.issuedAt,
     credentialUrl: efSet.credentialUrl,
-    detail: efSet.assessment?.level,
+    detail: bi(
+      `${efSet.assessment.score} · ${efSet.assessment.level.id}`,
+      `${efSet.assessment.score} · ${efSet.assessment.level.en}`
+    ),
   },
 ]
 

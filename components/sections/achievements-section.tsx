@@ -29,6 +29,7 @@ function AchievementsSection() {
       <SectionHeading
         title={nav.achievements}
         className="mb-4 sm:mb-6 lg:mb-8"
+        showDivider={false}
       />
 
       <Card className="feature-panel @container p-4 sm:p-6">

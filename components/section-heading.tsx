@@ -8,10 +8,12 @@ function SectionHeading({
   index,
   title,
   className,
+  showDivider = true,
 }: {
   index?: string
   title: Bi
   className?: string
+  showDivider?: boolean
 }) {
   const label = useT(title)
 
@@ -25,7 +27,9 @@ function SectionHeading({
       <h2 className="font-heading text-2xl font-medium tracking-tight sm:text-3xl">
         {label}
       </h2>
-      <div className="ml-2 hidden flex-1 border-t border-border sm:block" />
+      {showDivider && (
+        <div className="ml-2 hidden flex-1 border-t border-border sm:block" />
+      )}
     </div>
   )
 }

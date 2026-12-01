@@ -104,19 +104,23 @@ test("Telkomsigma experience reflects exactly 2 years and official 10-initiative
     "Telkomsigma must be on-site"
   )
 
-  // Official enterprise wording
-  assert.ok(sigma.summary, "Telkomsigma must have a summary")
-  assert.ok(
-    sigma.summary.id.includes(
-      "Berkontribusi dalam 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise bagi klien B2B dan unit internal Telkom Group menggunakan Next.js, React, Angular 18, Vue, dan Blazor."
-    ),
-    "Telkomsigma summary.id must contain official 10-initiatives wording"
+  // The overview carries the approved wording, followed by supporting detail.
+  assert.match(
+    sigma.overview.id,
+    /^Saya berkontribusi pada 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise\./
   )
-  assert.ok(
-    sigma.summary.en.includes(
-      "Contributed to 10 enterprise web development and maintenance initiatives for B2B clients and internal Telkom Group teams, using Next.js, React, Angular 18, Vue, and Blazor."
-    ),
-    "Telkomsigma summary.en must contain official 10-initiatives wording"
+  assert.match(
+    sigma.overview.en,
+    /^I contributed to 10 enterprise web application initiatives\./
+  )
+  assert.ok(sigma.summary, "Telkomsigma must have a summary")
+  assert.match(
+    sigma.summary.id,
+    /Next\.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group/
+  )
+  assert.match(
+    sigma.summary.en,
+    /Next\.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams/
   )
 
   // Must never say 'nearly 2 years' or 'hampir 2 tahun'

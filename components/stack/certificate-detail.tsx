@@ -114,8 +114,10 @@ function CertificatePaper({ certificate }: { certificate: CertificateRecord }) {
 
 export function CertificateDetail({
   certificate,
+  forceBackdrop,
 }: {
   certificate: CertificateRecord
+  forceBackdrop?: boolean
 }) {
   const { lang } = useLanguage()
   const titleRef = useRef<HTMLHeadingElement>(null)
@@ -137,6 +139,7 @@ export function CertificateDetail({
       initialFocus={titleRef}
       finalFocus
       variant="floating"
+      forceBackdrop={forceBackdrop}
       className="overflow-y-auto overscroll-contain px-1 py-3 text-center"
     >
       <DialogHeader className="relative px-12 pt-2 text-center sm:px-14">

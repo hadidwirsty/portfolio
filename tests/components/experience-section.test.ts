@@ -18,17 +18,23 @@ test("experience entries map to existing projects correctly", () => {
   }
 })
 
-test("experience list has exactly 3 chronological career steps", () => {
-  assert.strictEqual(experience.length, 3)
-  assert.strictEqual(experience[0].id, "sigma")
-  assert.strictEqual(experience[1].id, "tumbuhin")
-  assert.strictEqual(experience[2].id, "telkom")
+test("the About timeline opens with Telkom Indonesia and ends with Telkomsigma", () => {
+  assert.deepEqual(
+    publicExperience.map(({ id }) => id),
+    ["telkom", "tumbuhin", "sigma"]
+  )
+  assert.deepEqual(
+    experience.map(({ id }) => id),
+    ["sigma", "tumbuhin", "telkom"]
+  )
 })
 
 test("the About projection preserves experience and uses only public related-project fields", () => {
   assert.equal(publicExperience.length, experience.length)
-  for (const [index, entry] of publicExperience.entries()) {
-    const { projectIds, ...displayFields } = experience[index]
+  for (const entry of publicExperience) {
+    const source = experience.find(({ id }) => id === entry.id)
+    assert.ok(source)
+    const { projectIds, ...displayFields } = source
     const { relatedProjects, ...publicFields } = entry
     assert.deepEqual(publicFields, {
       ...displayFields,

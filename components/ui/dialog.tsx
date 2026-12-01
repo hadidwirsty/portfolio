@@ -49,6 +49,7 @@ function DialogBackdrop({
 
 function DialogContent({
   backdropClassName,
+  forceBackdrop,
   className,
   children,
   hideCloseButton = false,
@@ -56,12 +57,14 @@ function DialogContent({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Popup> & {
   backdropClassName?: string
+  forceBackdrop?: boolean
   hideCloseButton?: boolean
   variant?: "default" | "floating"
 }) {
   return (
     <DialogPortal>
       <DialogBackdrop
+        forceRender={forceBackdrop}
         className={cn(
           variant === "floating" &&
             "bg-black/90 backdrop-blur-sm motion-reduce:transition-none",

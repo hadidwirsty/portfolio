@@ -43,10 +43,24 @@ test("ExperienceDetail is a client component with accessible floating dialog and
     /role="region"[\s\S]*?aria-label=\{lang === "id" \? "Detail pengalaman" : "Experience details"\}[\s\S]*?tabIndex=\{0\}/,
     "scrollable experience body must be keyboard-accessible"
   )
+  assert.match(source, /\{entry\.overview\[lang\]\}[\s\S]*?<h3\b/)
   assert.match(
     source,
     /hasMultipleProjects \?[\s\S]*?<details[\s\S]*?:\s*\([\s\S]*?<ul/,
     "must handle both multi-project accordion and single-project bullet list"
+  )
+})
+
+test("Telkom Indonesia opens the MAGENTA certificate from its experience dialog", () => {
+  const source = readComponent("components/sections/experience-detail.tsx")
+
+  assert.match(
+    source,
+    /OTHER_CREDENTIALS\.find\([\s\S]*?id === "other-fhci-magenta"/
+  )
+  assert.match(
+    source,
+    /entry\.id === "telkom" && magentaCertificate && \(\s*<Dialog>\s*<DialogTrigger[\s\S]*?<CertificateDetail\s+certificate=\{magentaCertificate\}\s+forceBackdrop/
   )
 })
 
