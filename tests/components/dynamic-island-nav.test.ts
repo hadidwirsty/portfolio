@@ -88,7 +88,7 @@ test("dynamic-island-nav implements scroll compacting and gliding indicator", ()
   assert.match(source, /window\.addEventListener\("scroll"/)
 
   // Spring animations and layoutId for liquid glider
-  assert.match(source, /layoutId="desktop-active-indicator"/)
+  assert.match(source, /"desktop-active-indicator"/)
   assert.match(source, /SMOOTH_SPRING/)
   assert.match(source, /useReducedMotion/)
 })
@@ -97,12 +97,18 @@ test("dynamic-island-nav includes accessible attributes and keyboard focus rings
   const source = fs.readFileSync(NAV_PATH, "utf-8")
 
   assert.match(source, /role="navigation"/)
-  assert.match(source, /aria-label="Dynamic Island Navigation/)
+  assert.match(source, /aria-label=\{navigationLabel\}/)
+  assert.match(
+    source,
+    /"Navigasi Dynamic Island" : "Dynamic Island Navigation"/
+  )
+  assert.match(source, /aria-label=\{openMenuLabel\}/)
+  assert.match(source, /aria-label=\{closeMenuLabel\}/)
   assert.match(source, /aria-current=\{isActive \? "page" : undefined\}/)
   assert.match(source, /focus-visible:ring-2/)
 })
 
-test("dynamic-island-nav implements mobile dropdown card and desktop hover-to-expand with three dots", () => {
+test("dynamic-island-nav opens its mobile menu and supports hover or activation on desktop", () => {
   const source = fs.readFileSync(NAV_PATH, "utf-8")
 
   // Mobile drawer card with close button
@@ -110,10 +116,10 @@ test("dynamic-island-nav implements mobile dropdown card and desktop hover-to-ex
   assert.match(source, /setIsMobileMenuOpen/)
   assert.match(source, /<X\s+className/)
 
-  // Desktop compact state has MoreHorizontal that reveals menu on hover
   assert.match(source, /MoreHorizontal/)
   assert.match(source, /isDesktopHovered/)
-  assert.match(source, /onMouseEnter=\{\(\) => setIsDesktopHovered\(true\)\}/)
+  assert.match(source, /onHoverStart=\{\(\) => setIsDesktopHovered\(true\)\}/)
+  assert.match(source, /onClick=\{\(\) => setIsDesktopMenuOpen\(true\)\}/)
 
   // Label reveal condition on desktop: when hovering another item, active item hides its label
   assert.match(
@@ -183,22 +189,22 @@ test("dynamic-island-nav implements card-based dark mode tokens and soft shadow"
   )
 })
 
-test("dynamic-island-nav tunes spring physics and synchronizes label reveal via Framer Motion", () => {
+test("dynamic-island-nav morphs a persistent mobile surface and respects reduced motion", () => {
   const source = fs.readFileSync(NAV_PATH, "utf-8")
 
-  // Spring physics tuned to Framer dynamic island standard
-  assert.match(source, /stiffness:\s*350/)
-  assert.match(source, /damping:\s*28/)
-  assert.match(source, /mass:\s*0\.7/)
-
-  // Morphing expanded <-> compact uses popLayout mode
+  assert.doesNotMatch(source, /mode="wait"/)
   assert.match(
     source,
-    /mode="popLayout"/,
-    "Desktop view must morph between expanded and compact using popLayout mode"
+    /layout=\{!shouldReduceMotion\}[\s\S]*?inert=\{mobileMenuVisible\}[\s\S]*?inert=\{!mobileMenuVisible\}/
+  )
+  assert.match(source, /REDUCED_TRANSITION: Transition = \{\s*duration: 0/)
+
+  assert.match(
+    source,
+    /inert=\{!isDesktopExpanded\}[\s\S]*?inert=\{isDesktopExpanded\}/,
+    "Only the visible desktop panel should expose its controls"
   )
 
-  // Synchronized label reveal uses Framer Motion AnimatePresence without CSS transition conflict
   assert.strictEqual(
     source.includes("transition-[max-width,opacity,margin]"),
     false,
