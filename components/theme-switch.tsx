@@ -3,8 +3,9 @@
 import * as React from "react"
 import { useTheme } from "next-themes"
 
-import { changeTheme } from "@/lib/theme-transition"
 import { Switch } from "@/components/ui/switch"
+import { useLanguage } from "@/lib/language-context"
+import { changeTheme } from "@/lib/theme-transition"
 
 const emptySubscribe = () => () => {}
 
@@ -21,6 +22,8 @@ interface ThemeSwitchProps {
 }
 
 export function ThemeSwitch({ className }: ThemeSwitchProps) {
+  const { lang } = useLanguage()
+  const themeLabel = lang === "id" ? "Tema gelap" : "Dark mode"
   const mounted = useMounted()
   const { resolvedTheme, setTheme } = useTheme()
   const [pending, setPending] = React.useState<{
@@ -50,8 +53,8 @@ export function ThemeSwitch({ className }: ThemeSwitchProps) {
         changeTheme(next ? "dark" : "light", setTheme)
       }}
       size="sm"
-      aria-label="Toggle tema tampilan (Gelap / Terang)"
-      title="Toggle tema tampilan"
+      aria-label={themeLabel}
+      title={themeLabel}
       className={className || "cursor-pointer"}
     />
   )
