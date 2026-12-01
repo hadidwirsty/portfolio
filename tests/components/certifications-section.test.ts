@@ -13,6 +13,8 @@ test("About shows two selected credentials with their official verification link
   const efSet = OTHER_CREDENTIALS.find(({ id }) => id === "other-ef-set")
   assert.ok(reactExpert && efSet)
 
+  assert.equal(aboutCertifications[0].certificate, reactExpert)
+  assert.equal(aboutCertifications[1].certificate, efSet)
   assert.deepEqual(
     aboutCertifications.map(({ id, name, credentialUrl }) => ({
       id,
@@ -25,11 +27,13 @@ test("About shows two selected credentials with their official verification link
       credentialUrl,
     }))
   )
-  assert.deepEqual(aboutCertifications[0].period, {
-    id: "Okt 2024 – Okt 2027",
-    en: "Oct 2024 – Oct 2027",
+  assert.equal(aboutCertifications[0].issuedAt, reactExpert.issuedAt)
+  assert.equal(aboutCertifications[0].expiresAt, reactExpert.expiresAt)
+  assert.equal(aboutCertifications[1].issuedAt, efSet.issuedAt)
+  assert.deepEqual(aboutCertifications[1].detail, {
+    id: "60/100 · B2 Menengah Atas",
+    en: "60/100 · B2 Upper Intermediate",
   })
-  assert.deepEqual(aboutCertifications[1].detail, efSet.assessment?.level)
 })
 
 test("Learning Archive retains the verified LinkedIn Learning issue dates", () => {

@@ -18,6 +18,10 @@ import { getProjectFragment } from "@/lib/skills-portfolio-navigation"
 
 const thesisLinkLabel = bi("Lihat Skripsi", "View Thesis")
 const netmonkLabel = bi("Lihat Netmonk Analytics", "View Netmonk Analytics")
+const educationActionClassName = buttonVariants({
+  variant: "outline",
+  className: `${aboutActionStyles.outline} w-full lg:w-auto`,
+})
 
 function EducationSection() {
   return (
@@ -25,7 +29,11 @@ function EducationSection() {
       id="education"
       className="min-w-0 scroll-mt-20 md:row-span-2 md:grid md:grid-rows-subgrid"
     >
-      <SectionHeading title={nav.education} className="mb-4 sm:mb-6 lg:mb-8" />
+      <SectionHeading
+        title={nav.education}
+        className="mb-4 sm:mb-6 lg:mb-8"
+        showDivider={false}
+      />
 
       {education
         .filter(({ id }) => id === "ugm")
@@ -88,10 +96,7 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
               href={entry.thesis.url}
               target="_blank"
               rel="noopener noreferrer"
-              className={buttonVariants({
-                variant: "outline",
-                className: aboutActionStyles.outline,
-              })}
+              className={educationActionClassName}
             >
               <AboutActionLabel text={repositoryLabel} />
               <ArrowUpRight aria-hidden="true" />
@@ -99,10 +104,7 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
             <Link
               href={`/portfolio${getProjectFragment("netmonk")}`}
               scroll={false}
-              className={buttonVariants({
-                variant: "outline",
-                className: aboutActionStyles.outline,
-              })}
+              className={educationActionClassName}
             >
               <AboutActionLabel text={projectLabel} />
               <ArrowUpRight aria-hidden="true" />

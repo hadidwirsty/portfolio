@@ -1,7 +1,8 @@
 import { experience, projects } from "./cv-professional-data.ts"
 import { getPublicProjectRef } from "./public-portfolio-data.ts"
 
-export const publicExperience = experience.map((entry) => ({
+// The About timeline starts with the earliest completed experience.
+export const publicExperience = experience.toReversed().map((entry) => ({
   id: entry.id,
   company: entry.company,
   role: entry.role,

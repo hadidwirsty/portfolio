@@ -30,8 +30,8 @@ export const experience: ExperienceEntry[] = [
       "I contributed to 10 enterprise web application initiatives. My work covered frontend architecture, approval workflows, operational dashboards, and security improvements for existing applications."
     ),
     summary: bi(
-      "Berkontribusi dalam 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise bagi klien B2B dan unit internal Telkom Group menggunakan Next.js, React, Angular 18, Vue, dan Blazor. Berkolaborasi dalam tim Agile/Scrum lintas fungsi untuk menerjemahkan kebutuhan bisnis menjadi arsitektur frontend modular, mengintegrasikan API, serta memperkuat keamanan web sisi klien.",
-      "Contributed to 10 enterprise web development and maintenance initiatives for B2B clients and internal Telkom Group teams, using Next.js, React, Angular 18, Vue, and Blazor. Collaborated in cross-functional Agile/Scrum teams to translate business requirements into modular architecture, integrate APIs, and harden client-side web security."
+      "Untuk IMAPS, saya mengembangkan antarmuka inventaris dan persetujuan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan. Saya memakai Next.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi antarmuka modular, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
+      "On IMAPS, I built fixed-asset inventory and approval interfaces used across all BPJS Kesehatan branch offices. I used Next.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams. In cross-functional Agile/Scrum teams, I translated business requirements into modular interfaces, integrated APIs, and hardened client-side security."
     ),
     points: [
       bi(
