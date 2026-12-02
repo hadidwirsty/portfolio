@@ -10,6 +10,7 @@ import {
   CERTIFICATES_DATA,
   CERTIFICATION_ISSUERS,
   LEARNING_ARCHIVE_HERO,
+  formatCertificateDate,
   getCertificateId,
   getFeaturedCertificatesByIssuer,
   getIssuerCount,
@@ -774,5 +775,29 @@ test("certification folders integrate FeaturePanelBackground and GradientMotionB
     styles,
     /\.certificate-(front|back)-(start|end)\s*\{/,
     "globals.css must not leave unused legacy certificate gradient stop rules"
+  )
+})
+
+test("formatCertificateDate formats ISO YYYY-MM-DD dates as DD-MM-YYYY and certificate-detail uses it", () => {
+  assert.equal(formatCertificateDate("2024-08-19"), "19-08-2024")
+  assert.equal(formatCertificateDate("2023-01-02"), "02-01-2023")
+  assert.equal(formatCertificateDate("Feb 2024"), "Feb 2024")
+
+  const detailSource = fs.readFileSync(DETAIL_PATH, "utf-8")
+  assert.match(
+    detailSource,
+    /<time dateTime=\{certificate\.issuedAt\}>\s*\{formatCertificateDate\(certificate\.issuedAt\)\}\s*<\/time>/
+  )
+  assert.match(
+    detailSource,
+    /<time dateTime=\{certificate\.expiresAt\}>\s*\{formatCertificateDate\(certificate\.expiresAt\)\}\s*<\/time>/
+  )
+  assert.match(
+    detailSource,
+    /<time dateTime=\{certificate\.internship\.startedAt\}>\s*\{formatCertificateDate\(certificate\.internship\.startedAt\)\}\s*<\/time>/
+  )
+  assert.match(
+    detailSource,
+    /<time dateTime=\{certificate\.internship\.endedAt\}>\s*\{formatCertificateDate\(certificate\.internship\.endedAt\)\}\s*<\/time>/
   )
 })
