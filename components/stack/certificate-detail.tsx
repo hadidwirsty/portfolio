@@ -25,6 +25,7 @@ import {
 } from "@/components/ui/dialog"
 import {
   CERTIFICATION_ISSUERS,
+  formatCertificateDate,
   formatCourseDuration,
   getCategoryById,
   getCertificateId,
@@ -184,7 +185,7 @@ export function CertificateDetail({
               </dt>
               <dd>
                 <time dateTime={certificate.issuedAt}>
-                  {certificate.issuedAt}
+                  {formatCertificateDate(certificate.issuedAt)}
                 </time>
                 {completion && (
                   <span className="sr-only"> · {completion.timeUtc} UTC</span>
@@ -215,7 +216,7 @@ export function CertificateDetail({
               </dt>
               <dd>
                 <time dateTime={certificate.expiresAt}>
-                  {certificate.expiresAt}
+                  {formatCertificateDate(certificate.expiresAt)}
                 </time>
               </dd>
             </div>
@@ -259,11 +260,11 @@ export function CertificateDetail({
                 </dt>
                 <dd>
                   <time dateTime={certificate.internship.startedAt}>
-                    {certificate.internship.startedAt}
+                    {formatCertificateDate(certificate.internship.startedAt)}
                   </time>
                   {" – "}
                   <time dateTime={certificate.internship.endedAt}>
-                    {certificate.internship.endedAt}
+                    {formatCertificateDate(certificate.internship.endedAt)}
                   </time>
                 </dd>
               </div>
