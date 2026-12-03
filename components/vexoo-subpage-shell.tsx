@@ -34,6 +34,7 @@ export function VexooSubpageShell({
             damping={0.96}
             velocity={0.48}
             maxOpacity={0.25}
+            className="pointer-events-none fixed inset-0 z-0 h-dvh w-full overflow-hidden select-none"
           />
 
           <motion.header
