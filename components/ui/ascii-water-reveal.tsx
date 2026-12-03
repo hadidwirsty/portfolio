@@ -118,6 +118,15 @@ export function AsciiWaterReveal({
       prevY: -1,
       isDown: false,
     }
+    let touchStart: { id: number; x: number; y: number } | null = null
+
+    function isDialogPointer(event: PointerEvent) {
+      return (
+        isFixedPosition &&
+        event.target instanceof Element &&
+        event.target.closest('[data-slot="dialog-portal"]') !== null
+      )
+    }
 
     function drop(x: number, y: number, radius: number, strength: number) {
       const gridX = Math.floor(x / colSpacing)
@@ -142,6 +151,11 @@ export function AsciiWaterReveal({
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!canvas) return
+      if (isFixedPosition && e.pointerType === "touch") return
+      if (isDialogPointer(e)) {
+        handlePointerLeave()
+        return
+      }
       if (isFixedPosition) {
         mouse.x = e.clientX - canvasDocLeft
         mouse.y = e.clientY - canvasDocTop
@@ -176,13 +190,41 @@ export function AsciiWaterReveal({
       mouse.prevY = mouse.y
     }
 
-    const handlePointerDown = () => {
+    const handlePointerDown = (event: PointerEvent) => {
+      if (isDialogPointer(event)) return
+      if (isFixedPosition && event.pointerType === "touch") {
+        if (event.isPrimary) {
+          touchStart = {
+            id: event.pointerId,
+            x: event.clientX,
+            y: event.clientY,
+          }
+        }
+        return
+      }
       mouse.isDown = true
       if (mouse.x !== -1) drop(mouse.x, mouse.y, 5, 7)
     }
 
-    const handlePointerUp = () => {
+    const handlePointerUp = (event: PointerEvent) => {
       mouse.isDown = false
+      if (touchStart?.id !== event.pointerId) return
+      const { x, y } = touchStart
+      touchStart = null
+
+      // Native panning cancels the pointer. Only a completed tap makes a ripple.
+      if (
+        !isDialogPointer(event) &&
+        Math.hypot(event.clientX - x, event.clientY - y) <= 8
+      ) {
+        drop(event.clientX - canvasDocLeft, event.clientY - canvasDocTop, 5, 7)
+      }
+    }
+
+    const handlePointerCancel = (event: PointerEvent) => {
+      if (touchStart?.id === event.pointerId) touchStart = null
+      mouse.isDown = false
+      handlePointerLeave()
     }
 
     const handlePointerLeave = () => {
@@ -193,6 +235,9 @@ export function AsciiWaterReveal({
     window.addEventListener("pointermove", handlePointerMove, { passive: true })
     window.addEventListener("pointerdown", handlePointerDown, { passive: true })
     window.addEventListener("pointerup", handlePointerUp, { passive: true })
+    window.addEventListener("pointercancel", handlePointerCancel, {
+      passive: true,
+    })
     window.addEventListener("resize", updateDocCoords, { passive: true })
     window.addEventListener("orientationchange", updateDocCoords, {
       passive: true,
@@ -262,6 +307,7 @@ export function AsciiWaterReveal({
       window.removeEventListener("pointermove", handlePointerMove)
       window.removeEventListener("pointerdown", handlePointerDown)
       window.removeEventListener("pointerup", handlePointerUp)
+      window.removeEventListener("pointercancel", handlePointerCancel)
       window.removeEventListener("resize", updateDocCoords)
       window.removeEventListener("orientationchange", updateDocCoords)
       container.removeEventListener("pointerleave", handlePointerLeave)
