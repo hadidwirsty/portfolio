@@ -53,17 +53,17 @@ export function VexooSubpageShell({
                 <Image
                   src="/images/logo-white.png"
                   alt="Hadidwirsty"
-                  width={2058}
-                  height={267}
-                  priority
+                  width={200}
+                  height={26}
+                  sizes="(max-width: 640px) 130px, 200px"
                   className="hidden h-3.75 w-auto object-contain sm:h-5 lg:h-6.5 dark:block"
                 />
                 <Image
                   src="/images/logo-black.png"
                   alt="Hadidwirsty"
-                  width={2058}
-                  height={267}
-                  priority
+                  width={200}
+                  height={26}
+                  sizes="(max-width: 640px) 130px, 200px"
                   className="block h-3.75 w-auto object-contain sm:h-5 lg:h-6.5 dark:hidden"
                 />
               </Link>

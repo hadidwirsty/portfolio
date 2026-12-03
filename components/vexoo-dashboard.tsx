@@ -134,17 +134,17 @@ export function VexooDashboard() {
             <Image
               src="/images/logo-white.png"
               alt="Hadidwirsty"
-              width={2058}
-              height={267}
-              priority
+              width={200}
+              height={26}
+              sizes="(max-width: 640px) 130px, 200px"
               className="hidden h-3.75 w-auto object-contain sm:h-5 lg:h-6.5 dark:block"
             />
             <Image
               src="/images/logo-black.png"
               alt="Hadidwirsty"
-              width={2058}
-              height={267}
-              priority
+              width={200}
+              height={26}
+              sizes="(max-width: 640px) 130px, 200px"
               className="block h-3.75 w-auto object-contain sm:h-5 lg:h-6.5 dark:hidden"
             />
           </Link>
@@ -421,8 +421,9 @@ export function VexooDashboard() {
                                 alt={item.name}
                                 width={48}
                                 height={48}
+                                sizes="32px"
+                                unoptimized={item.src.endsWith(".svg")}
                                 className="size-6 object-contain sm:size-7 md:size-8 lg:size-6 xl:size-7 2xl:size-8"
-                                unoptimized
                               />
                             </div>
                           ))}
@@ -444,8 +445,9 @@ export function VexooDashboard() {
                                 alt={item.name}
                                 width={48}
                                 height={48}
+                                sizes="32px"
+                                unoptimized={item.src.endsWith(".svg")}
                                 className="size-6 object-contain sm:size-7 md:size-8 lg:size-6 xl:size-7 2xl:size-8"
-                                unoptimized
                               />
                             </div>
                           ))}
