@@ -47,7 +47,7 @@ export function useDashboardIntro() {
       shouldReduceMotion ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
-    if (hasVisitedDashboardInMemory || isReduced) {
+    if (hasVisitedDashboard() || isReduced) {
       return
     }
 
@@ -68,7 +68,7 @@ export function useDashboardIntro() {
     }, 1550)
 
     const timerDone = setTimeout(() => {
-      hasVisitedDashboardInMemory = true
+      markDashboardVisited()
       setPhase("done")
     }, 2150)
 

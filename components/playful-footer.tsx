@@ -263,6 +263,42 @@ function NudgeLogoItem({ logo, canNudge, cursorMotion }: NudgeLogoItemProps) {
   )
 }
 
+const WIB_TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Asia/Jakarta",
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+})
+
+function FooterLiveClock({ lang }: { lang: "id" | "en" }) {
+  const [timeString, setTimeString] = React.useState("")
+
+  React.useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>
+    const scheduleNextTick = () => {
+      const now = new Date()
+      setTimeString(WIB_TIME_FORMATTER.format(now))
+      const msUntilNextMinute =
+        (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50
+      timeoutId = setTimeout(
+        scheduleNextTick,
+        Math.max(1000, msUntilNextMinute)
+      )
+    }
+    scheduleNextTick()
+    return () => clearTimeout(timeoutId)
+  }, [])
+
+  return (
+    <span>
+      {timeString || "14:00"}{" "}
+      <span className="text-xs text-muted-foreground/75">
+        {lang === "id" ? "WIB" : "GMT+7"}
+      </span>
+    </span>
+  )
+}
+
 export function PlayfulFooter() {
   const pathname = usePathname()
   const { lang } = useLanguage()
@@ -284,7 +320,6 @@ export function PlayfulFooter() {
   const backToTopText = useT(ui.backToTop)
 
   const [copied, setCopied] = React.useState(false)
-  const [timeString, setTimeString] = React.useState("")
 
   const socialProfile = profile as typeof profile & {
     strava?: { label?: string; href?: string }
@@ -296,22 +331,6 @@ export function PlayfulFooter() {
   )
   const cursorX = useMotionValue(-9999)
   const cursorY = useMotionValue(-9999)
-
-  React.useEffect(() => {
-    const updateTime = () => {
-      const now = new Date()
-      const options: Intl.DateTimeFormatOptions = {
-        timeZone: "Asia/Jakarta",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }
-      setTimeString(new Intl.DateTimeFormat("en-GB", options).format(now))
-    }
-    updateTime()
-    const timer = setInterval(updateTime, 1000)
-    return () => clearInterval(timer)
-  }, [])
 
   React.useEffect(() => {
     return () => {
@@ -409,12 +428,7 @@ export function PlayfulFooter() {
               </div>
               <div className="flex items-center gap-2">
                 <Clock className="size-3.5 shrink-0 text-foreground/80" />
-                <span>
-                  {timeString || "14:00"}{" "}
-                  <span className="text-xs text-muted-foreground/75">
-                    {lang === "id" ? "WIB" : "GMT+7"}
-                  </span>
-                </span>
+                <FooterLiveClock lang={lang} />
               </div>
             </div>
           </div>

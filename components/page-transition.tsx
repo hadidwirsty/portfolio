@@ -3,8 +3,8 @@
 import * as React from "react"
 import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
-import { markDashboardVisited } from "@/components/dashboard-intro"
 import { AsciiWaterReveal } from "@/components/ui/ascii-water-reveal"
+import { markDashboardVisited } from "@/components/dashboard-intro"
 
 export type TransitionStatus = "idle" | "covering" | "revealing"
 
