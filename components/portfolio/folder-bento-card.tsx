@@ -155,7 +155,6 @@ export function FolderBentoCard({
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-cover"
                 style={{ objectPosition: resolvedImagePosition }}
-                priority={index < 3}
               />
               <div className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/40 via-transparent to-black/60" />
             </motion.div>
