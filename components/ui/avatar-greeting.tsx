@@ -33,8 +33,8 @@ export function AvatarGreeting({
           src={src}
           alt=""
           fill
+          sizes="96px"
           loading={eager ? "eager" : "lazy"}
-          unoptimized
           className="pointer-events-none object-contain [image-rendering:pixelated] motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-aria-expanded/avatar:scale-105"
         />
       </Popover.Trigger>

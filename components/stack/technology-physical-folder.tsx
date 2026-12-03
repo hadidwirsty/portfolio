@@ -918,7 +918,7 @@ function TechItemArtwork({
         alt=""
         width={96}
         height={96}
-        unoptimized
+        sizes="(max-width: 640px) 72px, (max-width: 1024px) 80px, 88px"
         className={cn(
           "size-18 object-contain filter [image-rendering:pixelated] sm:size-20 lg:size-22",
           "drop-shadow-[0_4px_8px_rgba(0,0,0,0.35)] dark:drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)]",

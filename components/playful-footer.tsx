@@ -255,7 +255,7 @@ function NudgeLogoItem({ logo, canNudge, cursorMotion }: NudgeLogoItemProps) {
           alt={logo.name}
           width={72}
           height={72}
-          unoptimized
+          sizes="(max-width: 640px) 32px, (max-width: 1024px) 56px, 72px"
           className="size-8 object-contain drop-shadow-[0_2px_6px_rgba(0,0,0,0.18)] filter transition-transform duration-200 [image-rendering:pixelated] sm:size-14 lg:size-18"
         />
       </motion.div>

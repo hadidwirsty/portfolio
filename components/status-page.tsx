@@ -110,17 +110,17 @@ export function StatusPage({
             <Image
               src="/images/logo-white.png"
               alt={profile.name}
-              width={2058}
-              height={267}
-              priority
+              width={200}
+              height={26}
+              sizes="(max-width: 640px) 140px, 200px"
               className="hidden h-4.25 w-auto object-contain sm:h-5.5 lg:h-6.5 dark:block"
             />
             <Image
               src="/images/logo-black.png"
               alt={profile.name}
-              width={2058}
-              height={267}
-              priority
+              width={200}
+              height={26}
+              sizes="(max-width: 640px) 140px, 200px"
               className="block h-4.25 w-auto object-contain sm:h-5.5 lg:h-6.5 dark:hidden"
             />
           </Link>

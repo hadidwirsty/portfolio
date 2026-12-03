@@ -49,8 +49,9 @@ export function TechStackHero({ hero }: { hero: PublicTechHero }) {
                 alt=""
                 width={18}
                 height={18}
+                sizes="18px"
+                unoptimized={item.icon.endsWith(".svg")}
                 className="size-4 shrink-0 object-contain [image-rendering:pixelated]"
-                unoptimized
                 aria-hidden="true"
               />
               {item.name}
