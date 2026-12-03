@@ -19,12 +19,12 @@ const fontMono = Geist_Mono({
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-heading",
+  preload: false,
 })
 
 const pixelifySans = Pixelify_Sans({
   subsets: ["latin"],
   variable: "--font-pixel",
-  weight: ["400", "500", "600", "700"],
 })
 
 export const metadata: Metadata = {
