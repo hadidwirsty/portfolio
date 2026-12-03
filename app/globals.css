@@ -49,6 +49,9 @@
 }
 
 :root {
+  --ambient-0: rgba(224, 226, 233, 0.85);
+  --ambient-1: rgba(235, 237, 242, 0.9);
+  --ambient-2: rgba(215, 218, 226, 0.75);
   --background: oklch(1 0 0);
   --foreground: oklch(0.141 0.005 285.823);
   --card: oklch(1 0 0);
@@ -89,6 +92,9 @@
 }
 
 .dark {
+  --ambient-0: rgba(38, 42, 50, 0.75);
+  --ambient-1: rgba(28, 31, 37, 0.85);
+  --ambient-2: rgba(48, 53, 63, 0.65);
   --background: oklch(0.141 0.005 285.823);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.21 0.006 285.885);
