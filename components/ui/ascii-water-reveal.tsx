@@ -32,6 +32,13 @@ export function AsciiWaterReveal({
     const container = containerRef.current
     if (!canvas || !container) return
 
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return
+    }
+
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
@@ -67,17 +74,24 @@ export function AsciiWaterReveal({
 
     let canvasDocLeft = 0
     let canvasDocTop = 0
+    let isFixedPosition = false
     const updateDocCoords = () => {
-      if (!canvas) return
+      if (!canvas || !container) return
+      isFixedPosition = window.getComputedStyle(container).position === "fixed"
       const rect = canvas.getBoundingClientRect()
-      const scrollX = window.scrollX || window.pageXOffset || 0
-      const scrollY = window.scrollY || window.pageYOffset || 0
-      canvasDocLeft = rect.left + scrollX
-      canvasDocTop = rect.top + scrollY
+      if (isFixedPosition) {
+        canvasDocLeft = rect.left
+        canvasDocTop = rect.top
+      } else {
+        const scrollX = window.scrollX || window.pageXOffset || 0
+        const scrollY = window.scrollY || window.pageYOffset || 0
+        canvasDocLeft = rect.left + scrollX
+        canvasDocTop = rect.top + scrollY
+      }
     }
 
     function initBuffers() {
-      if (!container || !canvas) return
+      if (!container || !canvas || !ctx) return
       const rect = container.getBoundingClientRect()
       width = canvas.width = rect.width
       height = canvas.height = rect.height
@@ -86,6 +100,9 @@ export function AsciiWaterReveal({
       const size = cols * rows
       buffer1 = new Float32Array(size)
       buffer2 = new Float32Array(size)
+      ctx.font = `${fontSize}px monospace`
+      ctx.textBaseline = "middle"
+      ctx.textAlign = "center"
       updateDocCoords()
       wakeUp()
     }
@@ -125,10 +142,15 @@ export function AsciiWaterReveal({
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!canvas) return
-      const scrollX = window.scrollX || window.pageXOffset || 0
-      const scrollY = window.scrollY || window.pageYOffset || 0
-      mouse.x = e.clientX - (canvasDocLeft - scrollX)
-      mouse.y = e.clientY - (canvasDocTop - scrollY)
+      if (isFixedPosition) {
+        mouse.x = e.clientX - canvasDocLeft
+        mouse.y = e.clientY - canvasDocTop
+      } else {
+        const scrollX = window.scrollX || window.pageXOffset || 0
+        const scrollY = window.scrollY || window.pageYOffset || 0
+        mouse.x = e.clientX - (canvasDocLeft - scrollX)
+        mouse.y = e.clientY - (canvasDocTop - scrollY)
+      }
 
       if (mouse.prevX === -1) {
         mouse.prevX = mouse.x
@@ -182,9 +204,6 @@ export function AsciiWaterReveal({
     function render() {
       if (!ctx) return
       ctx.clearRect(0, 0, width, height)
-      ctx.font = `${fontSize}px monospace`
-      ctx.textBaseline = "middle"
-      ctx.textAlign = "center"
 
       let activeCells = 0
 
