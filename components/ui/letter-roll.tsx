@@ -1,8 +1,27 @@
 "use client"
 
 import * as React from "react"
-import { useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
+
+function subscribeReducedMotion(cb: () => void) {
+  if (typeof window === "undefined") return () => {}
+  const media = window.matchMedia("(prefers-reduced-motion: reduce)")
+  media.addEventListener("change", cb)
+  return () => media.removeEventListener("change", cb)
+}
+
+function getReducedMotionSnapshot() {
+  if (typeof window === "undefined") return false
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
+
+function useReducedMotion() {
+  return React.useSyncExternalStore(
+    subscribeReducedMotion,
+    getReducedMotionSnapshot,
+    () => false
+  )
+}
 
 const GAP = "0.45em"
 const BLEED_Y = "0.12em"
@@ -76,15 +95,18 @@ export function LetterRoll({
   const [ready, setReady] = React.useState(false)
   const [hovered, setHovered] = React.useState(false)
 
-  // Mode terkontrol: flush layout dan aktifkan via requestAnimationFrame
+  // Mode terkontrol: aktifkan via double requestAnimationFrame tanpa forced synchronous layout
   React.useEffect(() => {
     if (!controlled) return
-    rootRef.current?.getBoundingClientRect()
-    const rafId = requestAnimationFrame(() => {
-      setReady(true)
+    let raf2Id = 0
+    const raf1Id = requestAnimationFrame(() => {
+      raf2Id = requestAnimationFrame(() => {
+        setReady(true)
+      })
     })
     return () => {
-      cancelAnimationFrame(rafId)
+      cancelAnimationFrame(raf1Id)
+      cancelAnimationFrame(raf2Id)
     }
   }, [controlled, isRolled])
 
@@ -305,7 +327,7 @@ export function LetterRoll({
                 const innerStyle: React.CSSProperties = {
                   display: "block",
                   position: "relative",
-                  willChange: "transform",
+                  willChange: rolled ? "transform" : undefined,
                   transform: transformValue,
                   transition: shouldReduceMotion
                     ? "none"

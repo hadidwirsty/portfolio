@@ -23,6 +23,149 @@ import {
 type HoveredCard =
   "about" | "portfolio" | "contact" | "stack" | "resume" | "greeting" | null
 
+const WIB_TIME_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hour12: false,
+  timeZone: "Asia/Jakarta",
+})
+
+function DashboardHeaderTicker({
+  lang,
+  role,
+  location,
+  openToWorkText,
+  openToWorkShortText,
+}: {
+  lang: "id" | "en"
+  role: string
+  location: string
+  openToWorkText: string
+  openToWorkShortText: string
+}) {
+  const [timeString, setTimeString] = React.useState("")
+  const [tickerIndex, setTickerIndex] = React.useState(0)
+
+  React.useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout>
+    const scheduleNextTick = () => {
+      const now = new Date()
+      setTimeString(WIB_TIME_FORMATTER.format(now))
+      const msUntilNextMinute =
+        (60 - now.getSeconds()) * 1000 - now.getMilliseconds() + 50
+      timeoutId = setTimeout(
+        scheduleNextTick,
+        Math.max(1000, msUntilNextMinute)
+      )
+    }
+    scheduleNextTick()
+    return () => clearTimeout(timeoutId)
+  }, [])
+
+  React.useEffect(() => {
+    const tickerInterval = setInterval(() => {
+      setTickerIndex((prev) => (prev + 1) % 3)
+    }, 3800)
+    return () => clearInterval(tickerInterval)
+  }, [])
+
+  const locationDesktop = `${location} • ${timeString || "14:00"} GMT+7`
+  const locationMobile = `${location.split(",")[0].trim()} • ${timeString || "14:00"}`
+
+  return (
+    <div className="relative flex h-7 items-center justify-center justify-self-center overflow-hidden md:h-8">
+      <AnimatePresence mode="wait">
+        {tickerIndex === 0 && (
+          <motion.div
+            key="ticker-role"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="flex items-center justify-center text-xs font-medium whitespace-nowrap text-muted-foreground md:text-sm"
+          >
+            <LetterRoll
+              key={`role-${lang}`}
+              text={role}
+              direction="up"
+              stagger={0.65}
+              duration={0.4}
+              isRolled={true}
+              className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
+            />
+          </motion.div>
+        )}
+
+        {tickerIndex === 1 && (
+          <motion.div
+            key="ticker-loc"
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="flex items-center justify-center text-xs font-medium whitespace-nowrap text-muted-foreground md:text-sm"
+          >
+            <div className="sm:hidden">
+              <LetterRoll
+                key={`loc-mob-${timeString}`}
+                text={locationMobile}
+                direction="up"
+                stagger={0.65}
+                duration={0.4}
+                isRolled={true}
+                className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
+              />
+            </div>
+            <div className="hidden sm:block">
+              <LetterRoll
+                key={`loc-desk-${timeString}`}
+                text={locationDesktop}
+                direction="up"
+                stagger={0.65}
+                duration={0.4}
+                isRolled={true}
+                className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
+              />
+            </div>
+          </motion.div>
+        )}
+
+        {tickerIndex === 2 && (
+          <motion.div
+            key="ticker-badge"
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.96 }}
+            transition={{ duration: 0.22, ease: "easeOut" }}
+            className="flex items-center justify-center"
+          >
+            <div className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-border/50 bg-card/8 px-2.5 py-0.5 font-pixel text-sm font-semibold tracking-wider text-muted-foreground shadow-2xs backdrop-blur-[10px] transition-all duration-300 select-none hover:border-border hover:bg-card/2 hover:text-foreground sm:gap-2 sm:px-3 sm:py-1">
+              <GradientMotionBackground
+                seed={77}
+                className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-transparent transition-opacity duration-500 group-hover:opacity-25 dark:bg-transparent"
+              />
+              <span className="relative z-10 flex size-2 shrink-0 items-center justify-center">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
+                <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500 sm:size-2" />
+              </span>
+              <ResponsiveLetterRoll
+                mobileText={openToWorkShortText}
+                desktopText={openToWorkText}
+                langKey={lang}
+                direction="up"
+                stagger={0.65}
+                duration={0.4}
+                hoverTarget="parent"
+                className="relative z-10 font-pixel text-xs font-semibold tracking-wider text-muted-foreground transition-colors group-hover:text-foreground md:text-sm"
+              />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export function VexooDashboard() {
   const { lang } = useLanguage()
   const { phase, isIntroActive, getCardMotionProps } = useDashboardIntro()
@@ -34,40 +177,6 @@ export function VexooDashboard() {
   const openToWorkShortText = useT(ui.openToWorkShort)
 
   const [hoveredCard, setHoveredCard] = React.useState<HoveredCard>(null)
-  const [timeString, setTimeString] = React.useState("")
-  const [tickerIndex, setTickerIndex] = React.useState(0)
-
-  React.useEffect(() => {
-    const updateTime = () => {
-      const now = new Date()
-      const formatted = now.toLocaleTimeString("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-        timeZone: "Asia/Jakarta",
-      })
-      setTimeString(formatted)
-    }
-    updateTime()
-    const timer = setInterval(updateTime, 1000)
-    return () => clearInterval(timer)
-  }, [])
-
-  React.useEffect(() => {
-    const tickerInterval = setInterval(() => {
-      setTickerIndex((prev) => (prev + 1) % 3)
-    }, 3800)
-    return () => clearInterval(tickerInterval)
-  }, [])
-
-  const locationDesktop = React.useMemo(() => {
-    return `${location} • ${timeString || "14:00"} GMT+7`
-  }, [location, timeString])
-
-  const locationMobile = React.useMemo(() => {
-    const city = location.split(",")[0].trim()
-    return `${city} • ${timeString || "14:00"}`
-  }, [location, timeString])
 
   const getKineticText = () => {
     switch (hoveredCard) {
@@ -151,96 +260,13 @@ export function VexooDashboard() {
         </div>
 
         {/* Center: Ticker */}
-        <div className="relative flex h-7 items-center justify-center justify-self-center overflow-hidden md:h-8">
-          <AnimatePresence mode="wait">
-            {tickerIndex === 0 && (
-              <motion.div
-                key="ticker-role"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="flex items-center justify-center text-xs font-medium whitespace-nowrap text-muted-foreground md:text-sm"
-              >
-                <LetterRoll
-                  key={`role-${lang}`}
-                  text={role}
-                  direction="up"
-                  stagger={0.65}
-                  duration={0.4}
-                  isRolled={true}
-                  className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
-                />
-              </motion.div>
-            )}
-
-            {tickerIndex === 1 && (
-              <motion.div
-                key="ticker-loc"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="flex items-center justify-center text-xs font-medium whitespace-nowrap text-muted-foreground md:text-sm"
-              >
-                <div className="sm:hidden">
-                  <LetterRoll
-                    key={`loc-mob-${timeString}`}
-                    text={locationMobile}
-                    direction="up"
-                    stagger={0.65}
-                    duration={0.4}
-                    isRolled={true}
-                    className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
-                  />
-                </div>
-                <div className="hidden sm:block">
-                  <LetterRoll
-                    key={`loc-desk-${timeString}`}
-                    text={locationDesktop}
-                    direction="up"
-                    stagger={0.65}
-                    duration={0.4}
-                    isRolled={true}
-                    className="text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors hover:text-foreground md:text-sm"
-                  />
-                </div>
-              </motion.div>
-            )}
-
-            {tickerIndex === 2 && (
-              <motion.div
-                key="ticker-badge"
-                initial={{ opacity: 0, y: 10, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -10, scale: 0.96 }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
-                className="flex items-center justify-center"
-              >
-                <div className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-full border border-border/50 bg-card/8 px-2.5 py-0.5 font-pixel text-sm font-semibold tracking-wider text-muted-foreground shadow-2xs backdrop-blur-[10px] transition-all duration-300 select-none hover:border-border hover:bg-card/2 hover:text-foreground sm:gap-2 sm:px-3 sm:py-1">
-                  <GradientMotionBackground
-                    seed={77}
-                    className="pointer-events-none absolute inset-0 z-0 overflow-hidden rounded-[inherit] bg-transparent transition-opacity duration-500 group-hover:opacity-25 dark:bg-transparent"
-                  />
-                  <span className="relative z-10 flex size-2 shrink-0 items-center justify-center">
-                    <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
-                    <span className="relative inline-flex size-1.5 rounded-full bg-emerald-500 sm:size-2" />
-                  </span>
-                  <ResponsiveLetterRoll
-                    mobileText={openToWorkShortText}
-                    desktopText={openToWorkText}
-                    langKey={lang}
-                    direction="up"
-                    stagger={0.65}
-                    duration={0.4}
-                    hoverTarget="parent"
-                    className="relative z-10 font-pixel text-xs font-semibold tracking-wider text-muted-foreground transition-colors group-hover:text-foreground md:text-sm"
-                  />
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
+        <DashboardHeaderTicker
+          lang={lang}
+          role={role}
+          location={location}
+          openToWorkText={openToWorkText}
+          openToWorkShortText={openToWorkShortText}
+        />
 
         {/* Right: Controls */}
         <div className="flex shrink-0 items-center gap-1.5 justify-self-end sm:gap-2.5 md:gap-4 lg:gap-5">
