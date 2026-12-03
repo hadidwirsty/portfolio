@@ -14,12 +14,16 @@ test("gradient-motion-background maintains production defaults for dark mode", (
   )
 
   const content = fs.readFileSync(filePath, "utf-8")
+  assert.doesNotMatch(content, /useMounted|useTheme/)
+  assert.match(content, /var\(--ambient-/)
   assert.ok(
     content.includes("dark:bg-[rgba(18,20,24,0.82)]"),
     "GradientMotionBackground must use production dark background rgba(18,20,24,0.82)"
   )
   assert.ok(
-    content.includes("rgba(38, 42, 50, 0.75)"),
+    fs
+      .readFileSync("app/globals.css", "utf8")
+      .includes("rgba(38, 42, 50, 0.75)"),
     "GradientMotionBackground must use subtle production darkPalette"
   )
 })
