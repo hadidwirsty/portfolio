@@ -14,6 +14,7 @@ interface AsciiWaterRevealProps {
 
 const CHARS = ["·", ".", "-", "~", "=", "+", "x", "*", "o"]
 const CHARS_LEN = CHARS.length - 1
+const TOUCH_TAP_THRESHOLD = 8
 
 export function AsciiWaterReveal({
   fontSize = 12,
@@ -151,7 +152,16 @@ export function AsciiWaterReveal({
 
     const handlePointerMove = (e: PointerEvent) => {
       if (!canvas) return
-      if (isFixedPosition && e.pointerType === "touch") return
+      if (isFixedPosition && e.pointerType === "touch") {
+        if (
+          touchStart?.id === e.pointerId &&
+          Math.hypot(e.clientX - touchStart.x, e.clientY - touchStart.y) >
+            TOUCH_TAP_THRESHOLD
+        ) {
+          touchStart = null
+        }
+        return
+      }
       if (isDialogPointer(e)) {
         handlePointerLeave()
         return
@@ -215,7 +225,7 @@ export function AsciiWaterReveal({
       // Native panning cancels the pointer. Only a completed tap makes a ripple.
       if (
         !isDialogPointer(event) &&
-        Math.hypot(event.clientX - x, event.clientY - y) <= 8
+        Math.hypot(event.clientX - x, event.clientY - y) <= TOUCH_TAP_THRESHOLD
       ) {
         drop(event.clientX - canvasDocLeft, event.clientY - canvasDocTop, 5, 7)
       }
