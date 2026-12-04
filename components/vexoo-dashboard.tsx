@@ -3,6 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { useRouter } from "next/navigation"
 import { ArrowUpRight } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -167,6 +168,7 @@ function DashboardHeaderTicker({
 }
 
 export function VexooDashboard() {
+  const router = useRouter()
   const { lang } = useLanguage()
   const { phase, isIntroActive, getCardMotionProps } = useDashboardIntro()
 
@@ -208,6 +210,8 @@ export function VexooDashboard() {
     onPointerLeave: () => setHoveredCard(null),
     onPointerCancel: () => setHoveredCard(null),
   })
+
+  const prefetchStack = () => router.prefetch("/stack")
 
   return (
     <div className="relative flex h-dvh w-full flex-col overflow-x-hidden bg-background p-3.5 font-sans text-foreground select-none md:p-6 lg:p-5 xl:p-6">
@@ -415,6 +419,12 @@ export function VexooDashboard() {
                 >
                   <Link
                     href="/stack"
+                    prefetch={false}
+                    onMouseEnter={prefetchStack}
+                    onFocus={prefetchStack}
+                    onPointerDown={(event) => {
+                      if (event.isPrimary && event.button === 0) prefetchStack()
+                    }}
                     {...hoverProps("stack")}
                     className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-border/50 bg-card/8 p-4 shadow-xs backdrop-blur-[10px] transition-all duration-500 hover:border-border hover:bg-card/2 hover:shadow-2xl hover:shadow-black/15 sm:rounded-3xl sm:p-5 lg:p-3.5 xl:p-4 dark:hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
                     title="Lihat Tech Stack & Keahlian"
