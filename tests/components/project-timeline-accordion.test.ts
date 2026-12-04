@@ -1,9 +1,16 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
+import { createRequire } from "node:module"
 import path from "node:path"
+import { runInNewContext } from "node:vm"
+import { createElement, type ComponentType } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import ts from "typescript"
 
 import { projectTimelineItems } from "../../lib/portfolio-project-timeline-data.ts"
+import { publicProjectTimelineItems } from "../../lib/public-portfolio-data.ts"
+import { cn } from "../../lib/utils.ts"
 
 const COMPONENT_PATH = path.resolve(
   process.cwd(),
@@ -81,6 +88,64 @@ test("project-timeline-accordion implements dark gradient scrim and neutral tech
     /<Image[\s\S]*?src=\{item\.coverImage\}[\s\S]*?fill/,
     "must utilize Next.js Image component with fill property for optimized covers"
   )
+})
+
+test("timeline exposes distant covers to the browser before the first navigation", () => {
+  const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.CommonJS,
+      jsx: ts.JsxEmit.ReactJSX,
+      esModuleInterop: true,
+    },
+  })
+  const require = createRequire(import.meta.url)
+  // Keep the real React, motion and Next Image rendering in the Node test runner.
+  const aliases: Record<string, unknown> = {
+    "@/lib/language-context": { useLanguage: () => ({ lang: "en" }) },
+    "@/lib/utils": { cn },
+    "@/components/ui/badge": { Badge: () => null },
+    "@/components/ui/button": { Button: () => null },
+    "@/components/ui/feature-panel-background": {
+      FeaturePanelBackground: () => null,
+    },
+    "@/components/portfolio/timeline-ruler": { TimelineRuler: () => null },
+  }
+  const exports = {} as {
+    ProjectTimelineAccordion: ComponentType<{
+      projectTimelineItems: typeof publicProjectTimelineItems
+    }>
+  }
+  runInNewContext(outputText, {
+    exports,
+    require: (id: string) => aliases[id] ?? require(id),
+  })
+  const html = renderToStaticMarkup(
+    createElement(exports.ProjectTimelineAccordion, {
+      projectTimelineItems: publicProjectTimelineItems,
+    })
+  )
+
+  assert.equal(
+    html.includes("data:image/gif"),
+    false,
+    "initial markup must not replace real covers with a transparent image"
+  )
+  for (const filename of ["04-monara.png", "08-caterine-cm.png"]) {
+    const cover = html
+      .match(/<img\b[^>]*>/g)
+      ?.find((img) => img.includes(filename))
+    assert.ok(cover, `initial markup must include ${filename}`)
+    const srcSet = cover.match(/\bsrcSet="([^"]+)"/)?.[1]
+    assert.ok(
+      srcSet,
+      `initial markup must include responsive sources for ${filename}`
+    )
+    assert.ok(
+      decodeURIComponent(srcSet).includes(`/images/portfolio/${filename}`)
+    )
+    assert.match(cover, /\bloading="lazy"/)
+  }
 })
 
 test("project-timeline-accordion supports controlled track shifting to prevent crushed 13-card overflow", () => {

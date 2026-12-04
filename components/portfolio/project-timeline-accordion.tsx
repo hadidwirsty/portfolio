@@ -418,7 +418,7 @@ export function ProjectTimelineAccordion({
                       style={{
                         objectPosition: item.imagePosition || "center",
                       }}
-                      priority={idx === 0}
+                      priority={idx === initialIndex}
                     />
                   ) : (
                     <div className="absolute inset-0 size-full bg-linear-to-br from-neutral-900 via-zinc-900 to-neutral-950 dark:from-zinc-950 dark:via-neutral-950 dark:to-black">
