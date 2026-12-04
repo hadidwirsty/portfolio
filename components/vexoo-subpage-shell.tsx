@@ -9,7 +9,7 @@ import { profile } from "@/lib/cv-data"
 import { AsciiWaterReveal } from "@/components/ui/ascii-water-reveal"
 import { VexooLanguageToggle } from "@/components/vexoo-language-toggle"
 import { ThemeSwitch } from "@/components/theme-switch"
-import { markDashboardVisited } from "@/components/dashboard-intro"
+import { markDashboardVisited } from "@/lib/dashboard-visit"
 
 export interface VexooSubpageShellProps {
   children: React.ReactNode
