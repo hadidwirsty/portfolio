@@ -3,25 +3,21 @@
 import * as React from "react"
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion"
 import { AsciiWaterReveal } from "@/components/ui/ascii-water-reveal"
+import {
+  hasVisitedDashboard,
+  markDashboardVisited,
+} from "@/lib/dashboard-visit"
+
+export {
+  hasVisitedDashboard,
+  markDashboardVisited,
+  resetDashboardVisitedForTesting,
+} from "@/lib/dashboard-visit"
 
 export type IntroPhase =
   "idle" | "phaseA" | "phaseB" | "phaseC" | "phaseD" | "done"
 
 export const INTRO_SESSION_KEY = "hasVisitedDashboard"
-
-let hasVisitedDashboardInMemory = false
-
-export function markDashboardVisited() {
-  hasVisitedDashboardInMemory = true
-}
-
-export function resetDashboardVisitedForTesting() {
-  hasVisitedDashboardInMemory = false
-}
-
-export function hasVisitedDashboard() {
-  return hasVisitedDashboardInMemory
-}
 
 export const INTRO_CARD_ORDER = [
   "about",

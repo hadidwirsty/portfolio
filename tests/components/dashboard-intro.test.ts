@@ -2,6 +2,23 @@ import { test } from "node:test"
 import assert from "node:assert/strict"
 import fs from "node:fs"
 import path from "node:path"
+import {
+  hasVisitedDashboard,
+  markDashboardVisited,
+  resetDashboardVisitedForTesting,
+} from "../../lib/dashboard-visit.ts"
+
+test("global navigation reads dashboard visit state without loading the intro effect", () => {
+  for (const file of [
+    "components/page-transition.tsx",
+    "components/vexoo-subpage-shell.tsx",
+  ]) {
+    const source = fs.readFileSync(file, "utf8")
+
+    assert.match(source, /from "@\/lib\/dashboard-visit"/)
+    assert.doesNotMatch(source, /from "@\/components\/dashboard-intro"/)
+  }
+})
 
 test("dashboard-intro file exists and exports required constants and components", () => {
   const filePath = path.resolve(process.cwd(), "components/dashboard-intro.tsx")
@@ -116,7 +133,7 @@ test("app/page.tsx does not contain inline script tags and cleanly mounts VexooD
 
   assert.ok(
     introContent.includes("hasVisitedDashboard"),
-    "components/dashboard-intro.tsx must check hasVisitedDashboard in sessionStorage"
+    "components/dashboard-intro.tsx must check the in-memory visit state"
   )
 })
 
@@ -127,16 +144,20 @@ test("dashboard-intro exports in-memory navigation helpers for hard-refresh supp
   )
   const introContent = fs.readFileSync(introPath, "utf-8")
 
-  assert.ok(
-    introContent.includes("export function markDashboardVisited"),
-    "Must export markDashboardVisited"
-  )
-  assert.ok(
-    introContent.includes("hasVisitedDashboardInMemory"),
-    "Must use in-memory flag to allow hard refresh while ignoring internal back navigation"
-  )
+  assert.match(introContent, /markDashboardVisited/)
   assert.ok(
     introContent.includes("AsciiWaterReveal"),
     "DashboardIntroOverlay must render AsciiWaterReveal code animation"
   )
+})
+
+test("dashboard visit state starts clean and records client navigation in memory", () => {
+  assert.equal(hasVisitedDashboard(), false)
+  try {
+    markDashboardVisited()
+    assert.equal(hasVisitedDashboard(), true)
+  } finally {
+    resetDashboardVisitedForTesting()
+  }
+  assert.equal(hasVisitedDashboard(), false)
 })
