@@ -175,6 +175,7 @@ export function VexooDashboard() {
   const role = useT(profile.role)
   const location = useT(profile.location)
   const cvFile = useT(profile.cvFile)
+  const downloadCvText = useT(ui.downloadCv)
   const openToWorkText = useT(ui.openToWork)
   const openToWorkShortText = useT(ui.openToWorkShort)
 
@@ -195,7 +196,7 @@ export function VexooDashboard() {
       case "stack":
         return lang === "id" ? subpages.stack.title.id : subpages.stack.title.en
       case "resume":
-        return "Resume"
+        return downloadCvText
       case "greeting":
         return lang === "id" ? "Halo 👋" : "Hi 👋"
       default:
@@ -502,7 +503,7 @@ export function VexooDashboard() {
                   </Link>
                 </motion.div>
 
-                {/* Card Resume (6) */}
+                {/* CV download card */}
                 <motion.div
                   {...getCardMotionProps(5)}
                   whileHover={{ y: -2, transition: { duration: 0.2 } }}
@@ -513,8 +514,8 @@ export function VexooDashboard() {
                     href={cvFile}
                     download
                     {...hoverProps("resume")}
-                    className="group relative flex h-full w-full cursor-pointer flex-col justify-end overflow-hidden rounded-xl border border-border/50 bg-card/8 p-4 shadow-xs backdrop-blur-[10px] transition-all duration-500 hover:border-border hover:bg-card/2 hover:shadow-2xl hover:shadow-black/15 sm:rounded-3xl sm:p-5 dark:hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
-                    title="Unduh Resume / CV PDF"
+                    className="group relative flex h-full w-full cursor-pointer flex-col justify-end overflow-hidden rounded-xl border border-border/50 bg-card/8 p-4 shadow-xs backdrop-blur-[10px] transition-all duration-500 hover:border-border hover:bg-card/2 hover:shadow-2xl hover:shadow-black/15 max-[359px]:px-2 sm:rounded-3xl sm:p-5 dark:hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
+                    aria-label={downloadCvText}
                   >
                     <GradientMotionBackground
                       seed={66}
@@ -522,11 +523,11 @@ export function VexooDashboard() {
                     />
                     <div className="relative z-10 flex items-center justify-between">
                       <AnimatedCardLabel
-                        idText="Resume"
-                        enText="Resume"
+                        idText={ui.downloadCv.id}
+                        enText={ui.downloadCv.en}
                         isHovered={hoveredCard === "resume"}
                       />
-                      <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
                     </div>
                   </a>
                 </motion.div>
