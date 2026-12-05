@@ -288,9 +288,12 @@ export function AsciiWaterReveal({
           const intensity = Math.abs(buffer1[i])
           if (intensity > 0.008) {
             activeCells++
+            const colorIndex = Math.min((intensity * 6) | 0, alphaSteps)
+            // Transparent cells still keep the wave awake.
+            if (colorIndex === 0) continue
+
             const posX = x * colSpacing
             const charIndex = Math.min((intensity * 2.2) | 0, CHARS_LEN)
-            const colorIndex = Math.min((intensity * 6) | 0, alphaSteps)
             ctx.fillStyle = colorPalette[colorIndex]
             ctx.fillText(CHARS[charIndex], posX, posY)
           }
