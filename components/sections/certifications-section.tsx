@@ -13,7 +13,8 @@ import {
 import { CertificateCredentialLink } from "@/components/stack/certificate-credential-link"
 import { CertificateDetail } from "@/components/stack/certificate-detail"
 import { CertificateSticker } from "@/components/stack/certificate-sticker"
-import { aboutCertifications, bi } from "@/lib/cv-data"
+import { aboutCertifications } from "@/lib/about-certifications"
+import { bi } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 
 const title = bi("Kredensial Pilihan", "Selected Credentials")

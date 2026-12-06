@@ -1,6 +1,6 @@
 import test from "node:test"
 import assert from "node:assert"
-import { aboutCertifications } from "../../lib/cv-data.ts"
+import { aboutCertifications } from "../../lib/about-certifications.ts"
 import {
   CERTIFICATES_DATA,
   OTHER_CREDENTIALS,
