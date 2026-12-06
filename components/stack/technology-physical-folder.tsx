@@ -918,6 +918,7 @@ function TechItemArtwork({
         alt=""
         width={96}
         height={96}
+        loading={tech.id === "css3" ? "eager" : "lazy"}
         sizes="(max-width: 640px) 72px, (max-width: 1024px) 80px, 88px"
         className={cn(
           "size-18 object-contain filter [image-rendering:pixelated] sm:size-20 lg:size-22",
