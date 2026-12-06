@@ -41,6 +41,8 @@ export function ProjectDetailDialog({
   const titleRef = React.useRef<HTMLHeadingElement>(null)
 
   if (!project) return null
+  const hasCaseStudy =
+    project.ref === "hiblow-fleet" || project.ref === "netmonk"
 
   return (
     <Dialog
@@ -109,15 +111,15 @@ export function ProjectDetailDialog({
               <p className="text-base leading-relaxed text-zinc-200">
                 {project.description[lang]}
               </p>
-              {project.ref === "hiblow-fleet" && (
+              {hasCaseStudy && (
                 <Link
-                  href="/portfolio/hiblow-fleet"
+                  href={`/portfolio/${project.ref}`}
                   data-skip-page-transition=""
                   className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
                   {lang === "id"
-                    ? "Baca studi kasus HiBlow Fleet"
-                    : "Read the HiBlow Fleet case study"}
+                    ? `Baca studi kasus ${project.name}`
+                    : `Read the ${project.name} case study`}
                   <ExternalLink
                     aria-hidden="true"
                     className="size-4 shrink-0"
