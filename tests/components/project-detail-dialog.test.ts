@@ -77,6 +77,15 @@ test("project detail uses the shared floating dialog with a readable content wid
   assert.match(source, /max-w-\[68ch\]/)
 })
 
+test("the HiBlow Fleet case study link bypasses an active page transition", () => {
+  const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
+  const link = source.match(
+    /<Link\s+href="\/portfolio\/hiblow-fleet"[^>]*>/
+  )?.[0]
+  assert.ok(link)
+  assert.match(link, /\bdata-skip-page-transition=""/)
+})
+
 test("project detail leads with the title, followed by role, affiliation, and period", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
   const header = source.match(/<DialogHeader[\s\S]+?<\/DialogHeader>/)?.[0]

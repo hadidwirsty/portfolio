@@ -109,6 +109,21 @@ export function ProjectDetailDialog({
               <p className="text-base leading-relaxed text-zinc-200">
                 {project.description[lang]}
               </p>
+              {project.ref === "hiblow-fleet" && (
+                <Link
+                  href="/portfolio/hiblow-fleet"
+                  data-skip-page-transition=""
+                  className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  {lang === "id"
+                    ? "Baca studi kasus HiBlow Fleet"
+                    : "Read the HiBlow Fleet case study"}
+                  <ExternalLink
+                    aria-hidden="true"
+                    className="size-4 shrink-0"
+                  />
+                </Link>
+              )}
             </section>
 
             <section className="space-y-1.5">

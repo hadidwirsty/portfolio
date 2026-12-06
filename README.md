@@ -31,21 +31,17 @@ Membangun antarmuka web yang rapi, cepat, dan tahan lama.
 
 ## 🌟 Sekilas Proyek
 
-Repositori ini memuat kode sumber untuk situs web portofolio personal dan kurikulum vitae interaktif **Muhammad Hadid Wiransetyo**. Dibangun menggunakan **Next.js 16 (App Router)**, **React 19**, **TypeScript** (*strict mode*), dan **Tailwind CSS v4** dengan filosofi rekayasa perangkat lunak modern: performa tinggi, aksesibilitas semantik, zero hydration mismatch, dan pemisahan arsitektur data yang terstruktur.
+Repositori ini memuat kode sumber untuk situs web portofolio personal dan kurikulum vitae interaktif **Muhammad Hadid Wiransetyo**. Situs ini memakai **Next.js 16 (App Router)**, **React 19**, **TypeScript** (*strict mode*), dan **Tailwind CSS v4**. Pengunjung dapat menjelajahi proyek, membaca studi kasus, dan mengunduh CV dalam bahasa Indonesia atau Inggris.
 
 ---
 
 ## ✨ Fitur Unggulan
 
-- 🕹️ **Vexoo Retro-Futuristic Bento Dashboard:** Antarmuka beranda interaktif bertema retro-futuristik dilengkapi dengan efek ASCII Water Reveal, Matrix/Scanline visual, kartu keahlian teknis interaktif, status metrik karier, dan pratinjau proyek unggulan.
-- 🛡️ **Next.js 16 Proxy Maintenance Mode & 404 Kustom (Zero Data Leakage):** Mekanisme *routing* level proxy (`proxy.ts`) yang melindungi subhalaman yang sedang dalam perombakan desain (`/about`, `/portfolio`, `/contact`, `/stack`) di lingkungan produksi. Menyajikan status HTTP 503 untuk bot/SEO dan HTTP 200 untuk navigasi klien Next.js (RSC) tanpa merusak router peramban. Dilengkapi opsi bypass via environment variable `SHOW_ALL_PAGES=true` untuk pengujian pratinjau Vercel.
-- 🌊 **Animasi Gelombang CSS Murni & Container Queries:** Komponen status kustom (`/maintenance` & `/not-found`) menggunakan tipografi piksel (*Pixelify Sans*) yang meregang proporsional terhadap kartu dengan Tailwind v4 `@container` (`100cqw`) dan animasi CSS murni `WaveText` (`@keyframes wave-y`) tanpa layout shift JavaScript.
-- 🌐 **Sistem Bilingual Zero-Dependency (ID / EN):** Arsitektur internasionalisasi kustom berbasis React Context tanpa dependensi eksternal (`lib/language-context.tsx`). Dilengkapi auto-detect preferensi bahasa peramban dan sinkronisasi `localStorage`.
-- 🌓 **Mode Gelap / Terang Instan:** Transisi tema mulus tanpa *flash* (FOUC) menggunakan `next-themes` dan kelas CSS `.dark`. Dilengkapi pintasan keyboard (shortcut) tombol <kbd>D</kbd> untuk mengganti tema seketika.
-- ⚡ **Zero Hydration Mismatch:** Penerapan Server Components dan Client Components yang presisi menghasilkan perenderan SSR dan Client 100% konsisten, dengan mitigasi khusus terhadap ekstensi peramban seluler pihak ketiga.
-- 🎨 **Desain Sistem Modern & Aksesibel:** Pemanfaatan ruang warna modern OKLCH via Tailwind CSS v4, tipografi 4 Google Fonts (*Inter*, *Geist Mono*, *Fraunces*, dan *Pixelify Sans*), serta kepatuhan standar aksesibilitas WAI-ARIA.
-- 🧪 **Comprehensive Unit Test Suite:** 48 pengujian unit terverifikasi menggunakan Node.js test runner bawaan (`node --test`), menguji logika filter data, helper clipboard, kepatuhan rute maintenance, hingga kalkulasi lebar tipografi status.
-- 📄 **Pipeline CV PDF Otomatis:** Sistem pembuatan dokumen CV PDF cetak A4 presisi berbasis template HTML/CSS, Headless Google Chrome, dan verifikasi metadata `pypdf` yang memisahkan varian publik web dan varian lamaran kerja privat.
+- 🕹️ **Beranda interaktif.** Tata letak bento dengan efek ripple ASCII, navigasi ke subhalaman, dan unduhan CV sesuai bahasa aktif.
+- 🚚 **Portofolio dan studi kasus.** Timeline, filter, dan dialog proyek tersedia di `/portfolio`. Studi kasus bilingual HiBlow Fleet membahas pencatatan ritase dan dua keputusan teknis di `/portfolio/hiblow-fleet`.
+- 🌐 **Bahasa dan tema.** Bahasa Indonesia dan Inggris dikelola melalui React Context. Preferensi bahasa disimpan di `localStorage`, dan tema gelap atau terang dikelola dengan `next-themes`.
+- 🛠️ **Halaman status.** Halaman pemeliharaan dan 404 memakai tipografi piksel responsif. Saat ini semua rute portofolio aktif karena `HIDDEN_PATHS` dan matcher di `proxy.ts` kosong.
+- 📄 **CV PDF.** Dua PDF publik tersedia di `public/cv/` dan masing-masing memuat lima tautan verifikasi sertifikat. Generator dan PDF untuk penggunaan privat disimpan di workspace lokal.
 
 ---
 
@@ -63,53 +59,37 @@ Repositori ini memuat kode sumber untuk situs web portofolio personal dan kuriku
 | **Ikon** | Lucide React | Ikon SVG modular & custom brand icons |
 | **Tema** | next-themes | Class-based dark mode management |
 | **Package Manager** | pnpm 11.20.0 | Deterministic lockfile v9 |
-| **Testing** | Node.js Test Runner (v20+) | Pengujian unit mandiri via `--experimental-strip-types` (48 tests passing) |
+| **Pengujian** | Node.js Test Runner | Tes TypeScript dijalankan dengan `pnpm test` |
 
 ---
 
 ## 📁 Struktur Direktori
 
 ```
-cv/
-├── app/                  # Next.js App Router (layout root, font setup, homepage)
-│   ├── about/            # Sub-rute Tentang / About (dalam perombakan desain)
-│   ├── contact/          # Sub-rute Kontak (dalam perombakan desain)
-│   ├── portfolio/        # Sub-rute Portofolio proyek (dalam perombakan desain)
-│   ├── stack/            # Sub-rute Stack teknologi (dalam perombakan desain)
-│   ├── maintenance/      # Halaman status Maintenance mode produksi
-│   ├── not-found.tsx     # Halaman status 404 kustom
-│   ├── globals.css       # Token OKLCH Tailwind v4 & keyframes animasi wave-y
-│   ├── layout.tsx        # Setup 4 font Google, ThemeProvider, LanguageProvider
-│   └── page.tsx          # Halaman beranda utama (VexooDashboard)
-├── components/           # Komponen antarmuka modular
-│   ├── ui/               # Primitif shadcn/ui & komponen animasi (WaveText, LetterRoll, Switch)
-│   ├── sections/         # 8 Seksi konten CV klasik (Hero, Experience, Projects, Skills, dll.)
-│   ├── vexoo-dashboard.tsx # Dashboard interaktif bento grid retro-futuristik
-│   ├── status-page.tsx   # Komponen dasar halaman status responsif (@container + 100cqw)
-│   ├── maintenance-view.tsx # Konten tampilan pemeliharaan bilingual
-│   ├── not-found-view.tsx   # Konten tampilan 404 bilingual
-│   └── ...               # SubpageHeader, ThemeSwitch, LanguageToggle, SiteFooter
-├── lib/                  # Data layer & utilitas inti
-│   ├── cv-data.ts        # Single source of truth seluruh isi portofolio (Bilingual, ~1155 baris)
-│   ├── maintenance.ts    # Konfigurasi rute tersembunyi & pemeriksa status maintenance
-│   ├── status-heading.ts # Kalkulasi empiris lebar em (K) heading piksel status page
-│   ├── language-context.tsx # Custom bilingual context provider & useT() hook
-│   └── utils.ts          # Utility cn() (clsx + tailwind-merge)
-├── proxy.ts              # Next.js 16 Proxy handler (maintenance URL rewrite & bypass)
-├── tests/                # Test suite unit testing (48 pengujian lolos via pnpm test)
-│   ├── components/       # Pengujian unit komponen antarmuka
-│   ├── hooks/            # Pengujian kustom hooks
-│   └── lib/              # Pengujian unit lib (maintenance, data, helper, clipboard)
-└── public/               # Aset statis publik
-    ├── images/           # Foto profil resmi & avatar piksel
-    └── cv/               # Berkas CV PDF publik resmi (ID & EN)
+portfolio/
+├── app/                   # Rute Next.js App Router
+│   ├── about/
+│   ├── contact/
+│   ├── portfolio/
+│   │   └── hiblow-fleet/  # Studi kasus HiBlow Fleet
+│   ├── stack/
+│   ├── maintenance/
+│   └── not-found.tsx
+├── components/            # Komponen UI, animasi, dan seksi halaman
+├── hooks/                 # Hook bersama
+├── lib/                   # Data bilingual, proyeksi data publik, dan utilitas
+├── proxy.ts               # Konfigurasi dan handler maintenance
+├── tests/                 # Tes komponen, utilitas, dan integrasi
+└── public/
+    ├── images/            # Aset visual publik
+    └── cv/                # Dua PDF publik (ID dan EN)
 ```
 
 ---
 
 ## 🚀 Menjalankan Secara Lokal
 
-Pastikan komputer Anda telah terpasang **Node.js (v20+)** dan **pnpm (v11+)**.
+Gunakan **Node.js 22.13 atau lebih baru** dan **pnpm 11.20.0**, sesuai versi package manager di `package.json`. [Kompatibilitas Node.js dan pnpm](https://pnpm.io/installation#compatibility)
 
 ```bash
 # 1. Clone repositori
@@ -119,7 +99,7 @@ cd portfolio
 # 2. Pasang dependensi
 pnpm install
 
-# 3. Jalankan development server (seluruh halaman terbuka untuk dikerjakan)
+# 3. Jalankan development server
 pnpm dev
 ```
 
@@ -128,7 +108,7 @@ Buka [http://localhost:3000](http://localhost:3000) pada peramban Anda.
 ### Perintah Kualitas Kode & Pengujian
 
 ```bash
-# Menjalankan unit test suite (48 tests)
+# Menjalankan tes TypeScript
 pnpm test
 
 # Validasi tipe TypeScript
@@ -140,15 +120,15 @@ pnpm lint
 # Format kode otomatis dengan Prettier
 pnpm format
 
-# Kompilasi build produksi
+# Kompilasi dan jalankan build produksi secara lokal
 pnpm build
-
-# Menjalankan server produksi lokal (menguji maintenance mode)
 pnpm start
-
-# Menjalankan server produksi lokal dengan seluruh halaman terbuka
-SHOW_ALL_PAGES=true pnpm start
 ```
+
+### Konfigurasi opsional
+
+- `SHOW_STACK_CERTIFICATIONS=true` menampilkan arsip sertifikasi di `/stack` pada build produksi. Gunakan flag saat menjalankan `pnpm build`. Arsip tampil secara bawaan saat `pnpm dev`, dan `SHOW_STACK_CERTIFICATIONS=false` menyembunyikannya.
+- `SHOW_ALL_PAGES=true` melewati mode pemeliharaan jika rute tersembunyi dikonfigurasi di `lib/maintenance.ts` dan `proxy.ts`.
 
 ---
 
