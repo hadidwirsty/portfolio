@@ -236,7 +236,7 @@ export function FolderBentoCard({
             </span>
             <ArrowUpRight
               aria-hidden="true"
-              className="mt-2 size-7 shrink-0 text-foreground/80 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-foreground sm:mt-2.5 sm:size-8 lg:mt-3 lg:size-9"
+              className="mt-2 size-7 shrink-0 text-foreground/80 group-hover:text-foreground motion-safe:transition-all motion-safe:duration-300 motion-safe:group-hover:translate-x-1 motion-safe:group-hover:-translate-y-1 sm:mt-2.5 sm:size-8 lg:mt-3 lg:size-9"
             />
           </div>
         </motion.div>

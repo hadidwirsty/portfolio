@@ -1,10 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRight, Download } from "lucide-react"
+import { ArrowRight, Download } from "lucide-react"
 
 import { AvatarGreeting } from "@/components/ui/avatar-greeting"
-import { buttonVariants } from "@/components/ui/button"
 import {
   AboutActionLabel,
   aboutActionStyles,
@@ -34,21 +33,11 @@ export function AboutIntro() {
           {description}
         </p>
         <div className="mt-5 grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
-          <Link
-            href="/portfolio"
-            className={buttonVariants({ className: aboutActionStyles.primary })}
-          >
+          <Link href="/portfolio" className={aboutActionStyles.primary}>
             <AboutActionLabel text={portfolioLabel} />
-            <ArrowUpRight aria-hidden="true" />
+            <ArrowRight aria-hidden="true" />
           </Link>
-          <a
-            href={cv}
-            download
-            className={buttonVariants({
-              variant: "outline",
-              className: aboutActionStyles.outline,
-            })}
-          >
+          <a href={cv} download className={aboutActionStyles.outline}>
             <Download aria-hidden="true" />
             <AboutActionLabel text={downloadLabel} />
           </a>
@@ -57,7 +46,8 @@ export function AboutIntro() {
       <AvatarGreeting
         src="/images/pixel-art-avatar-head.png"
         eager
-        className="col-start-2 row-start-1 size-16 place-self-center min-[400px]:size-20 sm:size-28 md:size-32 lg:row-start-2 lg:size-44 xl:size-48 2xl:size-52"
+        popupClassName="sm:px-3 sm:py-1 sm:text-sm/5 lg:px-4 lg:text-base/6"
+        className="col-start-2 row-start-1 size-16 place-self-center rounded-full min-[400px]:size-20 sm:size-28 md:size-32 lg:row-start-2 lg:size-44 xl:size-48 2xl:size-52"
       />
     </div>
   )

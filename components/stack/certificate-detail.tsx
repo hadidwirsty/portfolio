@@ -279,7 +279,7 @@ export function CertificateDetail({
           <CertificateCredentialLink
             certificate={certificate}
             lang={lang}
-            className="min-h-11 border-white/20 bg-white/10 text-white hover:border-white/50 hover:bg-white/20 focus-visible:ring-white focus-visible:ring-offset-black"
+            inDetail
           />
         ) : (
           <p className="text-xs text-zinc-300">

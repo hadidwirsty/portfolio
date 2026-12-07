@@ -102,8 +102,8 @@ export function VexooLanguageToggle() {
       >
         <Globe
           className={cn(
-            "size-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-4",
-            isLangOpen && "rotate-45"
+            "size-3.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-4",
+            isLangOpen && "motion-safe:rotate-45"
           )}
         />
       </motion.button>

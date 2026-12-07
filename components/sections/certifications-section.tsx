@@ -1,9 +1,8 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRight, ZoomIn } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
-import { buttonVariants } from "@/components/ui/button"
 import { Dialog } from "@/components/ui/dialog"
 import { SectionHeading } from "@/components/section-heading"
 import {
@@ -57,12 +56,6 @@ function CertificationsSection({
             <Dialog>
               <div className="certificate-paper-layout relative w-full drop-shadow-sm lg:row-span-2">
                 <CertificateSticker certificate={credential.certificate} />
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-1 bottom-1 grid size-5 place-items-center rounded-full border border-border bg-background text-foreground shadow-xs sm:size-6"
-                >
-                  <ZoomIn className="size-3 sm:size-3.5" />
-                </span>
               </div>
               <div className="min-w-0 space-y-1 text-center sm:text-left">
                 <h3 className="font-heading text-base font-medium text-foreground sm:text-lg">
@@ -104,7 +97,8 @@ function CertificationsSection({
               <CertificateCredentialLink
                 certificate={credential.certificate}
                 lang={lang}
-                className="min-h-11 justify-self-center rounded-sm border-0 bg-transparent px-0 font-medium text-muted-foreground underline-offset-4 hover:bg-transparent hover:text-foreground hover:underline sm:col-start-3 sm:justify-self-start lg:col-start-2"
+                staticUnderline
+                className="min-h-11 justify-self-center rounded-sm border-0 bg-transparent px-0 font-medium text-muted-foreground hover:bg-transparent hover:text-foreground sm:col-start-3 sm:justify-self-start lg:col-start-2"
               />
               <CertificateDetail certificate={credential.certificate} />
             </Dialog>
@@ -115,13 +109,10 @@ function CertificationsSection({
       {showArchiveLink && (
         <Link
           href="/stack#certifications-section"
-          className={buttonVariants({
-            variant: "outline",
-            className: `${aboutActionStyles.outline} mt-3 w-full sm:w-fit`,
-          })}
+          className={`${aboutActionStyles.outline} mt-3 w-full sm:w-fit`}
         >
           <AboutActionLabel text={archiveLabel[lang]} />
-          <ArrowUpRight aria-hidden="true" />
+          <ArrowRight aria-hidden="true" />
         </Link>
       )}
     </section>

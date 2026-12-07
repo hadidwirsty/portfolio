@@ -9,10 +9,12 @@ import { cn } from "@/lib/utils"
 export function AvatarGreeting({
   src,
   className,
+  popupClassName,
   eager = false,
 }: {
   src: string
   className: string
+  popupClassName?: string
   eager?: boolean
 }) {
   const { lang } = useLanguage()
@@ -43,7 +45,10 @@ export function AvatarGreeting({
           <Popover.Popup
             initialFocus={false}
             finalFocus={false}
-            className="sticker-tooltip whitespace-nowrap transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none"
+            className={cn(
+              "sticker-tooltip whitespace-nowrap transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none",
+              popupClassName
+            )}
           >
             <Popover.Title>
               {lang === "id" ? "Halo" : "Hi"}{" "}

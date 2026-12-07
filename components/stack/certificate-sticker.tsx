@@ -1,6 +1,7 @@
 "use client"
 
 import { motion, useReducedMotion } from "framer-motion"
+import { ZoomIn } from "lucide-react"
 
 import { DialogTrigger } from "@/components/ui/dialog"
 import {
@@ -449,7 +450,7 @@ export function CertificateSticker({
       data-certificate-sticker={variant}
       aria-label={certificate.title}
       disabled={disabled}
-      className="certificate-miniature text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring enabled:cursor-pointer"
+      className="certificate-miniature relative text-left outline-offset-4 focus-visible:outline-2 focus-visible:outline-ring enabled:cursor-pointer"
       render={
         <motion.button
           whileHover={canAnimate ? { y: -4 } : undefined}
@@ -459,6 +460,14 @@ export function CertificateSticker({
       }
     >
       {paper}
+      {!disabled && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[3%] bottom-[3%] grid size-6 place-items-center rounded-full border border-muted-foreground/50 bg-muted-foreground/50 text-zinc-950 shadow-2xs sm:size-7"
+        >
+          <ZoomIn className="size-3.5 sm:size-4" />
+        </span>
+      )}
     </DialogTrigger>
   )
 }

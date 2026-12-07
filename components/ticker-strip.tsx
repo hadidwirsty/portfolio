@@ -2,6 +2,7 @@
 
 import * as React from "react"
 import { motion, useReducedMotion } from "framer-motion"
+import { Pause, Play } from "lucide-react"
 
 import { ui } from "@/lib/cv-data"
 import { useT } from "@/lib/language-context"
@@ -51,9 +52,13 @@ function PausableTickerStrip({
         aria-label={pauseLabel}
         aria-pressed={isPaused}
         onClick={() => setIsPaused((paused) => !paused)}
-        className="min-h-8 min-w-8 shrink-0 rounded-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:hidden"
+        className="grid min-h-8 min-w-8 shrink-0 place-items-center rounded-sm text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:hidden"
       >
-        <span aria-hidden="true">{isPaused ? "▶" : "Ⅱ"}</span>
+        {isPaused ? (
+          <Play aria-hidden="true" className="size-3.5" />
+        ) : (
+          <Pause aria-hidden="true" className="size-3.5" />
+        )}
       </button>
     </div>
   )

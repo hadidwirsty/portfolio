@@ -38,7 +38,7 @@ export default function AboutPage() {
           />
         </div>
         <div className="mt-auto pt-8 pb-6 sm:pt-10">
-          <TickerStrip showPauseControl />
+          <TickerStrip showPauseControl className="[&>button]:rounded-full" />
         </div>
       </div>
     </VexooSubpageShell>

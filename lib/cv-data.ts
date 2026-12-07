@@ -113,6 +113,8 @@ export const ui = {
       "Initiatives and contributions"
     ),
     contributions: bi("Kontribusi", "Contributions"),
+    expandAll: bi("Buka semua", "Expand all"),
+    collapseAll: bi("Tutup semua", "Collapse all"),
     viewInPortfolio: bi("Lihat di Portofolio", "View in Portfolio"),
   },
   role: bi("Peran", "Role"),

@@ -4,7 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight, Download } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 
 import { profile, FRONTEND_STACK, subpages, ui } from "@/lib/cv-data"
@@ -322,7 +322,10 @@ export function VexooDashboard() {
                       enText={subpages.about.title.en}
                       isHovered={hoveredCard === "about"}
                     />
-                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5"
+                    />
                   </div>
                 </Link>
               </motion.div>
@@ -349,7 +352,10 @@ export function VexooDashboard() {
                       enText={subpages.portfolio.title.en}
                       isHovered={hoveredCard === "portfolio"}
                     />
-                    <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5"
+                    />
                   </div>
                 </Link>
               </motion.div>
@@ -379,7 +385,10 @@ export function VexooDashboard() {
                         enText={subpages.contact.title.en}
                         isHovered={hoveredCard === "contact"}
                       />
-                      <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5"
+                      />
                     </div>
                   </Link>
                 </motion.div>
@@ -498,7 +507,10 @@ export function VexooDashboard() {
                         enText={subpages.stack.title.en}
                         isHovered={hoveredCard === "stack"}
                       />
-                      <ArrowUpRight className="size-4 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                      <ArrowRight
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5"
+                      />
                     </div>
                   </Link>
                 </motion.div>
@@ -527,7 +539,10 @@ export function VexooDashboard() {
                         enText={ui.downloadCv.en}
                         isHovered={hoveredCard === "resume"}
                       />
-                      <ArrowUpRight className="size-4 shrink-0 text-muted-foreground transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                      <Download
+                        aria-hidden="true"
+                        className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5"
+                      />
                     </div>
                   </a>
                 </motion.div>

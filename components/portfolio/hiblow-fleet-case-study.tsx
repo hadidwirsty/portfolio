@@ -2,8 +2,13 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowLeft, ArrowUpRight } from "lucide-react"
+import { ArrowLeft, ExternalLink } from "lucide-react"
 
+import {
+  detailActionRollProps,
+  detailActionStyles,
+} from "@/components/ui/detail-action"
+import { LetterRoll } from "@/components/ui/letter-roll"
 import { bi, type Bi } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 import type { PublicProjectCard } from "@/lib/public-portfolio-data"
@@ -84,10 +89,14 @@ export function HiBlowFleetCaseStudy({
     <article className="mx-auto w-full max-w-6xl space-y-10 px-2 pt-6 pb-24 sm:px-6 sm:pt-10 lg:space-y-14">
       <Link
         href="/portfolio#project-hiblow-fleet"
-        className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+        className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4"
       >
         <ArrowLeft aria-hidden="true" className="size-4" />
-        {backLink[lang]}
+        <LetterRoll
+          text={backLink[lang]}
+          {...detailActionRollProps}
+          staticUnderline
+        />
       </Link>
 
       <header className="grid items-center gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10">
@@ -106,12 +115,9 @@ export function HiBlowFleetCaseStudy({
             <span>{period[lang]}</span>
           </p>
           {demoUrl && (
-            <a
-              href={demoUrl}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border px-4 text-sm font-semibold hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-4"
-            >
-              {demoLink[lang]}
-              <ArrowUpRight aria-hidden="true" className="size-4" />
+            <a href={demoUrl} className={detailActionStyles.outline}>
+              <LetterRoll text={demoLink[lang]} {...detailActionRollProps} />
+              <ExternalLink aria-hidden="true" className="size-4" />
             </a>
           )}
         </div>

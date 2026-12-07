@@ -536,7 +536,7 @@ export function PlayfulFooter() {
                       title={`Kirim email ke ${profile.email}`}
                     />
                   }
-                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
                   <Mail className="size-4 shrink-0" />
                 </Button>
@@ -552,7 +552,7 @@ export function PlayfulFooter() {
                       title="Profil GitHub"
                     />
                   }
-                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
                   <GithubIcon className="size-4 shrink-0" />
                 </Button>
@@ -568,7 +568,7 @@ export function PlayfulFooter() {
                       title="Profil LinkedIn"
                     />
                   }
-                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
                   <LinkedinIcon className="size-4 shrink-0" />
                 </Button>
@@ -584,7 +584,7 @@ export function PlayfulFooter() {
                       title="Profil Instagram"
                     />
                   }
-                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
                   <InstagramIcon className="size-4 shrink-0" />
                 </Button>
@@ -604,7 +604,7 @@ export function PlayfulFooter() {
                       title="Profil Threads"
                     />
                   }
-                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                  className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                 >
                   <ThreadsIcon className="size-4 shrink-0" />
                 </Button>
@@ -621,7 +621,7 @@ export function PlayfulFooter() {
                         title="Profil Strava"
                       />
                     }
-                    className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                    className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                   >
                     <StravaIcon className="size-4 shrink-0" />
                   </Button>
@@ -639,7 +639,7 @@ export function PlayfulFooter() {
                         title="Saluran YouTube"
                       />
                     }
-                    className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs transition-all hover:scale-105 hover:border-border hover:bg-foreground/10 active:scale-95"
+                    className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
                   >
                     <YoutubeIcon className="size-4 shrink-0" />
                   </Button>
@@ -697,9 +697,10 @@ export function PlayfulFooter() {
               stagger={0.65}
               duration={0.4}
               hoverTarget="parent"
+              staticUnderline
               className="truncate font-mono text-xs select-none"
             />
-            <ArrowUp className="size-3.5 transition-transform group-hover:-translate-y-0.5" />
+            <ArrowUp className="size-3.5 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5" />
           </button>
         </div>
       </div>

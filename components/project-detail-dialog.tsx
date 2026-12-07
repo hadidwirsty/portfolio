@@ -2,10 +2,14 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { Building2, Calendar, ExternalLink, X } from "lucide-react"
+import { ArrowRight, Building2, Calendar, ExternalLink, X } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import {
+  detailActionRollProps,
+  detailActionStyles,
+} from "@/components/ui/detail-action"
 import {
   Dialog,
   DialogClose,
@@ -115,15 +119,21 @@ export function ProjectDetailDialog({
                 <Link
                   href={`/portfolio/${project.ref}`}
                   data-skip-page-transition=""
-                  className="inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold text-white underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-sm font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  {lang === "id"
-                    ? `Baca studi kasus ${project.name}`
-                    : `Read the ${project.name} case study`}
-                  <ExternalLink
-                    aria-hidden="true"
-                    className="size-4 shrink-0"
-                  />
+                  <span className="min-w-0">
+                    <LetterRoll
+                      text={
+                        lang === "id"
+                          ? `Baca studi kasus ${project.name}`
+                          : `Read the ${project.name} case study`
+                      }
+                      {...detailActionRollProps}
+                      staticUnderline
+                      style={{ width: "100%" }}
+                    />
+                  </span>
+                  <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
                 </Link>
               )}
             </section>
@@ -187,32 +197,47 @@ export function ProjectDetailDialog({
                   <Badge
                     key={technology}
                     variant="outline"
-                    className="max-w-full rounded-md border-white/20 bg-white/5 px-2.5 py-1 font-mono text-xs font-normal whitespace-normal text-zinc-200"
+                    className="max-w-full rounded-full border-white/20 bg-white/5 px-2.5 py-1 font-mono text-xs font-normal whitespace-normal text-zinc-200"
                   >
-                    <span>
-                      {project.technologyLinks[technology]?.map(
-                        ({ text, techId }) =>
-                          techId ? (
-                            <Link
-                              key={text}
-                              href={`/stack${getSkillFragment(techId)}`}
-                              scroll={false}
-                              data-skip-page-transition=""
-                              onNavigate={() =>
-                                replaceContextualFragment(
-                                  getProjectFragment(project.ref)
-                                )
-                              }
-                              aria-label={`${text} — ${lang === "id" ? "Lihat proyek terkait" : "View related projects"}`}
-                              className="inline-flex min-h-6 min-w-6 items-center rounded-sm underline underline-offset-2 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                            >
-                              {text}
-                            </Link>
-                          ) : (
-                            <React.Fragment key={text}>{text}</React.Fragment>
-                          )
-                      ) ?? technology}
-                    </span>
+                    {project.technologyLinks[technology] ? (
+                      <span className="min-w-0">
+                        {project.technologyLinks[technology].map(
+                          ({ text, techId }) =>
+                            techId ? (
+                              <Link
+                                key={text}
+                                href={`/stack${getSkillFragment(techId)}`}
+                                scroll={false}
+                                data-skip-page-transition=""
+                                onNavigate={() =>
+                                  replaceContextualFragment(
+                                    getProjectFragment(project.ref)
+                                  )
+                                }
+                                aria-label={`${text} — ${lang === "id" ? "Lihat proyek terkait" : "View related projects"}`}
+                                className="inline-flex min-h-6 max-w-full min-w-6 cursor-pointer items-center rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                              >
+                                <LetterRoll
+                                  text={text}
+                                  {...detailActionRollProps}
+                                  staticUnderline
+                                  className="min-w-0"
+                                  style={{ width: "100%" }}
+                                />
+                              </Link>
+                            ) : (
+                              <React.Fragment key={text}>{text}</React.Fragment>
+                            )
+                        )}
+                      </span>
+                    ) : (
+                      <LetterRoll
+                        text={technology}
+                        {...detailActionRollProps}
+                        className="min-w-0"
+                        style={{ width: "100%" }}
+                      />
+                    )}
                   </Badge>
                 ))}
               </div>
@@ -223,14 +248,14 @@ export function ProjectDetailDialog({
         {project.link && (
           <div className="flex shrink-0 justify-center px-2 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-8">
             <Button
-              className="h-11 cursor-pointer gap-2.5 rounded-full bg-white px-5 text-zinc-950 hover:bg-zinc-200 focus-visible:ring-white"
+              className={detailActionStyles.primary}
               render={
                 <a href={project.link} target="_blank" rel="noreferrer" />
               }
             >
               <LetterRoll
                 text={lang === "id" ? "Kunjungi Proyek" : "Visit Project"}
-                hoverTarget="parent"
+                {...detailActionRollProps}
               />
               <ExternalLink aria-hidden="true" className="size-4" />
             </Button>

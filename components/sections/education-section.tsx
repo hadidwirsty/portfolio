@@ -1,10 +1,9 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowUpRight, Calendar, GraduationCap } from "lucide-react"
+import { ArrowRight, Calendar, ExternalLink, GraduationCap } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
-import { buttonVariants } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { SectionHeading } from "@/components/section-heading"
@@ -18,10 +17,7 @@ import { getProjectFragment } from "@/lib/skills-portfolio-navigation"
 
 const thesisLinkLabel = bi("Lihat Skripsi", "View Thesis")
 const netmonkLabel = bi("Lihat Netmonk Analytics", "View Netmonk Analytics")
-const educationActionClassName = buttonVariants({
-  variant: "outline",
-  className: `${aboutActionStyles.outline} w-full lg:w-auto`,
-})
+const educationActionClassName = `${aboutActionStyles.outline} w-full lg:w-auto`
 
 function EducationSection() {
   return (
@@ -99,7 +95,7 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
               className={educationActionClassName}
             >
               <AboutActionLabel text={repositoryLabel} />
-              <ArrowUpRight aria-hidden="true" />
+              <ExternalLink aria-hidden="true" />
             </a>
             <Link
               href={`/portfolio${getProjectFragment("netmonk")}`}
@@ -107,7 +103,7 @@ function EducationCard({ entry }: { entry: EducationEntry }) {
               className={educationActionClassName}
             >
               <AboutActionLabel text={projectLabel} />
-              <ArrowUpRight aria-hidden="true" />
+              <ArrowRight aria-hidden="true" />
             </Link>
           </div>
         )}

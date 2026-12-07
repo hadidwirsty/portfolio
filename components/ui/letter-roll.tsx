@@ -69,6 +69,7 @@ export interface LetterRollProps extends React.HTMLAttributes<HTMLSpanElement> {
   style?: React.CSSProperties
   isRolled?: boolean
   truncate?: boolean
+  staticUnderline?: boolean
 }
 
 export function LetterRoll({
@@ -86,6 +87,7 @@ export function LetterRoll({
   style,
   isRolled,
   truncate = false,
+  staticUnderline = false,
   ...rest
 }: LetterRollProps) {
   const rootRef = React.useRef<HTMLElement | null>(null)
@@ -296,6 +298,8 @@ export function LetterRoll({
       className={cn(
         "relative block no-underline select-none",
         link && "cursor-pointer",
+        staticUnderline &&
+          "after:pointer-events-none after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:bg-current after:content-['']",
         className
       )}
       style={{

@@ -274,9 +274,9 @@ export function PortfolioCardFolder({
             </Badge>
           )}
           {isExpanded ? (
-            <ChevronUp className="size-4 transition-transform group-hover:-translate-y-0.5" />
+            <ChevronUp className="size-4 motion-safe:transition-transform motion-safe:group-hover:-translate-y-0.5" />
           ) : (
-            <ChevronDown className="size-4 transition-transform group-hover:translate-y-0.5" />
+            <ChevronDown className="size-4 motion-safe:transition-transform motion-safe:group-hover:translate-y-0.5" />
           )}
         </Button>
       </div>

@@ -3,7 +3,7 @@
 import * as React from "react"
 import Link from "next/link"
 import { motion, useReducedMotion } from "framer-motion"
-import { ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
 import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { LetterRoll } from "@/components/ui/letter-roll"
@@ -250,7 +250,7 @@ export function SkillsInPractice({
                         />
                       )}
                     </span>
-                    <ArrowUpRight
+                    <ArrowRight
                       aria-hidden="true"
                       className="size-4 shrink-0 text-muted-foreground group-hover:text-foreground"
                     />

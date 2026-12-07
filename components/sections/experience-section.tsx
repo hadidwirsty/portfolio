@@ -87,14 +87,14 @@ function ExperienceItem({ entry }: { entry: PublicExperienceEntry }) {
   return (
     <li className="min-w-0">
       <Dialog>
-        <DialogTrigger className="group grid h-full min-h-24 w-full cursor-pointer grid-cols-[clamp(5.5rem,24vw,8rem)_minmax(0,1fr)] items-center gap-x-3 rounded-xl px-2 py-3 text-left focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none sm:flex sm:flex-col sm:justify-start sm:px-3 sm:pb-4 sm:text-center">
+        <DialogTrigger className="group grid h-full min-h-24 w-full cursor-pointer grid-cols-[clamp(5.5rem,24vw,8rem)_minmax(0,1fr)] items-center gap-x-3 px-2 py-3 text-left focus-visible:outline-none sm:flex sm:flex-col sm:justify-start sm:px-3 sm:pb-4 sm:text-center">
           <span className="sr-only">{detailsLabel} </span>
           <ExperienceStickers
             id={entry.id}
             className="h-14 w-full motion-safe:transition-transform motion-safe:duration-200 motion-safe:group-hover:-translate-y-0.5 sm:h-20 sm:max-w-56"
           />
           <span className="flex min-w-0 flex-col gap-1 sm:mt-3 sm:items-center">
-            <span className="font-heading text-base leading-tight font-semibold text-foreground sm:text-lg">
+            <span className="font-heading text-base leading-tight font-semibold text-foreground underline-offset-4 group-focus-visible:underline sm:text-lg">
               {name}
             </span>
             <span className="text-sm text-foreground">
