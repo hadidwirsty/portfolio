@@ -18,10 +18,10 @@ test("experience entries map to existing projects correctly", () => {
   }
 })
 
-test("the About timeline opens with Telkom Indonesia and ends with Telkomsigma", () => {
+test("the About timeline opens with Telkomsigma and ends with Telkom Indonesia", () => {
   assert.deepEqual(
     publicExperience.map(({ id }) => id),
-    ["telkom", "tumbuhin", "sigma"]
+    ["sigma", "tumbuhin", "telkom"]
   )
   assert.deepEqual(
     experience.map(({ id }) => id),

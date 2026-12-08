@@ -95,14 +95,6 @@ export const EXPERIENCE_FILTER_DEFS: readonly ExperienceFilterDef[] = [
     badgeLabel: { id: "Semua Proyek", en: "All Projects" },
   },
   {
-    id: "telkom-indonesia",
-    label: { id: "Telkom Indonesia", en: "Telkom Indonesia" },
-    badgeLabel: {
-      id: "Magang Telkom Indonesia",
-      en: "Telkom Indonesia Internship",
-    },
-  },
-  {
     id: "telkomsigma",
     label: { id: "Telkomsigma", en: "Telkomsigma" },
     badgeLabel: {
@@ -116,6 +108,14 @@ export const EXPERIENCE_FILTER_DEFS: readonly ExperienceFilterDef[] = [
     badgeLabel: {
       id: "Profesional Tumbuhin Digital",
       en: "Tumbuhin Digital Professional",
+    },
+  },
+  {
+    id: "telkom-indonesia",
+    label: { id: "Telkom Indonesia", en: "Telkom Indonesia" },
+    badgeLabel: {
+      id: "Magang Telkom Indonesia",
+      en: "Telkom Indonesia Internship",
     },
   },
   {

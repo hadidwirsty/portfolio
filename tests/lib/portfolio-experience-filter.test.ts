@@ -151,8 +151,18 @@ test("Single project filters (Telkom Indonesia, Tumbuhin Digital, Personal) retu
   assert.strictEqual(personal[0].id, "hiblow-fleet")
 })
 
-test("Filter definitions contain valid bilingual labels", () => {
-  assert.strictEqual(EXPERIENCE_FILTER_DEFS.length, 6)
+test("Filter definitions keep the display order and valid bilingual labels", () => {
+  assert.deepStrictEqual(
+    EXPERIENCE_FILTER_DEFS.map(({ id }) => id),
+    [
+      "featured",
+      "all",
+      "telkomsigma",
+      "tumbuhin-digital",
+      "telkom-indonesia",
+      "personal",
+    ]
+  )
 
   for (const def of EXPERIENCE_FILTER_DEFS) {
     assert.ok(def.id)
