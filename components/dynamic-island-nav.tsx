@@ -242,6 +242,7 @@ export function DynamicIslandNav() {
       if (event.key !== "Escape" || event.defaultPrevented) return
       if (mobileMenuVisible) closeMobileMenu()
       if (isDesktopMenuOpen) {
+        // Escape can close the menu while focus is elsewhere on the page.
         restoreDesktopFocus.current =
           navRef.current?.contains(document.activeElement) ?? false
         setIsDesktopMenuOpen(false)
