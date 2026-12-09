@@ -215,7 +215,7 @@ export function ProjectDetailDialog({
                                   )
                                 }
                                 aria-label={`${text} — ${lang === "id" ? "Lihat proyek terkait" : "View related projects"}`}
-                                className="inline-flex min-h-6 max-w-full min-w-6 cursor-pointer items-center rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                                className="inline-flex min-h-6 max-w-full min-w-6 cursor-pointer items-center rounded-sm hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
                               >
                                 <LetterRoll
                                   text={text}

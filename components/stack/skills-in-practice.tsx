@@ -149,7 +149,7 @@ export function SkillsInPractice({
             <SelectTrigger
               id="skills-in-practice-technology"
               aria-labelledby="skills-in-practice-technology-label"
-              className="min-h-11 w-full bg-background px-3"
+              className="min-h-11 w-full bg-background px-3 focus-visible:border-foreground focus-visible:ring-foreground"
             >
               <SelectValue className="min-w-0" placeholder={labels.placeholder}>
                 <LetterRoll
@@ -162,7 +162,12 @@ export function SkillsInPractice({
             <SelectContent align="start" alignItemWithTrigger={false}>
               {selected && (
                 <SelectGroup>
-                  <SelectItem value="">{labels.clear}</SelectItem>
+                  <SelectItem
+                    value=""
+                    className="[@media(any-pointer:coarse)]:min-h-11"
+                  >
+                    {labels.clear}
+                  </SelectItem>
                 </SelectGroup>
               )}
               {categories.map(({ id, title, skills }, index) => (
@@ -171,7 +176,11 @@ export function SkillsInPractice({
                   <SelectGroup>
                     <SelectLabel>{title[lang]}</SelectLabel>
                     {skills.map(({ id, name }) => (
-                      <SelectItem key={id} value={id}>
+                      <SelectItem
+                        key={id}
+                        value={id}
+                        className="[@media(any-pointer:coarse)]:min-h-11"
+                      >
                         {name}
                       </SelectItem>
                     ))}

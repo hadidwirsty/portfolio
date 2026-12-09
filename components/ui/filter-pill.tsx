@@ -50,7 +50,7 @@ export function FilterPill({
             "py-0.2 shrink-0 rounded-full px-1.5 font-mono text-[10px]",
             isActive
               ? "bg-background/25 font-bold text-background"
-              : "bg-muted text-muted-foreground group-hover:text-foreground"
+              : "bg-muted text-foreground"
           )}
         >
           {count}
