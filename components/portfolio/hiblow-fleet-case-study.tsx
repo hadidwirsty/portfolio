@@ -20,8 +20,8 @@ const heading = bi(
   "From trip logs to fleet reports"
 )
 const introduction = bi(
-  "HiBlow Fleet adalah aplikasi operasional dan keuangan untuk armada truk semen curah. Saya merancang dan membangun antarmuka, basis data, dan logika perhitungannya untuk menggantikan pencatatan manual.",
-  "HiBlow Fleet manages operations and finances for a bulk cement trucking fleet. I designed and built the interface, database, and calculation logic to replace manual recordkeeping."
+  "Saya membangun HiBlow Fleet untuk menggantikan pencatatan manual ritase dan transaksi keuangan di usaha angkutan semen curah keluarga saya. Saya merancang antarmuka dan basis datanya. Perhitungan laba per ritase saya pisahkan ke fungsi TypeScript agar aturannya bisa diuji dengan Vitest tanpa merender formulir.",
+  "I built HiBlow Fleet to replace manual trip and financial records for my family’s bulk cement trucking business. I designed the interface and database. I kept the trip profit calculations in separate TypeScript functions so I could test the rules with Vitest without rendering the form."
 )
 const workflowHeading = bi(
   "Alur pencatatan ritase",
