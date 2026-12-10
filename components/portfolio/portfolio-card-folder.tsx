@@ -125,6 +125,42 @@ export function PortfolioCardFolder({
     onSelectProject?.(project)
   }
 
+  const selectFilter = (filter: ExperienceFilterCategory) => {
+    setFocusRequest(null)
+    setActiveFilter(filter)
+  }
+
+  const handleFilterKeyDown = (
+    event: React.KeyboardEvent<HTMLButtonElement>,
+    index: number
+  ) => {
+    const filters = selectedWorks.filters
+    let nextIndex: number
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = (index + 1) % filters.length
+        break
+      case "ArrowLeft":
+        nextIndex = (index + filters.length - 1) % filters.length
+        break
+      case "Home":
+        nextIndex = 0
+        break
+      case "End":
+        nextIndex = filters.length - 1
+        break
+      default:
+        return
+    }
+    event.preventDefault()
+    selectFilter(filters[nextIndex].id)
+    const tabs =
+      event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+        '[role="tab"]'
+      )
+    tabs?.[nextIndex]?.focus()
+  }
+
   // Expansion indicator for shortcut button & ARIA sync
   const isExpanded = activeFilter !== "featured"
 
@@ -204,9 +240,9 @@ export function PortfolioCardFolder({
             ? "Filter Kategori Pengalaman Kerja"
             : "Work Experience Category Filter"
         }
-        className="-mx-4 mb-6 no-scrollbar flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:mb-8 sm:flex-wrap sm:px-0"
+        className="-mx-4 -mt-1 mb-5 no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:mb-7 sm:flex-wrap sm:overflow-visible sm:px-0"
       >
-        {selectedWorks.filters.map((def) => {
+        {selectedWorks.filters.map((def, index) => {
           const isActive = activeFilter === def.id
           const count = def.projectRefs.length
 
@@ -217,13 +253,12 @@ export function PortfolioCardFolder({
               id={`filter-tab-${def.id}`}
               aria-selected={isActive}
               aria-controls="all-projects-drawer"
+              tabIndex={isActive ? 0 : -1}
               count={count}
               truncateLabel
-              className="max-w-[min(10rem,100%)] shrink-0 sm:max-w-full"
-              onClick={() => {
-                setFocusRequest(null)
-                setActiveFilter(def.id)
-              }}
+              className="max-w-[min(10rem,100%)] shrink-0 sm:max-w-full [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+              onClick={() => selectFilter(def.id)}
+              onKeyDown={(event) => handleFilterKeyDown(event, index)}
             >
               {def.label[lang]}
             </FilterPill>
@@ -234,13 +269,9 @@ export function PortfolioCardFolder({
       {/* 3. Filtered Bento Folder Grid */}
       <div
         id="all-projects-drawer"
-        role="region"
+        role="tabpanel"
         aria-live="polite"
-        aria-label={
-          lang === "id"
-            ? `Daftar proyek ${activeDef?.label[lang] ?? ""}`
-            : `${activeDef?.label[lang] ?? ""} project list`
-        }
+        aria-labelledby={`filter-tab-${activeFilter}`}
         className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
       >
         {visibleProjects.map((project, idx) => (

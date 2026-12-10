@@ -12,20 +12,34 @@ export function VexooLanguageToggle() {
   const { lang, setLang } = useLanguage()
   const languageLabel = lang === "id" ? "Pilih Bahasa" : "Choose Language"
   const [isLangOpen, setIsLangOpen] = React.useState(false)
+  const optionsId = React.useId()
   const langContainerRef = React.useRef<HTMLDivElement>(null)
+  const triggerRef = React.useRef<HTMLButtonElement>(null)
   const closeTimeoutRef = React.useRef<NodeJS.Timeout | null>(null)
   const shouldReduceMotion = useReducedMotion()
 
-  const clearCloseTimeout = () => {
+  const clearCloseTimeout = React.useCallback(() => {
     if (closeTimeoutRef.current) {
       clearTimeout(closeTimeoutRef.current)
       closeTimeoutRef.current = null
     }
-  }
-
-  React.useEffect(() => {
-    return () => clearCloseTimeout()
   }, [])
+
+  const close = React.useCallback(
+    (restoreFocus: boolean) => {
+      clearCloseTimeout()
+      if (
+        restoreFocus &&
+        langContainerRef.current?.contains(document.activeElement)
+      ) {
+        triggerRef.current?.focus({ preventScroll: true })
+      }
+      setIsLangOpen(false)
+    },
+    [clearCloseTimeout]
+  )
+
+  React.useEffect(() => clearCloseTimeout, [clearCloseTimeout])
 
   // Klik di luar (pointerdown) dan tombol Escape untuk menutup
   React.useEffect(() => {
@@ -36,13 +50,13 @@ export function VexooLanguageToggle() {
         langContainerRef.current &&
         !langContainerRef.current.contains(event.target as Node)
       ) {
-        setIsLangOpen(false)
+        close(false)
       }
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setIsLangOpen(false)
+        close(true)
       }
     }
 
@@ -53,20 +67,17 @@ export function VexooLanguageToggle() {
       document.removeEventListener("pointerdown", handlePointerDown)
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [isLangOpen])
+  }, [close, isLangOpen])
 
   const handleSelectLang = (selected: "id" | "en") => {
-    clearCloseTimeout()
     if (selected === lang) {
-      setIsLangOpen(false)
+      close(true)
       return
     }
+    clearCloseTimeout()
     setLang(selected)
     // Jeda 260ms supaya pill layoutId terlihat meluncur ke opsi baru sebelum popover menutup
-    closeTimeoutRef.current = setTimeout(() => {
-      setIsLangOpen(false)
-      closeTimeoutRef.current = null
-    }, 260)
+    closeTimeoutRef.current = setTimeout(() => close(true), 260)
   }
 
   const toggleOpen = () => {
@@ -78,6 +89,7 @@ export function VexooLanguageToggle() {
     <div ref={langContainerRef} className="relative flex items-center">
       {/* Tombol Lingkaran Ikon Globe */}
       <motion.button
+        ref={triggerRef}
         type="button"
         onClick={toggleOpen}
         animate={
@@ -89,29 +101,35 @@ export function VexooLanguageToggle() {
             ? undefined
             : { type: "spring", stiffness: 500, damping: 30 }
         }
-        aria-haspopup="true"
+        aria-controls={isLangOpen ? optionsId : undefined}
         aria-expanded={isLangOpen}
         aria-label={languageLabel}
         title={`${languageLabel} (ID / EN)`}
-        className={cn(
-          "flex size-7 cursor-pointer items-center justify-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-8",
-          isLangOpen
-            ? "border-foreground bg-foreground text-background shadow-md"
-            : "border-border/50 bg-background/40 text-foreground/80 hover:border-foreground/50 hover:bg-foreground/5 hover:text-foreground"
-        )}
+        className="group grid cursor-pointer place-items-center rounded-full [@media(any-pointer:coarse)]:size-11"
       >
-        <Globe
+        <span
           className={cn(
-            "size-3.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-4",
-            isLangOpen && "motion-safe:rotate-45"
+            "grid size-7 place-items-center rounded-full border transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-8",
+            isLangOpen
+              ? "border-foreground bg-foreground text-background shadow-md"
+              : "border-border/50 bg-background/40 text-foreground/80 group-hover:border-foreground/50 group-hover:bg-foreground/5 group-hover:text-foreground"
           )}
-        />
+        >
+          <Globe
+            aria-hidden="true"
+            className={cn(
+              "size-3.5 motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] sm:size-4",
+              isLangOpen && "motion-safe:rotate-45"
+            )}
+          />
+        </span>
       </motion.button>
 
       {/* Popover Kapsul Pilihan ID / EN */}
       <AnimatePresence>
         {isLangOpen && (
           <motion.div
+            id={optionsId}
             initial={
               shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.92 }
             }
@@ -143,13 +161,13 @@ export function VexooLanguageToggle() {
             }
             className="absolute top-full left-1/2 z-50 mt-2 origin-top -translate-x-1/2 min-[700px]:top-1/2 min-[700px]:right-full min-[700px]:left-auto min-[700px]:mt-0 min-[700px]:mr-2 min-[700px]:origin-right min-[700px]:translate-x-0 min-[700px]:-translate-y-1/2"
           >
-            <div className="relative flex h-7 items-center rounded-full border border-border/50 bg-background/95 p-0.5 font-sans text-xs shadow-xl backdrop-blur-md sm:h-8">
+            <div className="relative flex h-7 items-center rounded-full border border-border/50 bg-background/95 p-0.5 font-sans text-xs shadow-xl backdrop-blur-md sm:h-8 [@media(any-pointer:coarse)]:h-auto [@media(any-pointer:coarse)]:gap-1">
               {/* Opsi ID */}
               <button
                 type="button"
                 onClick={() => handleSelectLang("id")}
                 className={cn(
-                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3",
+                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",
                   lang === "id"
                     ? "font-semibold text-background"
                     : "text-muted-foreground hover:text-foreground"
@@ -179,7 +197,7 @@ export function VexooLanguageToggle() {
                 type="button"
                 onClick={() => handleSelectLang("en")}
                 className={cn(
-                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3",
+                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",
                   lang === "en"
                     ? "font-semibold text-background"
                     : "text-muted-foreground hover:text-foreground"

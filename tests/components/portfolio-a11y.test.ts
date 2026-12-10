@@ -211,8 +211,8 @@ test("Accessibility: card folder and bento cards implement proper ARIA attribute
   )
   assert.match(
     cardFolderSource,
-    /role=["']region["']/,
-    "drawer element must have role='region'"
+    /id="all-projects-drawer"\s+role="tabpanel"[^>]*aria-labelledby=\{`filter-tab-\$\{activeFilter\}`\}/,
+    "the project grid must be labelled by the active filter tab"
   )
 
   // Focus management on drawer collapse: focus section heading with preventScroll to avoid scrolling back down

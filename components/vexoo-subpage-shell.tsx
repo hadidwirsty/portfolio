@@ -41,7 +41,7 @@ export function VexooSubpageShell({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm"
+            className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] grid-rows-1 items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm [@media(any-pointer:coarse)]:max-[384px]:mt-10"
           >
             {/* Left: Logo */}
             <div className="flex shrink-0 items-center justify-self-start">
