@@ -6,6 +6,8 @@ import { ArrowRight } from "lucide-react"
 import { bi, subpages } from "@/lib/cv-data"
 import { useT } from "@/lib/language-context"
 import { KineticHeading } from "@/components/kinetic-heading"
+import { detailActionRollProps } from "@/components/ui/detail-action"
+import { LetterRoll } from "@/components/ui/letter-roll"
 
 const caseStudyLabel = bi("studi kasus", "case study")
 
@@ -31,10 +33,18 @@ export function PortfolioHero({
               href={href}
               prefetch={false}
               aria-label={`${name}, ${caseStudyText}`}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-sm px-1 text-sm font-medium text-foreground underline decoration-muted-foreground/60 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [@media(any-pointer:coarse)]:min-h-11"
+              className="group inline-flex min-h-8 items-center gap-1.5 rounded-sm px-1 text-sm font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [@media(any-pointer:coarse)]:min-h-11"
             >
-              {name}
-              <ArrowRight aria-hidden="true" className="size-3.5 shrink-0" />
+              <LetterRoll
+                {...detailActionRollProps}
+                text={name}
+                staticUnderline
+                className="after:bg-muted-foreground/60 group-hover:after:bg-current group-focus-visible:after:bg-current"
+              />
+              <ArrowRight
+                aria-hidden="true"
+                className="size-3.5 shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5"
+              />
             </Link>
           </li>
         ))}
