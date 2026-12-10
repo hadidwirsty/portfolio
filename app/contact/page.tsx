@@ -1,19 +1,17 @@
-import type { Metadata } from "next"
-
-import { subpages } from "@/lib/cv-data"
+import { bi, subpages } from "@/lib/cv-data"
+import { createPageMetadata } from "@/lib/site-metadata"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { ContactHero } from "@/components/contact/contact-hero"
 import { PlayfulFooter } from "@/components/playful-footer"
 
-export const metadata: Metadata = {
-  title: `${subpages.contact.title.en} — Hadidwirsty`,
-  description: subpages.contact.description.id,
-  openGraph: {
-    title: `${subpages.contact.title.en} — Hadidwirsty`,
-    description: subpages.contact.description.en,
-    type: "website",
-  },
-}
+export const metadata = createPageMetadata(
+  "/contact",
+  bi(
+    `${subpages.contact.title.id} — Hadidwirsty`,
+    `${subpages.contact.title.en} — Hadidwirsty`
+  ),
+  subpages.contact.description
+)
 
 export default function ContactPage() {
   return (

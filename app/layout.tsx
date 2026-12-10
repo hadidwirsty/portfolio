@@ -6,6 +6,7 @@ import { LanguageProvider } from "@/lib/language-context"
 import { DynamicIslandNav } from "@/components/dynamic-island-nav"
 import { PageTransition } from "@/components/page-transition"
 import { cn } from "@/lib/utils"
+import { siteUrl } from "@/lib/site-metadata"
 
 import "./globals.css"
 
@@ -28,15 +29,7 @@ const pixelifySans = Pixelify_Sans({
 })
 
 export const metadata: Metadata = {
-  title: "Hadidwirsty",
-  description:
-    "Portfolio & Curriculum Vitae Muhammad Hadid Wiransetyo — Frontend Engineer berbasis di Semarang, Indonesia. Spesialisasi TypeScript, React, Next.js, dan web enterprise.",
-  openGraph: {
-    title: "Hadidwirsty",
-    description:
-      "Frontend Engineer specializing in TypeScript, React, Next.js, and high-performance enterprise web applications.",
-    type: "website",
-  },
+  metadataBase: new URL(siteUrl),
 }
 
 export default function RootLayout({

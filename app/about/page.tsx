@@ -1,5 +1,3 @@
-import type { Metadata } from "next"
-
 import { PlayfulFooter } from "@/components/playful-footer"
 import { AboutIntro } from "@/components/sections/about-intro"
 import { AchievementsSection } from "@/components/sections/achievements-section"
@@ -8,19 +6,19 @@ import { EducationSection } from "@/components/sections/education-section"
 import { ExperienceSection } from "@/components/sections/experience-section"
 import { TickerStrip } from "@/components/ticker-strip"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
-import { subpages } from "@/lib/cv-data"
+import { bi, subpages } from "@/lib/cv-data"
+import { createPageMetadata } from "@/lib/site-metadata"
 import { publicExperience } from "@/lib/public-experience-data"
 import { shouldShowStackCertifications } from "@/lib/stack-visibility"
 
-export const metadata: Metadata = {
-  title: `${subpages.about.title.en} — Hadidwirsty`,
-  description: subpages.about.description.id,
-  openGraph: {
-    title: `${subpages.about.title.en} — Hadidwirsty`,
-    description: subpages.about.description.en,
-    type: "website",
-  },
-}
+export const metadata = createPageMetadata(
+  "/about",
+  bi(
+    `${subpages.about.title.id} — Hadidwirsty`,
+    `${subpages.about.title.en} — Hadidwirsty`
+  ),
+  subpages.about.description
+)
 
 export default function AboutPage() {
   return (

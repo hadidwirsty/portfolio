@@ -3,7 +3,9 @@ import type { Metadata } from "next"
 import { NotFoundView } from "@/components/not-found-view"
 
 export const metadata: Metadata = {
-  title: "404 — Page not found — Hadidwirsty",
+  title: "Halaman tidak ditemukan — Hadidwirsty",
+  description:
+    "Halaman tidak ditemukan. Kembali ke beranda untuk melihat portofolio.",
   robots: {
     index: false,
     follow: false,

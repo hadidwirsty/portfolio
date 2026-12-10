@@ -1,6 +1,5 @@
-import type { Metadata } from "next"
-
-import { subpages } from "@/lib/cv-data"
+import { bi, subpages } from "@/lib/cv-data"
+import { createPageMetadata } from "@/lib/site-metadata"
 import {
   publicProjectTimelineItems,
   publicSelectedWorks,
@@ -12,22 +11,32 @@ import { PortfolioCardFolder } from "@/components/portfolio/portfolio-card-folde
 import { TickerStrip } from "@/components/ticker-strip"
 import { PlayfulFooter } from "@/components/playful-footer"
 
-export const metadata: Metadata = {
-  title: `${subpages.portfolio.title.en} — Hadidwirsty`,
-  description: subpages.portfolio.description.id,
-  openGraph: {
-    title: `${subpages.portfolio.title.en} — Hadidwirsty`,
-    description: subpages.portfolio.description.en,
-    type: "website",
+export const metadata = createPageMetadata(
+  "/portfolio",
+  bi(
+    `${subpages.portfolio.title.id} — Hadidwirsty`,
+    `${subpages.portfolio.title.en} — Hadidwirsty`
+  ),
+  subpages.portfolio.description
+)
+
+const caseStudies = [
+  {
+    href: "/portfolio/netmonk",
+    name: publicSelectedWorks.projectsByRef.netmonk.name,
   },
-}
+  {
+    href: "/portfolio/hiblow-fleet",
+    name: publicSelectedWorks.projectsByRef["hiblow-fleet"].name,
+  },
+]
 
 export default function PortfolioPage() {
   return (
     <VexooSubpageShell currentSectionKey="portfolio" footer={<PlayfulFooter />}>
       <div className="relative flex w-full flex-1 flex-col justify-between">
         <div className="relative flex w-full flex-col gap-4 sm:gap-6">
-          <PortfolioHero />
+          <PortfolioHero caseStudies={caseStudies} />
           <ProjectTimelineAccordion
             projectTimelineItems={publicProjectTimelineItems}
           />
