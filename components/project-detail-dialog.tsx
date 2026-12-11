@@ -33,6 +33,7 @@ export interface ProjectDetailDialogProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   onOpenChangeComplete?: (open: boolean) => void
+  triggerRef: React.RefObject<HTMLButtonElement | null>
 }
 
 export function ProjectDetailDialog({
@@ -40,6 +41,7 @@ export function ProjectDetailDialog({
   open,
   onOpenChange,
   onOpenChangeComplete,
+  triggerRef,
 }: ProjectDetailDialogProps) {
   const { lang } = useLanguage()
   const titleRef = React.useRef<HTMLHeadingElement>(null)
@@ -55,9 +57,10 @@ export function ProjectDetailDialog({
       onOpenChangeComplete={onOpenChangeComplete}
     >
       <DialogContent
+        aria-modal="true"
         hideCloseButton
         initialFocus={titleRef}
-        finalFocus
+        finalFocus={triggerRef}
         variant="floating"
         className="flex w-[calc(100%-1.5rem)] flex-col p-0 sm:w-[calc(100%-3rem)]"
       >

@@ -52,7 +52,7 @@ test("Regression: Hover -> Open Dialog -> Close -> Resting (suppression prevents
   // handleSelect suppresses hover immediately on card click
   assert.match(
     source,
-    /const handleSelect = \(\) => {[\s\S]*?setIsSuppressed\(true\)[\s\S]*?setIsHovered\(false\)[\s\S]*?setIsFocused\(false\)[\s\S]*?onSelectProject\(project\)/,
+    /const handleSelect = \(event: React.MouseEvent<HTMLButtonElement>\) => {[\s\S]*?setIsSuppressed\(true\)[\s\S]*?setIsHovered\(false\)[\s\S]*?setIsFocused\(false\)[\s\S]*?onSelectProject\(project, event.currentTarget\)/,
     "handleSelect must immediately suppress hover and clear active state before onSelectProject"
   )
 
@@ -99,7 +99,7 @@ test("Regression: Keyboard focus restoration does not trigger reveal, but keeps 
   // Focus ring CSS remains active via focus-visible
   assert.match(
     source,
-    /focus-visible:ring-2 focus-visible:ring-primary/,
+    /has-\[>button:focus-visible\]:ring-2/,
     "must preserve visible focus ring on article element"
   )
 

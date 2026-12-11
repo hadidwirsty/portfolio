@@ -7,7 +7,8 @@ import { Mail, Download, Check, Copy } from "lucide-react"
 import { profile, ui } from "@/lib/cv-data"
 import { useT, useLanguage } from "@/lib/language-context"
 import { copyTextToClipboard } from "@/lib/clipboard"
-import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+import { Button, buttonVariants } from "@/components/ui/button"
 import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import { LetterRoll } from "@/components/ui/letter-roll"
 import { StickerBoard } from "@/components/contact/sticker-board"
@@ -23,6 +24,11 @@ export function ContactSheet() {
   const copyEmailLabel = useT(ui.copyEmail)
   const copiedLabel = useT(ui.copied)
   const cvFile = useT(profile.cvFile)
+  const emailTitle = lang === "id" ? "Kirim email ke" : "Send email to"
+  const copyEmailTitle =
+    lang === "id"
+      ? "Salin alamat email ke clipboard"
+      : "Copy email address to clipboard"
 
   const [copied, setCopied] = React.useState(false)
   const copyTimeoutRef = React.useRef<ReturnType<typeof setTimeout> | null>(
@@ -87,11 +93,13 @@ export function ContactSheet() {
           </p>
 
           <div className="flex w-full flex-col items-center gap-2.5 pt-1 sm:pt-2">
-            <Button
-              size="default"
-              render={<a href={`mailto:${profile.email}`} />}
-              className="h-11 w-full rounded-full bg-foreground text-xs font-semibold break-all text-background shadow-xs hover:bg-foreground/90 sm:text-sm"
-              title={`Kirim email ke ${profile.email}`}
+            <a
+              href={`mailto:${profile.email}`}
+              className={cn(
+                buttonVariants(),
+                "h-11 w-full rounded-full bg-foreground text-xs font-semibold break-all text-background shadow-xs hover:bg-foreground/90 sm:text-sm"
+              )}
+              title={`${emailTitle} ${profile.email}`}
             >
               <Mail className="size-4 shrink-0" />
               <span>
@@ -105,15 +113,17 @@ export function ContactSheet() {
                   className="truncate font-mono text-xs select-none sm:text-sm"
                 />
               </span>
-            </Button>
+            </a>
 
             <div className="grid w-full grid-cols-2 gap-2 sm:gap-3">
-              <Button
-                variant="outline"
-                size="default"
-                render={<a href={cvFile} download />}
-                className="h-11 min-w-0 rounded-full border-border/50 bg-foreground/5 text-xs font-medium text-foreground hover:border-border hover:bg-foreground/10 sm:text-sm"
-                title="Unduh PDF CV"
+              <a
+                href={cvFile}
+                download
+                className={cn(
+                  buttonVariants({ variant: "outline" }),
+                  "h-11 min-w-0 rounded-full border-border/50 bg-foreground/5 text-xs font-medium text-foreground hover:border-border hover:bg-foreground/10 sm:text-sm"
+                )}
+                title={`${downloadCvLabel} (PDF)`}
               >
                 <Download className="size-4 shrink-0" />
                 <span className="min-w-0">
@@ -127,7 +137,7 @@ export function ContactSheet() {
                     className="max-w-full truncate font-mono text-xs select-none sm:text-sm"
                   />
                 </span>
-              </Button>
+              </a>
 
               <Button
                 type="button"
@@ -136,7 +146,7 @@ export function ContactSheet() {
                 onClick={handleCopy}
                 aria-live="polite"
                 className="h-11 min-w-0 rounded-full border-border/50 bg-foreground/5 text-xs font-medium text-foreground hover:border-border hover:bg-foreground/10 sm:text-sm"
-                title="Salin alamat email ke clipboard"
+                title={copyEmailTitle}
               >
                 {copied ? (
                   <>

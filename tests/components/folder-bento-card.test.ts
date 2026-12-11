@@ -112,29 +112,13 @@ test("folder-bento-card implements foreground pocket reveal animation with sprin
 test("folder-bento-card renders accessible card action with ArrowUpRight indicator without invalid nested buttons", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
-  // Outer article is the single interactive button element
   assert.match(
     source,
-    /<article[\s\S]*?role=["']button["']/,
-    "outer article must act as the primary accessible button"
+    /<button\s+id=\{getProjectFragment\(project\.ref\)\.slice\(1\)\}\s+type="button"[\s\S]*?aria-haspopup="dialog"/,
+    "the native dialog trigger must be the project fragment target"
   )
-
-  // ArrowUpRight indicator
+  assert.doesNotMatch(source, /role="button"|onKeyDown=/)
   assert.match(source, /ArrowUpRight/, "must render ArrowUpRight icon")
-
-  // No nested <button> elements inside article
-  assert.doesNotMatch(
-    source,
-    /<button[\s\S]*?>/,
-    "must not contain nested button elements inside role=button article"
-  )
-
-  // Keyboard accessibility
-  assert.match(
-    source,
-    /onKeyDown=\{handleKeyDown\}/,
-    "must handle Enter and Space keys for accessible navigation"
-  )
 })
 
 test("folder-bento-card implements physical two-layer architecture with outer backing frame and inset inner card", () => {

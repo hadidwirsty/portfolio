@@ -72,7 +72,7 @@ test("project detail uses the shared floating dialog with a readable content wid
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
   assert.match(
     source,
-    /<DialogContent\s+hideCloseButton\s+initialFocus=\{titleRef\}\s+finalFocus\s+variant="floating"/
+    /<DialogContent\s+aria-modal="true"\s+hideCloseButton\s+initialFocus=\{titleRef\}\s+finalFocus=\{triggerRef\}\s+variant="floating"/
   )
   assert.match(source, /max-w-\[68ch\]/)
 })
@@ -154,6 +154,7 @@ test("project detail offers the public link as its primary action and respects t
 test("project-detail-dialog satisfies WAI-ARIA compliance with hidden DialogDescription", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
+  assert.match(source, /<DialogContent[\s\S]*?aria-modal="true"/)
   assert.match(
     source,
     /<DialogDescription className=["']sr-only["']>/,

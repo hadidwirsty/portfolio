@@ -115,6 +115,8 @@ test("playful-footer renders giant wordmark and pure skillicons without tile wra
 test("playful-footer includes 5 balanced nav links and excludes Resume", () => {
   const source = fs.readFileSync(FOOTER_PATH, "utf-8")
 
+  assert.match(source, /aria-label=\{footerNavigationLabel\}/)
+
   // Balanced 3-column layout
   assert.match(source, /grid-cols-1.*?md:grid-cols-3/)
 

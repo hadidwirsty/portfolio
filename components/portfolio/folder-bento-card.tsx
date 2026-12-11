@@ -16,7 +16,10 @@ import type { PublicProjectCard } from "@/lib/public-portfolio-data"
 export interface FolderBentoCardProps {
   project: PublicProjectCard
   index: number
-  onSelectProject: (project: PublicProjectCard) => void
+  onSelectProject: (
+    project: PublicProjectCard,
+    trigger: HTMLButtonElement
+  ) => void
   coverImage?: string
   imagePosition?: string
   isDialogOpen?: boolean
@@ -81,18 +84,11 @@ export function FolderBentoCard({
     }
   }
 
-  const handleSelect = () => {
+  const handleSelect = (event: React.MouseEvent<HTMLButtonElement>) => {
     setIsSuppressed(true)
     setIsHovered(false)
     setIsFocused(false)
-    onSelectProject(project)
-  }
-
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
-      e.preventDefault()
-      handleSelect()
-    }
+    onSelectProject(project, event.currentTarget)
   }
 
   const isLifted =
@@ -113,26 +109,27 @@ export function FolderBentoCard({
 
   return (
     <article
-      id={getProjectFragment(project.ref).slice(1)}
-      tabIndex={0}
-      role="button"
-      aria-label={`${ctaLabel}: ${title}`}
-      onClick={handleSelect}
-      onKeyDown={handleKeyDown}
       onMouseEnter={handlePointerEnter}
       onMouseLeave={handlePointerLeave}
-      onFocus={handleFocus}
-      onBlur={handleBlur}
       className={cn(
-        "group relative isolate flex h-115 w-full scroll-mt-20 flex-col overflow-hidden rounded-4xl p-2.5 sm:h-120 sm:scroll-mt-24 sm:p-3 lg:h-125 lg:p-3.5",
+        "group relative isolate flex h-115 w-full flex-col overflow-hidden rounded-4xl p-2.5 sm:h-120 sm:p-3 lg:h-125 lg:p-3.5",
         "border border-border/50 bg-card/8 text-left backdrop-blur-[10px] select-none",
         "shadow-xs transition-all duration-300",
         "hover:border-border hover:bg-card/2 hover:shadow-xl",
-        "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none",
-        "cursor-pointer",
+        "has-[>button:focus-visible]:ring-2 has-[>button:focus-visible]:ring-primary has-[>button:focus-visible]:ring-offset-2",
         className
       )}
     >
+      <button
+        id={getProjectFragment(project.ref).slice(1)}
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`${ctaLabel}: ${title}`}
+        onClick={handleSelect}
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        className="absolute -inset-px z-30 cursor-pointer scroll-mt-20 focus-visible:outline-none sm:scroll-mt-24"
+      />
       <FeaturePanelBackground className="group-hover:opacity-25 motion-reduce:transition-none" />
 
       <div className="relative size-full overflow-hidden rounded-3xl bg-neutral-950">

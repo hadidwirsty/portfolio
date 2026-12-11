@@ -308,6 +308,11 @@ export function PlayfulFooter() {
 
   const taglineText = useT(profile.tagline)
   const navText = useT(ui.navigation)
+  const footerNavigationLabel =
+    lang === "id" ? "Navigasi bagian bawah" : "Footer Navigation"
+  const emailTitle = lang === "id" ? "Kirim email ke" : "Send email to"
+  const socialProfileTitle = (name: string) =>
+    lang === "id" ? `Profil ${name}` : `${name} profile`
   const homeText = useT(nav.home)
   const aboutText = useT(subpages.about.title)
   const portfolioText = useT(subpages.portfolio.title)
@@ -440,7 +445,7 @@ export function PlayfulFooter() {
                 {navText}
               </h3>
               <nav
-                aria-label="Footer Navigation"
+                aria-label={footerNavigationLabel}
                 className="grid grid-cols-1 gap-2.5 pt-0.5 font-mono text-xs sm:text-sm md:grid-flow-col md:grid-rows-3 md:gap-x-8 md:gap-y-2.5 lg:grid-rows-2"
               >
                 {navLinks.map((item) => (
@@ -533,7 +538,7 @@ export function PlayfulFooter() {
                     <a
                       href={`mailto:${profile.email}`}
                       aria-label="Email"
-                      title={`Kirim email ke ${profile.email}`}
+                      title={`${emailTitle} ${profile.email}`}
                     />
                   }
                   className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -549,7 +554,7 @@ export function PlayfulFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="GitHub"
-                      title="Profil GitHub"
+                      title={socialProfileTitle("GitHub")}
                     />
                   }
                   className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -565,7 +570,7 @@ export function PlayfulFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="LinkedIn"
-                      title="Profil LinkedIn"
+                      title={socialProfileTitle("LinkedIn")}
                     />
                   }
                   className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -581,7 +586,7 @@ export function PlayfulFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Instagram"
-                      title="Profil Instagram"
+                      title={socialProfileTitle("Instagram")}
                     />
                   }
                   className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -601,7 +606,7 @@ export function PlayfulFooter() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="Threads"
-                      title="Profil Threads"
+                      title={socialProfileTitle("Threads")}
                     />
                   }
                   className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -618,7 +623,7 @@ export function PlayfulFooter() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Strava"
-                        title="Profil Strava"
+                        title={socialProfileTitle("Strava")}
                       />
                     }
                     className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"
@@ -636,7 +641,9 @@ export function PlayfulFooter() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="YouTube"
-                        title="Saluran YouTube"
+                        title={
+                          lang === "id" ? "Saluran YouTube" : "YouTube channel"
+                        }
                       />
                     }
                     className="size-11 rounded-full border-border/50 bg-foreground/5 text-foreground shadow-2xs hover:border-border hover:bg-foreground/10 motion-safe:transition-all motion-safe:hover:scale-105 motion-safe:active:scale-95"

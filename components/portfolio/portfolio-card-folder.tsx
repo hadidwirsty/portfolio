@@ -53,6 +53,7 @@ export function PortfolioCardFolder({
     React.useState<PublicProjectCard | null>(null)
   const [dialogOpen, setDialogOpen] = React.useState(false)
   const [dialogPresent, setDialogPresent] = React.useState(false)
+  const dialogTriggerRef = React.useRef<HTMLButtonElement>(null)
   const [focusRequest, setFocusRequest] = React.useState<{
     ref: PublicProjectRef
   } | null>(null)
@@ -117,7 +118,11 @@ export function PortfolioCardFolder({
     return () => cancelAnimationFrame(frame)
   }, [activeFilter, dialogPresent, focusRequest])
 
-  const handleSelectProject = (project: PublicProjectCard) => {
+  const handleSelectProject = (
+    project: PublicProjectCard,
+    trigger: HTMLButtonElement
+  ) => {
+    dialogTriggerRef.current = trigger
     setFocusRequest(null)
     setSelectedProject(project)
     setDialogPresent(true)
@@ -270,7 +275,6 @@ export function PortfolioCardFolder({
       <div
         id="all-projects-drawer"
         role="tabpanel"
-        aria-live="polite"
         aria-labelledby={`filter-tab-${activeFilter}`}
         className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6"
       >
@@ -284,6 +288,12 @@ export function PortfolioCardFolder({
           />
         ))}
       </div>
+      <p role="status" aria-atomic="true" className="sr-only">
+        {activeDef && `${activeDef.label[lang]}. `}
+        {lang === "id"
+          ? `${visibleProjects.length} proyek ditampilkan`
+          : `${visibleProjects.length} ${visibleProjects.length === 1 ? "project" : "projects"} shown`}
+      </p>
 
       {/* 4. Quick Shortcut Toggle Control (View All / Show Featured) */}
       <div className="mt-8 flex justify-center sm:mt-10">
@@ -318,6 +328,7 @@ export function PortfolioCardFolder({
         open={dialogOpen}
         onOpenChange={setDialogOpen}
         onOpenChangeComplete={setDialogPresent}
+        triggerRef={dialogTriggerRef}
       />
     </section>
   )

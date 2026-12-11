@@ -183,6 +183,10 @@ test("project-timeline-accordion implements WAI-ARIA tab/button semantics with k
     "cards must bind aria-selected to active state"
   )
   assert.match(source, /onClick/, "cards must support click selection")
+  assert.match(
+    source,
+    /role="tabpanel"[\s\S]*?hidden=\{!isActive\}[\s\S]*?tabIndex=\{isActive \? 0 : undefined\}/
+  )
 })
 
 // ---------------------------------------------------------------------------

@@ -76,9 +76,10 @@ test("contact-sheet maintains Open to Work badge, Fraunces heading, and action p
   )
   assert.match(
     source,
-    /<Button[\s\S]*?render=\{<a href=\{`mailto:\$\{profile\.email\}`\} \/>\}/,
-    "contact-sheet must render email action using Button component"
+    /^\s*<a\s+href=\{`mailto:\$\{profile\.email\}`\}/m,
+    "contact-sheet must expose the email action as a native link"
   )
+  assert.match(source, /^\s*<a\s+href=\{cvFile\}\s+download/m)
 })
 
 test("contact-hero integrates KineticHeading and positions TickerStrip at base", () => {

@@ -214,6 +214,11 @@ test("Accessibility: card folder and bento cards implement proper ARIA attribute
     /id="all-projects-drawer"\s+role="tabpanel"[^>]*aria-labelledby=\{`filter-tab-\$\{activeFilter\}`\}/,
     "the project grid must be labelled by the active filter tab"
   )
+  assert.doesNotMatch(
+    cardFolderSource,
+    /id="all-projects-drawer"[^>]*aria-live/
+  )
+  assert.match(cardFolderSource, /role="status"[^>]*className="sr-only"/)
 
   // Focus management on drawer collapse: focus section heading with preventScroll to avoid scrolling back down
   assert.match(
@@ -232,8 +237,8 @@ test("Accessibility: card folder and bento cards implement proper ARIA attribute
   // Visible focus rings
   assert.match(
     folderCardSource,
-    /focus-visible:ring-2 focus-visible:ring-primary/,
-    "Folder card article must provide visible focus ring"
+    /has-\[>button:focus-visible\]:ring-2/,
+    "The card must show a visible ring when its native trigger has focus"
   )
   assert.match(
     cardFolderSource,

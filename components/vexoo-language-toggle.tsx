@@ -165,6 +165,9 @@ export function VexooLanguageToggle() {
               {/* Opsi ID */}
               <button
                 type="button"
+                lang="id"
+                aria-label="ID — Bahasa Indonesia"
+                aria-pressed={lang === "id"}
                 onClick={() => handleSelectLang("id")}
                 className={cn(
                   "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",
@@ -195,6 +198,9 @@ export function VexooLanguageToggle() {
               {/* Opsi EN */}
               <button
                 type="button"
+                lang="en"
+                aria-label="EN — English"
+                aria-pressed={lang === "en"}
                 onClick={() => handleSelectLang("en")}
                 className={cn(
                   "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",

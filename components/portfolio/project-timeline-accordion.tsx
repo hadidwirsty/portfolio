@@ -332,21 +332,26 @@ export function ProjectTimelineAccordion({
           </div>
         </div>
 
-        {/* Accordion Viewport Container */}
+        {/* Card wrappers position the tabs and panels together. Only the tabs belong to the tablist. */}
         <div
-          ref={containerRef}
-          onScroll={(e) => {
-            e.currentTarget.scrollLeft = 0
-          }}
-          onKeyDown={handleKeyDown}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
           role="tablist"
           aria-label={
             lang === "id"
               ? "Deretan Kartu Proyek Melebar"
               : "Expanding Project Cards Accordion"
           }
+          aria-owns={projectTimelineItems
+            .map(({ ref }) => `timeline-card-${ref}`)
+            .join(" ")}
+          className="sr-only"
+        />
+        <div
+          ref={containerRef}
+          onScroll={(e) => {
+            e.currentTarget.scrollLeft = 0
+          }}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
           className="relative h-100 w-full overflow-hidden sm:h-107.5 lg:h-112.5"
         >
           {/* Moving Track to accommodate 13 cards with smooth spring shift */}
@@ -370,19 +375,8 @@ export function ProjectTimelineAccordion({
               const isSelected = idx === selectedIndex
 
               return (
-                <motion.button
+                <motion.div
                   key={item.ref}
-                  ref={(el) => {
-                    cardRefs.current[idx] = el
-                  }}
-                  type="button"
-                  role="tab"
-                  id={`timeline-card-${item.ref}`}
-                  aria-selected={isActive}
-                  aria-controls={`timeline-panel-${item.ref}`}
-                  tabIndex={isActive ? 0 : -1}
-                  aria-label={`${item.name} (${item.period[lang]})`}
-                  onClick={() => handleCardClick(idx)}
                   animate={{
                     width: isActive ? activeCardWidth : inactiveCardWidth,
                   }}
@@ -396,7 +390,7 @@ export function ProjectTimelineAccordion({
                   className={cn(
                     "group relative h-full shrink-0 overflow-hidden rounded-2xl text-left select-none",
                     "border transition-colors duration-200",
-                    "focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:outline-none",
+                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring",
                     isActive
                       ? "border-foreground/30 shadow-lg shadow-black/20"
                       : isSelected
@@ -407,11 +401,26 @@ export function ProjectTimelineAccordion({
                     willChange: "width",
                   }}
                 >
+                  <button
+                    ref={(el) => {
+                      cardRefs.current[idx] = el
+                    }}
+                    type="button"
+                    role="tab"
+                    id={`timeline-card-${item.ref}`}
+                    aria-selected={isActive}
+                    aria-controls={`timeline-panel-${item.ref}`}
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={`${item.name} (${item.period[lang]})`}
+                    onClick={() => handleCardClick(idx)}
+                    onKeyDown={handleKeyDown}
+                    className="absolute inset-0 z-10 cursor-pointer focus-visible:outline-none"
+                  />
                   {/* 1. Visual Cover or Neutral Blueprint Fallback */}
                   {item.coverImage ? (
                     <Image
                       src={item.coverImage}
-                      alt={item.name}
+                      alt=""
                       fill
                       sizes="(max-width: 768px) 380px, (max-width: 1024px) 440px, 760px"
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -421,7 +430,10 @@ export function ProjectTimelineAccordion({
                       priority={idx === initialIndex}
                     />
                   ) : (
-                    <div className="absolute inset-0 size-full bg-linear-to-br from-neutral-900 via-zinc-900 to-neutral-950 dark:from-zinc-950 dark:via-neutral-950 dark:to-black">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 size-full bg-linear-to-br from-neutral-900 via-zinc-900 to-neutral-950 dark:from-zinc-950 dark:via-neutral-950 dark:to-black"
+                    >
                       {/* Technical Blueprint Grid Pattern */}
                       <svg
                         className="absolute inset-0 size-full stroke-white/8"
@@ -472,65 +484,74 @@ export function ProjectTimelineAccordion({
                   <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/95 via-black/50 via-60% to-transparent" />
 
                   {/* 3. Active Card Content Overlay */}
-                  {isActive ? (
-                    <motion.div
-                      key={`active-panel-${item.ref}`}
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 1 }
-                          : { opacity: 0, y: 6 }
-                      }
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                      id={`timeline-panel-${item.ref}`}
-                      role="tabpanel"
-                      aria-labelledby={`timeline-card-${item.ref}`}
-                      className="relative flex h-full flex-col justify-between p-4 text-white sm:p-5 lg:p-6"
-                    >
-                      {/* Top Row: Clean Index Counter without category badge */}
-                      <div className="flex items-center justify-end">
-                        <span className="font-mono text-xs font-semibold text-white/60">
-                          {String(idx + 1).padStart(2, "0")} / 13
-                        </span>
-                      </div>
-
-                      {/* Bottom Row: Detailed Project Info */}
-                      <div className="space-y-1.5 sm:space-y-2 lg:space-y-2.5">
-                        {/* Period in Clean White text matching Framer reference */}
-                        <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-white/90 uppercase">
-                          <Calendar className="size-3.5 text-white/70" />
-                          <span>{item.period[lang]}</span>
+                  <div
+                    id={`timeline-panel-${item.ref}`}
+                    role="tabpanel"
+                    hidden={!isActive}
+                    tabIndex={isActive ? 0 : undefined}
+                    aria-labelledby={`timeline-card-${item.ref}`}
+                    className="absolute inset-0 focus-visible:outline-none"
+                  >
+                    {isActive && (
+                      <motion.div
+                        initial={
+                          shouldReduceMotion
+                            ? { opacity: 1 }
+                            : { opacity: 0, y: 6 }
+                        }
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="relative flex h-full flex-col justify-between p-4 text-white sm:p-5 lg:p-6"
+                      >
+                        {/* Top Row: Clean Index Counter without category badge */}
+                        <div className="flex items-center justify-end">
+                          <span className="font-mono text-xs font-semibold text-white/60">
+                            {String(idx + 1).padStart(2, "0")} / 13
+                          </span>
                         </div>
 
-                        <h3 className="line-clamp-1 font-heading text-lg font-bold tracking-tight text-white sm:text-xl">
-                          {item.name}
-                        </h3>
+                        {/* Bottom Row: Detailed Project Info */}
+                        <div className="space-y-1.5 sm:space-y-2 lg:space-y-2.5">
+                          {/* Period in Clean White text matching Framer reference */}
+                          <div className="flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-white/90 uppercase">
+                            <Calendar className="size-3.5 text-white/70" />
+                            <span>{item.period[lang]}</span>
+                          </div>
 
-                        <div className="line-clamp-1 flex items-center gap-1.5 text-xs text-white/70">
-                          <Building2 className="size-3.5 shrink-0" />
-                          <span>{item.company[lang]}</span>
+                          <h3 className="line-clamp-1 font-heading text-lg font-bold tracking-tight text-white sm:text-xl">
+                            {item.name}
+                          </h3>
+
+                          <div className="line-clamp-1 flex items-center gap-1.5 text-xs text-white/70">
+                            <Building2 className="size-3.5 shrink-0" />
+                            <span>{item.company[lang]}</span>
+                          </div>
+
+                          <p className="line-clamp-2 text-xs leading-relaxed text-white/80">
+                            {item.shortDescription[lang]}
+                          </p>
+
+                          {/* Key Tech Tags */}
+                          <div className="flex flex-wrap gap-1.5 pt-1">
+                            {item.techStack.slice(0, 4).map((tech) => (
+                              <span
+                                key={tech}
+                                className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/90 backdrop-blur-xs"
+                              >
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
                         </div>
-
-                        <p className="line-clamp-2 text-xs leading-relaxed text-white/80">
-                          {item.shortDescription[lang]}
-                        </p>
-
-                        {/* Key Tech Tags */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {item.techStack.slice(0, 4).map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full border border-white/20 bg-white/10 px-2 py-0.5 font-mono text-[10px] text-white/90 backdrop-blur-xs"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-                    </motion.div>
-                  ) : (
+                      </motion.div>
+                    )}
+                  </div>
+                  {!isActive && (
                     /* 4. Inactive Narrow Card Panel */
-                    <div className="relative flex h-full flex-col items-center justify-between py-4 text-white">
+                    <div
+                      aria-hidden="true"
+                      className="relative flex h-full flex-col items-center justify-between py-4 text-white"
+                    >
                       {/* Top Index Badge */}
                       <span className="font-mono text-[11px] font-semibold text-white/50 transition-colors group-hover:text-white/80">
                         {String(idx + 1).padStart(2, "0")}
@@ -552,7 +573,7 @@ export function ProjectTimelineAccordion({
                       </div>
                     </div>
                   )}
-                </motion.button>
+                </motion.div>
               )
             })}
           </motion.div>
