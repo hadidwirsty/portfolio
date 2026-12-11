@@ -1,9 +1,9 @@
 "use client"
 
-import * as React from "react"
-import { motion, useReducedMotion } from "framer-motion"
+import { motion } from "framer-motion"
 
 import { LetterRoll } from "@/components/ui/letter-roll"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { useLanguage } from "@/lib/language-context"
 import {
   TIMELINE_YEAR_MARKERS,
@@ -23,7 +23,7 @@ export function TimelineRuler({
   className,
 }: TimelineRulerProps) {
   const { lang } = useLanguage()
-  const shouldReduceMotion = useReducedMotion() ?? false
+  const shouldReduceMotion = useReducedMotion()
 
   const activePosition = getTimelineRulerPosition(activeMonth) ?? 0
 

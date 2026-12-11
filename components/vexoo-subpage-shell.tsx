@@ -26,7 +26,7 @@ export function VexooSubpageShell({
   }, [])
   return (
     <>
-      <div className="relative flex w-full flex-col overflow-x-hidden bg-background font-sans text-foreground">
+      <div className="@container/subpage relative flex w-full flex-col overflow-x-hidden bg-background font-sans text-foreground">
         <div className="relative flex min-h-dvh w-full flex-col justify-between p-3.5 md:p-6 lg:p-5 xl:p-6">
           <AsciiWaterReveal
             fontSize={12}
@@ -41,7 +41,7 @@ export function VexooSubpageShell({
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] grid-rows-1 items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm [@media(any-pointer:coarse)]:max-[384px]:mt-10"
+            className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] grid-rows-1 items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm sm:@max-[680px]/subpage:mt-13 @max-[432px]/subpage:mt-10"
           >
             {/* Left: Logo */}
             <div className="flex shrink-0 items-center justify-self-start">

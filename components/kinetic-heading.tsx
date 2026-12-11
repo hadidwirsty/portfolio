@@ -10,6 +10,7 @@ export interface KineticHeadingProps {
   peek?: string
   className?: string
   as?: "h1" | "h2" | "h3" | "div"
+  wrap?: boolean
 }
 
 const DEFAULT_PEEK = "0.3em"
@@ -30,7 +31,11 @@ function renderHeadingContent(text: string) {
   ))
 }
 
-function HeadingText({ text, motionKey }: { text: string; motionKey: string }) {
+function HeadingText({
+  text,
+  motionKey,
+  wrap,
+}: Pick<KineticHeadingProps, "text" | "motionKey" | "wrap">) {
   return (
     <AnimatePresence mode="wait">
       <motion.div
@@ -39,7 +44,10 @@ function HeadingText({ text, motionKey }: { text: string; motionKey: string }) {
         animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
         exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
         transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-        className="font-pixel leading-none font-bold tracking-wider whitespace-nowrap text-foreground"
+        className={cn(
+          "font-pixel leading-none font-bold tracking-wider text-foreground",
+          wrap ? "text-balance" : "whitespace-nowrap"
+        )}
       >
         {renderHeadingContent(text)}
       </motion.div>
@@ -53,6 +61,7 @@ export function KineticHeading({
   peek = DEFAULT_PEEK,
   className,
   as: Component = "h1",
+  wrap = false,
 }: KineticHeadingProps) {
   return (
     <Component
@@ -66,7 +75,7 @@ export function KineticHeading({
       }}
     >
       <div className="pointer-events-none relative z-0">
-        <HeadingText text={text} motionKey={motionKey} />
+        <HeadingText text={text} motionKey={motionKey} wrap={wrap} />
       </div>
     </Component>
   )

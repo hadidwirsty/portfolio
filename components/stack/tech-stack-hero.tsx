@@ -22,6 +22,7 @@ export function TechStackHero({ hero }: { hero: PublicTechHero }) {
           motionKey="stack"
           as="h1"
           peek="0"
+          wrap
           className="text-3xl tracking-tight sm:text-5xl lg:text-6xl"
         />
       </div>

@@ -2,7 +2,12 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { motion, useReducedMotion } from "framer-motion"
+import {
+  animate,
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+} from "framer-motion"
 import { ChevronLeft, ChevronRight, Calendar, Building2 } from "lucide-react"
 
 import { useLanguage } from "@/lib/language-context"
@@ -11,7 +16,15 @@ import { Button } from "@/components/ui/button"
 import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
 import type { PublicTimelineItem } from "@/lib/public-portfolio-data"
 import { TimelineRuler } from "@/components/portfolio/timeline-ruler"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { cn } from "@/lib/utils"
+
+const cardSpring = {
+  type: "spring",
+  stiffness: 350,
+  damping: 32,
+  mass: 0.8,
+} as const
 
 export interface ProjectTimelineAccordionProps {
   projectTimelineItems: readonly PublicTimelineItem[]
@@ -27,7 +40,14 @@ export function ProjectTimelineAccordion({
   onSelectProject,
 }: ProjectTimelineAccordionProps) {
   const { lang } = useLanguage()
-  const shouldReduceMotion = useReducedMotion() ?? false
+  const shouldReduceMotion = useReducedMotion()
+  const cardTransition = shouldReduceMotion ? { duration: 0 } : cardSpring
+  const dragOffset = useMotionValue(0)
+  const dragTranslation = useMotionTemplate`${dragOffset}px 0`
+
+  React.useEffect(() => {
+    if (shouldReduceMotion) dragOffset.jump(0)
+  }, [dragOffset, shouldReduceMotion])
 
   const [selectedIndex, setSelectedIndex] = React.useState(initialIndex)
   const [prevInitialIndex, setPrevInitialIndex] = React.useState(initialIndex)
@@ -40,7 +60,6 @@ export function ProjectTimelineAccordion({
   const activeIndex = selectedIndex
 
   const containerRef = React.useRef<HTMLDivElement>(null)
-  const trackRef = React.useRef<HTMLDivElement>(null)
   const cardRefs = React.useRef<(HTMLButtonElement | null)[]>([])
 
   const [containerWidth, setContainerWidth] = React.useState(1024)
@@ -105,7 +124,10 @@ export function ProjectTimelineAccordion({
   const activeCardWidth = isDesktop
     ? desktopActiveWidth
     : isMobile
-      ? Math.max(260, Math.min(containerWidth - 64, 380))
+      ? Math.min(
+          availableWidth,
+          Math.max(260, Math.min(containerWidth - 64, 380))
+        )
       : Math.max(340, Math.min(containerWidth * 0.58, 440))
 
   const inactiveCardWidth = isDesktop
@@ -231,28 +253,80 @@ export function ProjectTimelineAccordion({
     }
   }
 
-  const touchStartRef = React.useRef<{ x: number; y: number } | null>(null)
+  const drag = React.useRef<{
+    pointerId: number
+    x: number
+    y: number
+    horizontal: boolean
+  } | null>(null)
+  const suppressDragClick = React.useRef(false)
 
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartRef.current = {
-      x: e.touches[0].clientX,
-      y: e.touches[0].clientY,
+  const resetDrag = () => {
+    drag.current = null
+    if (shouldReduceMotion) dragOffset.jump(0)
+    else if (dragOffset.get() !== 0) animate(dragOffset, 0, cardSpring)
+  }
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!event.isPrimary) {
+      if (event.pointerType === "touch") resetDrag()
+      return
+    }
+    if (event.button !== 0) return
+    // A click focuses the chosen tab. Starting a drag must keep the current focus.
+    if (event.pointerType === "mouse") event.preventDefault()
+    suppressDragClick.current = false
+    drag.current = {
+      pointerId: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      horizontal: false,
     }
   }
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (!touchStartRef.current) return
-    const dx = e.changedTouches[0].clientX - touchStartRef.current.x
-    const dy = e.changedTouches[0].clientY - touchStartRef.current.y
-    touchStartRef.current = null
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const gesture = drag.current
+    if (gesture?.pointerId !== event.pointerId) return
+    const dx = event.clientX - gesture.x
+    const dy = event.clientY - gesture.y
 
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-      if (dx < 0) {
-        handleNext()
-      } else {
-        handlePrev()
+    if (!gesture.horizontal) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      if (Math.abs(dx) <= Math.abs(dy) * 1.5) {
+        resetDrag()
+        return
       }
+
+      gesture.horizontal = true
+      suppressDragClick.current = true
+      event.currentTarget.setPointerCapture(event.pointerId)
+      dragOffset.stop()
     }
+
+    if (shouldReduceMotion) return
+    const min = activeIndex === projectTimelineItems.length - 1 ? 0 : -56
+    const max = activeIndex === 0 ? 0 : 56
+    dragOffset.set(Math.min(max, Math.max(min, dx * 0.55)))
+  }
+
+  const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>) => {
+    const gesture = drag.current
+    if (gesture?.pointerId !== event.pointerId) return
+    resetDrag()
+    const dx = event.clientX - gesture.x
+    const dy = event.clientY - gesture.y
+    if (
+      !gesture.horizontal ||
+      Math.abs(dx) <= 40 ||
+      Math.abs(dx) <= Math.abs(dy) * 1.5
+    )
+      return
+    if (dx < 0) handleNext()
+    else handlePrev()
+  }
+
+  const handlePointerCancel = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (drag.current?.pointerId === event.pointerId) resetDrag()
   }
 
   return (
@@ -350,20 +424,30 @@ export function ProjectTimelineAccordion({
           onScroll={(e) => {
             e.currentTarget.scrollLeft = 0
           }}
-          onTouchStart={handleTouchStart}
-          onTouchEnd={handleTouchEnd}
-          className="relative h-100 w-full overflow-hidden sm:h-107.5 lg:h-112.5"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerCancel}
+          onLostPointerCapture={(event) => {
+            if (event.target === event.currentTarget) handlePointerCancel(event)
+          }}
+          onPointerLeave={(event) => {
+            if (!event.currentTarget.hasPointerCapture(event.pointerId))
+              handlePointerCancel(event)
+          }}
+          onClickCapture={(event) => {
+            if (suppressDragClick.current && event.detail > 0) {
+              event.stopPropagation()
+              event.preventDefault()
+            }
+          }}
+          className="relative h-100 w-full [touch-action:pan-y_pinch-zoom] overflow-hidden sm:h-107.5 lg:h-112.5"
         >
-          {/* Moving Track to accommodate 13 cards with smooth spring shift */}
           <motion.div
-            ref={trackRef}
             animate={{ x: trackOffset }}
-            transition={{
-              type: shouldReduceMotion ? "tween" : "spring",
-              stiffness: 350,
-              damping: 32,
-              mass: 0.8,
-              duration: shouldReduceMotion ? 0 : 0.4,
+            transition={cardTransition}
+            style={{
+              translate: shouldReduceMotion ? "none" : dragTranslation,
             }}
             className={cn(
               "flex h-full gap-2 sm:gap-2.5",
@@ -380,13 +464,7 @@ export function ProjectTimelineAccordion({
                   animate={{
                     width: isActive ? activeCardWidth : inactiveCardWidth,
                   }}
-                  transition={{
-                    type: shouldReduceMotion ? "tween" : "spring",
-                    stiffness: 350,
-                    damping: 32,
-                    mass: 0.8,
-                    duration: shouldReduceMotion ? 0 : 0.4,
-                  }}
+                  transition={cardTransition}
                   className={cn(
                     "group relative h-full shrink-0 overflow-hidden rounded-2xl text-left select-none",
                     "border transition-colors duration-200",
@@ -527,7 +605,7 @@ export function ProjectTimelineAccordion({
                             <span>{item.company[lang]}</span>
                           </div>
 
-                          <p className="line-clamp-2 text-xs leading-relaxed text-white/80">
+                          <p className="text-xs leading-relaxed text-white/80 sm:line-clamp-2">
                             {item.shortDescription[lang]}
                           </p>
 

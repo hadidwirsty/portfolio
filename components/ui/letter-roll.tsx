@@ -1,27 +1,8 @@
 "use client"
 
 import * as React from "react"
+import { useReducedMotion } from "@/hooks/use-reduced-motion"
 import { cn } from "@/lib/utils"
-
-function subscribeReducedMotion(cb: () => void) {
-  if (typeof window === "undefined") return () => {}
-  const media = window.matchMedia("(prefers-reduced-motion: reduce)")
-  media.addEventListener("change", cb)
-  return () => media.removeEventListener("change", cb)
-}
-
-function getReducedMotionSnapshot() {
-  if (typeof window === "undefined") return false
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
-}
-
-function useReducedMotion() {
-  return React.useSyncExternalStore(
-    subscribeReducedMotion,
-    getReducedMotionSnapshot,
-    () => false
-  )
-}
 
 const GAP = "0.45em"
 const BLEED_Y = "0.12em"

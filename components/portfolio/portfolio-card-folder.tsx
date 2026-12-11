@@ -245,7 +245,7 @@ export function PortfolioCardFolder({
             ? "Filter Kategori Pengalaman Kerja"
             : "Work Experience Category Filter"
         }
-        className="-mx-4 -mt-1 mb-5 no-scrollbar flex items-center gap-2 overflow-x-auto px-4 py-1 sm:mx-0 sm:mb-7 sm:flex-wrap sm:overflow-visible sm:px-0"
+        className="-mt-1 mb-5 flex flex-wrap items-center gap-2 py-1 sm:mb-7"
       >
         {selectedWorks.filters.map((def, index) => {
           const isActive = activeFilter === def.id
@@ -260,8 +260,7 @@ export function PortfolioCardFolder({
               aria-controls="all-projects-drawer"
               tabIndex={isActive ? 0 : -1}
               count={count}
-              truncateLabel
-              className="max-w-[min(10rem,100%)] shrink-0 sm:max-w-full [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
+              className="max-w-full shrink-0 max-sm:min-h-11 max-sm:min-w-11 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11"
               onClick={() => selectFilter(def.id)}
               onKeyDown={(event) => handleFilterKeyDown(event, index)}
             >

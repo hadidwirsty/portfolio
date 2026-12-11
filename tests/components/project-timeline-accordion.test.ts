@@ -8,6 +8,7 @@ import { createElement, type ComponentType } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import ts from "typescript"
 
+import { useReducedMotion } from "../../hooks/use-reduced-motion.ts"
 import { projectTimelineItems } from "../../lib/portfolio-project-timeline-data.ts"
 import { publicProjectTimelineItems } from "../../lib/public-portfolio-data.ts"
 import { cn } from "../../lib/utils.ts"
@@ -102,6 +103,7 @@ test("timeline exposes distant covers to the browser before the first navigation
   const require = createRequire(import.meta.url)
   // Keep the real React, motion and Next Image rendering in the Node test runner.
   const aliases: Record<string, unknown> = {
+    "@/hooks/use-reduced-motion": { useReducedMotion },
     "@/lib/language-context": { useLanguage: () => ({ lang: "en" }) },
     "@/lib/utils": { cn },
     "@/components/ui/badge": { Badge: () => null },
@@ -232,29 +234,11 @@ test("project-timeline-accordion implements responsive card widths for mobile, t
   )
 })
 
-test("project-timeline-accordion implements horizontal touch swipe handling without blocking vertical scroll", () => {
+test("project-timeline-accordion reserves horizontal drag and leaves vertical scrolling and pinch zoom to the browser", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
-  assert.match(
-    source,
-    /onTouchStart=\{handleTouchStart\}/,
-    "must bind onTouchStart handler"
-  )
-  assert.match(
-    source,
-    /onTouchEnd=\{handleTouchEnd\}/,
-    "must bind onTouchEnd handler"
-  )
-  assert.match(
-    source,
-    /Math\.abs\(dx\)\s*>\s*40/,
-    "must require at least 40px displacement to trigger horizontal swipe"
-  )
-  assert.doesNotMatch(
-    source,
-    /onTouchMove/,
-    "must not intercept touchMove to preserve smooth native vertical scrolling"
-  )
+  assert.match(source, /\[touch-action:pan-y_pinch-zoom\]/)
+  assert.match(source, /onPointerCancel=\{handlePointerCancel\}/)
 })
 
 test("project-timeline-accordion provides accessible previous and next buttons with min/max disabled bounds", () => {
