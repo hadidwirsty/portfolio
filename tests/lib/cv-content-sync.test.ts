@@ -44,6 +44,34 @@ test("CV language mapping routes to exact bilingual public PDF paths", () => {
   )
 })
 
+test("Portfolio PDF language mapping routes to exact bilingual public PDF paths", () => {
+  assert.strictEqual(
+    profile.portfolioFile.id,
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026-ID.pdf"
+  )
+  assert.strictEqual(
+    profile.portfolioFile.en,
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026.pdf"
+  )
+
+  const idPdfPath = path.join(process.cwd(), "public", profile.portfolioFile.id)
+  const enPdfPath = path.join(process.cwd(), "public", profile.portfolioFile.en)
+
+  assert.ok(
+    fs.existsSync(idPdfPath),
+    "Indonesian public Portfolio PDF must exist"
+  )
+  assert.ok(fs.existsSync(enPdfPath), "English public Portfolio PDF must exist")
+  assert.ok(
+    fs.statSync(idPdfPath).size > 50000,
+    "Indonesian Portfolio PDF size must be valid (>50KB)"
+  )
+  assert.ok(
+    fs.statSync(enPdfPath).size > 50000,
+    "English Portfolio PDF size must be valid (>50KB)"
+  )
+})
+
 test("Public PDFs contain zero phone number patterns", () => {
   // Read personal config if present to extract raw phone
   const configPath = path.join(process.cwd(), ".cv_personal_config.json")

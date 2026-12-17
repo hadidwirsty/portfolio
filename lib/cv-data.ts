@@ -15,6 +15,10 @@ export const profile = {
     "/cv/Muhammad-Hadid-Wiransetyo-CV-2026-ID.pdf",
     "/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf"
   ),
+  portfolioFile: bi(
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026-ID.pdf",
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026.pdf"
+  ),
   location: bi("Semarang, Indonesia", "Semarang, Indonesia"),
   role: bi("Frontend Engineer", "Frontend Engineer"),
   tagline: bi(
@@ -99,6 +103,7 @@ export const nav = {
 
 export const ui = {
   downloadCv: bi("Unduh CV", "Download CV"),
+  downloadPortfolio: bi("Unduh Portofolio (PDF)", "Download Portfolio (PDF)"),
   viewPortfolio: bi("Lihat Portofolio", "View Portfolio"),
   contactMe: bi("Hubungi Saya", "Contact Me"),
   contactPrompt: bi("Mari berdiskusi.", "Let’s connect."),
