@@ -17,17 +17,17 @@ export const publicPagePaths = [
 type PublicPagePath = (typeof publicPagePaths)[number]
 
 const portfolioCard = {
-  url: "/images/social/portfolio.png",
+  url: "/images/social/portfolio-v2.png",
   alt: "Muhammad Hadid Wiransetyo, Frontend Engineer",
 }
 
 const projectCards = {
   "/portfolio/netmonk": {
-    url: "/images/social/netmonk.png",
+    url: "/images/social/netmonk-v2.png",
     alt: "Netmonk Analytics case study, illustrated with a telecom dashboard",
   },
   "/portfolio/hiblow-fleet": {
-    url: "/images/social/hiblow-fleet.png",
+    url: "/images/social/hiblow-fleet-v2.png",
     alt: "HiBlow Fleet case study, illustrated with a truck and fleet dashboard",
   },
 }

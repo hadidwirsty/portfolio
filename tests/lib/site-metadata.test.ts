@@ -35,6 +35,15 @@ test("createPageMetadata includes openGraph.siteName for social embed headers", 
   assert.equal(metadata.openGraph?.siteName, "Hadidwirsty")
   assert.equal(metadata.openGraph?.url, "/")
   assert.equal(metadata.alternates?.canonical, "/")
+  const images = Array.isArray(metadata.openGraph?.images)
+    ? metadata.openGraph.images
+    : []
+  const firstImage = images[0]
+  assert.ok(
+    firstImage && typeof firstImage === "object" && "url" in firstImage,
+    "home metadata must include an OpenGraph image object"
+  )
+  assert.equal(firstImage.url, "/images/social/portfolio-v2.png")
 })
 
 test("case study metadata sets article type, siteName, and SERP-optimal HiBlow Fleet title", () => {
@@ -47,6 +56,30 @@ test("case study metadata sets article type, siteName, and SERP-optimal HiBlow F
   const netmonkOg = netmonkMeta.openGraph
   assert.ok(netmonkOg && "type" in netmonkOg, "openGraph must include type")
   assert.equal(netmonkOg.type, "article")
+  const netmonkImages = Array.isArray(netmonkOg.images) ? netmonkOg.images : []
+  const netmonkFirstImage = netmonkImages[0]
+  assert.ok(
+    netmonkFirstImage &&
+      typeof netmonkFirstImage === "object" &&
+      "url" in netmonkFirstImage
+  )
+  assert.equal(netmonkFirstImage.url, "/images/social/netmonk-v2.png")
+
+  const hiblowMeta = createPageMetadata(
+    "/portfolio/hiblow-fleet",
+    "HiBlow Fleet: Fleet & Finance Case Study — Hadidwirsty",
+    bi("Deskripsi ID", "Short EN description")
+  )
+  const hiblowImages = Array.isArray(hiblowMeta.openGraph?.images)
+    ? hiblowMeta.openGraph.images
+    : []
+  const hiblowFirstImage = hiblowImages[0]
+  assert.ok(
+    hiblowFirstImage &&
+      typeof hiblowFirstImage === "object" &&
+      "url" in hiblowFirstImage
+  )
+  assert.equal(hiblowFirstImage.url, "/images/social/hiblow-fleet-v2.png")
 
   const hiblowSource = fs.readFileSync(
     path.join(ROOT_DIR, "app/portfolio/hiblow-fleet/page.tsx"),
@@ -95,9 +128,9 @@ test("home page OpenGraph description stays within 125 characters to avoid mobil
 
 test("social card images exist at 1200x630 PNG for home and case studies", () => {
   const cardPaths = [
-    "public/images/social/portfolio.png",
-    "public/images/social/netmonk.png",
-    "public/images/social/hiblow-fleet.png",
+    "public/images/social/portfolio-v2.png",
+    "public/images/social/netmonk-v2.png",
+    "public/images/social/hiblow-fleet-v2.png",
   ]
 
   for (const relPath of cardPaths) {
