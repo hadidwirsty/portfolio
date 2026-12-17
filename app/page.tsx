@@ -7,7 +7,7 @@ export const metadata = createPageMetadata(
   bi(`${profile.name} — ${profile.role.id}`, "Hadidwirsty"),
   bi(
     "Portofolio dan CV Muhammad Hadid Wiransetyo, Frontend Engineer di Semarang yang mengembangkan aplikasi web enterprise dengan TypeScript, React, dan Next.js.",
-    "Portfolio and résumé of Muhammad Hadid Wiransetyo, a Frontend Engineer in Semarang working with TypeScript, React, and Next.js."
+    "Portfolio & résumé of Muhammad Hadid Wiransetyo, Frontend Engineer in Semarang working with TypeScript, React, and Next.js."
   )
 )
 

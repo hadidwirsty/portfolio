@@ -1,5 +1,6 @@
 import { HiBlowFleetCaseStudy } from "@/components/portfolio/hiblow-fleet-case-study"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
+import { bi } from "@/lib/cv-data"
 import { publicSelectedWorks } from "@/lib/public-portfolio-data"
 import { createPageMetadata } from "@/lib/site-metadata"
 
@@ -7,7 +8,10 @@ const project = publicSelectedWorks.projectsByRef["hiblow-fleet"]
 
 export const metadata = createPageMetadata(
   "/portfolio/hiblow-fleet",
-  `${project.name} — Hadidwirsty`,
+  bi(
+    "Studi Kasus HiBlow Fleet: Manajemen Armada — Hadidwirsty",
+    "HiBlow Fleet: Fleet & Finance Case Study — Hadidwirsty"
+  ),
   project.shortDescription
 )
 

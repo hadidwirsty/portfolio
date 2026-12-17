@@ -46,6 +46,7 @@ export function createPageMetadata(
     description: description.id,
     alternates: { canonical: path },
     openGraph: {
+      siteName: "Hadidwirsty",
       title: typeof title === "string" ? title : title.en,
       description: description.en,
       type: isCaseStudy ? "article" : "website",
