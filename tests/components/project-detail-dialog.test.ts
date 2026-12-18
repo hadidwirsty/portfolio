@@ -27,8 +27,8 @@ test("first project has all required data for detail dialog", () => {
   assert.ok(project.tech.length > 0)
 })
 
-test("all 13 projects have complete company, period, and category data", () => {
-  assert.strictEqual(projects.length, 13, "must have exactly 13 projects")
+test("all 14 projects have complete company, period, and category data", () => {
+  assert.strictEqual(projects.length, 14, "must have exactly 14 projects")
   for (const project of projects) {
     assert.ok(project.id, "project must have id")
     assert.ok(project.name, `project ${project.id} must have name`)
@@ -178,4 +178,27 @@ test("Selected Works owns ProjectDetailDialog and passes selection & dialog open
     /isDialogOpen=\{dialogOpen && selectedProject\?\.ref === project\.ref\}/,
     "must pass isDialogOpen to FolderBentoCards for hover suppression preservation"
   )
+})
+
+test("Koridor exposes clickable case study and GitHub repository links in ProjectDetailDialog", () => {
+  const koridor = publicSelectedWorks.projectsByRef.koridor
+  assert.ok(koridor)
+  assert.deepEqual(
+    koridor.caseStudyLinks?.map((item) => item.href),
+    [
+      "https://koridor.vercel.app/studi-kasus/koridor-armada",
+      "https://koridor.vercel.app/studi-kasus/koridor-halte",
+    ]
+  )
+  assert.equal(koridor.repositoryLinks?.length, 5)
+  assert.ok(
+    koridor.repositoryLinks?.every((item) =>
+      item.href.startsWith("https://github.com/hadidwirsty/")
+    )
+  )
+
+  const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
+  assert.match(source, /project\.caseStudyLinks/)
+  assert.match(source, /project\.repositoryLinks/)
+  assert.match(source, /Case Studies & Repositories/)
 })

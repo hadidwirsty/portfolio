@@ -53,6 +53,7 @@ export const PROJECT_WORK_AFFILIATION: Record<
   "bulk-orders": "tumbuhin-digital",
 
   // Personal Projects (Proyek Pribadi)
+  koridor: "personal",
   "hiblow-fleet": "personal",
 }
 
@@ -70,6 +71,7 @@ export const FEATURED_PROJECT_IDS = [
 ] as const
 
 export const ADDITIONAL_PROJECT_IDS = [
+  "koridor",
   "monara",
   "cart",
   "caterine-cm",

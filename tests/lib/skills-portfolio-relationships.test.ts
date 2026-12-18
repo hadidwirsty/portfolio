@@ -46,8 +46,8 @@ const labelAliases: Record<string, readonly string[]> = {
 }
 
 test("public registry covers the approved explicit project evidence without orphan or duplicate references", () => {
-  assert.equal(projects.length, 13)
-  assert.equal(new Set(publicRefs).size, 13)
+  assert.equal(projects.length, 14)
+  assert.equal(new Set(publicRefs).size, 14)
   assert.deepEqual(
     new Set(Object.keys(PUBLIC_PROJECT_TECHNOLOGIES)),
     new Set(publicRefs)
@@ -71,7 +71,7 @@ test("public registry covers the approved explicit project evidence without orph
     assert.deepEqual(new Set(actual), expected, ref)
     relationships += actual.length
   }
-  assert.equal(relationships, 97)
+  assert.equal(relationships, 103)
 })
 
 test("selectors return the same relationships in either direction and handle unsupported inputs", () => {

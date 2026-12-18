@@ -11,13 +11,13 @@ export interface TimelineYearMarker {
 
 /**
  * The chronological project timeline starts with Netmonk Analytics in Jan 2023
- * and concludes with HiBlow Fleet in Oct 2026.
- * Total span: 46 months inclusive -> 45 discrete 1-month intervals.
+ * and concludes with Koridor in Dec 2026.
+ * Total span: 48 months inclusive -> 47 discrete 1-month intervals.
  */
 export const TIMELINE_START_MONTH = "2023-01" as const
-export const TIMELINE_END_MONTH = "2026-10" as const
-export const TOTAL_TIMELINE_MONTHS = 46 as const
-export const TOTAL_TIMELINE_INTERVALS = 45 as const
+export const TIMELINE_END_MONTH = "2026-12" as const
+export const TOTAL_TIMELINE_MONTHS = 48 as const
+export const TOTAL_TIMELINE_INTERVALS = 47 as const
 
 const BASE_YEAR = 2023
 const BASE_MONTH = 1

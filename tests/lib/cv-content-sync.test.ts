@@ -203,12 +203,12 @@ test("Initiatives, codebases, and projects follow exact authoritative mapping", 
     )
   }
 
-  // Total projects in cv-data is exactly 13
-  assert.strictEqual(projects.length, 13, "Total projects must be exactly 13")
+  // Total projects in cv-data is exactly 14
+  assert.strictEqual(projects.length, 14, "Total projects must be exactly 14")
   assert.strictEqual(
     projectTimelineItems.length,
-    13,
-    "Project timeline items must be exactly 13"
+    14,
+    "Project timeline items must be exactly 14"
   )
 })
 
@@ -558,26 +558,26 @@ test("Project timeline items reflect verified tech stacks (IMAPS Angular 18, CAR
 // 9. Portfolio Copywriting Polish & Precision Wording
 // ---------------------------------------------------------------------------
 
-test("Portfolio Hero avoids unverified 13-enterprise-applications claim and uses verified scope", () => {
+test("Portfolio Hero avoids unverified enterprise-applications claim and uses verified 14-project scope", () => {
   const descId = subpages.portfolio.description.id
   const descEn = subpages.portfolio.description.en
 
   assert.ok(
-    !descId.includes("13 aplikasi web enterprise"),
-    "subpages.portfolio.description.id must NOT claim all 13 are enterprise web applications"
+    !descId.includes("14 aplikasi web enterprise"),
+    "subpages.portfolio.description.id must NOT claim all 14 are enterprise web applications"
   )
   assert.ok(
-    !descEn.includes("13 enterprise web applications"),
-    "subpages.portfolio.description.en must NOT claim all 13 are enterprise web applications"
+    !descEn.includes("14 enterprise web applications"),
+    "subpages.portfolio.description.en must NOT claim all 14 are enterprise web applications"
   )
 
   assert.strictEqual(
     descId,
-    "Jelajahi 13 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya."
+    "Jelajahi 14 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya."
   )
   assert.strictEqual(
     descEn,
-    "Explore 13 web projects I worked on during my internship, in professional roles, and independently."
+    "Explore 14 web projects I worked on during my internship, in professional roles, and independently."
   )
 })
 

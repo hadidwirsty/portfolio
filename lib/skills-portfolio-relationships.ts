@@ -1,6 +1,7 @@
 // Curated from the technologies explicitly attributed in Portfolio project details.
 // Keys are public references. Learning and general workflow evidence stays out of this registry.
 export const PUBLIC_PROJECT_TECHNOLOGIES = {
+  koridor: ["typescript", "react", "nextjs", "base-ui", "shadcn", "tailwind"],
   "hiblow-fleet": [
     "typescript",
     "react",

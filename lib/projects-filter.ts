@@ -23,6 +23,7 @@ export const ENTERPRISE_PROJECT_IDS = new Set([
 ])
 
 export const FULLSTACK_PROJECT_IDS = new Set([
+  "koridor",
   "hiblow-fleet",
   "bulk-orders",
   "netmonk",

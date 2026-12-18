@@ -21,12 +21,12 @@ import { projects } from "../../lib/cv-professional-data.ts"
 // ---------------------------------------------------------------------------
 // 1. Data Integrity & Mapping Tests
 // ---------------------------------------------------------------------------
-test("Data Integrity: projectTimelineItems contains exactly 13 unique verified projects", () => {
-  assert.equal(projectTimelineItems.length, 13)
+test("Data Integrity: projectTimelineItems contains exactly 14 unique verified projects", () => {
+  assert.equal(projectTimelineItems.length, 14)
 
   const ids = projectTimelineItems.map((p) => p.id)
   const uniqueIds = new Set(ids)
-  assert.equal(uniqueIds.size, 13, "All 13 project IDs must be unique")
+  assert.equal(uniqueIds.size, 14, "All 14 project IDs must be unique")
 
   // Every project item must map to an existing project entry in cv-data
   for (const item of projectTimelineItems) {
@@ -128,7 +128,7 @@ test("Data Integrity: getProjectTimelineItemById returns item or undefined", () 
 // ---------------------------------------------------------------------------
 // 2. Chronological Sorting & Tie-Breaking Tests
 // ---------------------------------------------------------------------------
-test("Chronology: items are strictly sorted from oldest (2023-01) to newest (2026-09)", () => {
+test("Chronology: items are strictly sorted from oldest (2023-01) to newest (2026-12)", () => {
   const expectedOrder = [
     "netmonk", // 2023-01
     "imaps", // 2024-11
@@ -143,6 +143,7 @@ test("Chronology: items are strictly sorted from oldest (2023-01) to newest (202
     "pis-mars", // 2026-05 (tie 1)
     "bulk-orders", // 2026-05 (tie 2)
     "hiblow-fleet", // 2026-09
+    "koridor", // 2026-12
   ]
 
   const actualOrder = projectTimelineItems.map((p) => p.id)
@@ -224,14 +225,15 @@ test("Timeline Ruler: getMonthOffset calculates exact offset from timeline start
   assert.equal(getMonthOffset("2024-01"), 12)
   assert.equal(getMonthOffset("2025-01"), 24)
   assert.equal(getMonthOffset("2026-01"), 36)
-  assert.equal(getMonthOffset("2026-10"), 45) // 46th month, 45th interval
+  assert.equal(getMonthOffset("2026-10"), 45)
+  assert.equal(getMonthOffset("2026-12"), 47) // 48th month, 47th interval
 })
 
-test("Timeline Ruler: constants and interval division adhere to 46 months / 45 intervals", () => {
+test("Timeline Ruler: constants and interval division adhere to 48 months / 47 intervals", () => {
   assert.equal(TIMELINE_START_MONTH, "2023-01")
-  assert.equal(TIMELINE_END_MONTH, "2026-10")
-  assert.equal(TOTAL_TIMELINE_MONTHS, 46)
-  assert.equal(TOTAL_TIMELINE_INTERVALS, 45)
+  assert.equal(TIMELINE_END_MONTH, "2026-12")
+  assert.equal(TOTAL_TIMELINE_MONTHS, 48)
+  assert.equal(TOTAL_TIMELINE_INTERVALS, 47)
 })
 
 test("Timeline Ruler: getTimelineRulerPosition calculates exact percentage positions (0% to 100%)", () => {
@@ -239,25 +241,25 @@ test("Timeline Ruler: getTimelineRulerPosition calculates exact percentage posit
   const startPos = getTimelineRulerPosition("2023-01")
   assert.equal(startPos, 0)
 
-  // 2. Timeline end (2026-10) -> exactly 100%
-  const endPos = getTimelineRulerPosition("2026-10")
+  // 2. Timeline end (2026-12) -> exactly 100%
+  const endPos = getTimelineRulerPosition("2026-12")
   assert.equal(endPos, 100)
 
   // 3. Intermediate milestones
-  // 2024-01 -> month offset 12 -> 12 / 45 * 100 = 26.666...%
+  // 2024-01 -> month offset 12 -> 12 / 47 * 100 = 25.531...%
   const pos2024 = getTimelineRulerPosition("2024-01")
   assert.ok(pos2024 !== null)
-  assert.ok(Math.abs(pos2024 - (12 / 45) * 100) < 0.001)
+  assert.ok(Math.abs(pos2024 - (12 / 47) * 100) < 0.001)
 
-  // 2025-01 -> month offset 24 -> 24 / 45 * 100 = 53.333...%
+  // 2025-01 -> month offset 24 -> 24 / 47 * 100 = 51.063...%
   const pos2025 = getTimelineRulerPosition("2025-01")
   assert.ok(pos2025 !== null)
-  assert.ok(Math.abs(pos2025 - (24 / 45) * 100) < 0.001)
+  assert.ok(Math.abs(pos2025 - (24 / 47) * 100) < 0.001)
 
-  // 2026-01 -> month offset 36 -> 36 / 45 * 100 = 80.000%
+  // 2026-01 -> month offset 36 -> 36 / 47 * 100 = 76.595...%
   const pos2026 = getTimelineRulerPosition("2026-01")
   assert.ok(pos2026 !== null)
-  assert.ok(Math.abs(pos2026 - 80) < 0.001)
+  assert.ok(Math.abs(pos2026 - (36 / 47) * 100) < 0.001)
 
   // 4. Clamping for out-of-bounds dates
   assert.equal(
@@ -283,29 +285,31 @@ test("Timeline Ruler: TIMELINE_YEAR_MARKERS contains 2023, 2024, 2025, 2026 with
 
   // 2023 position: 0%
   assert.equal(TIMELINE_YEAR_MARKERS[0].position, 0)
-  // 2024 position: ~26.67%
+  // 2024 position: ~25.53%
   assert.ok(
-    Math.abs(TIMELINE_YEAR_MARKERS[1].position - (12 / 45) * 100) < 0.01
+    Math.abs(TIMELINE_YEAR_MARKERS[1].position - (12 / 47) * 100) < 0.01
   )
-  // 2025 position: ~53.33%
+  // 2025 position: ~51.06%
   assert.ok(
-    Math.abs(TIMELINE_YEAR_MARKERS[2].position - (24 / 45) * 100) < 0.01
+    Math.abs(TIMELINE_YEAR_MARKERS[2].position - (24 / 47) * 100) < 0.01
   )
-  // 2026 position: 80%
-  assert.ok(Math.abs(TIMELINE_YEAR_MARKERS[3].position - 80) < 0.01)
+  // 2026 position: ~76.60%
+  assert.ok(
+    Math.abs(TIMELINE_YEAR_MARKERS[3].position - (36 / 47) * 100) < 0.01
+  )
 })
 
 test("Timeline Ruler: getTimelineRulerSpan calculates start position and width", () => {
-  // Netmonk: 2023-01 to 2023-12 (offsets 0 to 11 -> span from 0% to 11/45 * 100)
+  // Netmonk: 2023-01 to 2023-12 (offsets 0 to 11 -> span from 0% to 11/47 * 100)
   const netmonkSpan = getTimelineRulerSpan("2023-01", "2023-12")
   assert.ok(netmonkSpan)
   assert.equal(netmonkSpan.left, 0)
-  assert.ok(Math.abs(netmonkSpan.width - (11 / 45) * 100) < 0.001)
+  assert.ok(Math.abs(netmonkSpan.width - (11 / 47) * 100) < 0.001)
 
   // Same start and end month: e.g. 2025-01 to 2025-01
   const pointSpan = getTimelineRulerSpan("2025-01", "2025-01")
   assert.ok(pointSpan)
-  assert.ok(Math.abs(pointSpan.left - (24 / 45) * 100) < 0.001)
+  assert.ok(Math.abs(pointSpan.left - (24 / 47) * 100) < 0.001)
   assert.equal(pointSpan.width, 0)
 
   // Invalid inputs return null

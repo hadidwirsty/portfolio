@@ -57,23 +57,25 @@ test("timeline-ruler synchronizes active scrubber position with project startMon
     "must calculate position from activeMonth via getTimelineRulerPosition"
   )
 
-  // Test mathematical positions of various project months
+  // Test mathematical positions of various project months (47 discrete intervals: 2023-01 to 2026-12)
   // Netmonk: 2023-01 -> 0%
   assert.equal(getTimelineRulerPosition("2023-01"), 0)
-  // IMAPS: 2024-11 -> 22/45 * 100 = 48.888%
+  // IMAPS: 2024-11 -> 22/47 * 100 = 46.808%
   const imapsPos = getTimelineRulerPosition("2024-11")
-  assert.ok(imapsPos !== null && Math.abs(imapsPos - (22 / 45) * 100) < 0.001)
-  // Info Tender: 2025-01 -> 24/45 * 100 = 53.333%
+  assert.ok(imapsPos !== null && Math.abs(imapsPos - (22 / 47) * 100) < 0.001)
+  // Info Tender: 2025-01 -> 24/47 * 100 = 51.063%
   const infoTenderPos = getTimelineRulerPosition("2025-01")
   assert.ok(
-    infoTenderPos !== null && Math.abs(infoTenderPos - (24 / 45) * 100) < 0.001
+    infoTenderPos !== null && Math.abs(infoTenderPos - (24 / 47) * 100) < 0.001
   )
-  // PIS MARS & Bulk Orders: 2026-05 -> 40/45 * 100 = 88.888%
+  // PIS MARS & Bulk Orders: 2026-05 -> 40/47 * 100 = 85.106%
   const tiePos1 = getTimelineRulerPosition("2026-05")
-  assert.ok(tiePos1 !== null && Math.abs(tiePos1 - (40 / 45) * 100) < 0.001)
-  // HiBlow Fleet: 2026-09 -> 44/45 * 100 = 97.777%
+  assert.ok(tiePos1 !== null && Math.abs(tiePos1 - (40 / 47) * 100) < 0.001)
+  // HiBlow Fleet: 2026-09 -> 44/47 * 100 = 93.617%
   const hiblowPos = getTimelineRulerPosition("2026-09")
-  assert.ok(hiblowPos !== null && Math.abs(hiblowPos - (44 / 45) * 100) < 0.001)
+  assert.ok(hiblowPos !== null && Math.abs(hiblowPos - (44 / 47) * 100) < 0.001)
+  // Koridor: 2026-12 -> 47/47 * 100 = 100%
+  assert.equal(getTimelineRulerPosition("2026-12"), 100)
 })
 
 test("timeline-ruler supports year selection clicks to jump between project eras", () => {

@@ -9,14 +9,14 @@ import {
   sortProjectsNewestFirst,
 } from "../../lib/portfolio-experience-filter.ts"
 
-test("Work Experience Affiliation maps all 13 projects uniquely", () => {
-  assert.strictEqual(projects.length, 13, "must have exactly 13 projects")
+test("Work Experience Affiliation maps all 14 projects uniquely", () => {
+  assert.strictEqual(projects.length, 14, "must have exactly 14 projects")
 
   const mappedIds = Object.keys(PROJECT_WORK_AFFILIATION)
   assert.strictEqual(
     mappedIds.length,
-    13,
-    "affiliation mapping must contain exactly 13 projects"
+    14,
+    "affiliation mapping must contain exactly 14 projects"
   )
 
   for (const project of projects) {
@@ -41,7 +41,7 @@ test("Project counts match required distribution across work experiences", () =>
   const counts = getExperienceCategoryCounts()
 
   assert.strictEqual(counts.featured, 6, "Featured must have 6 projects")
-  assert.strictEqual(counts.all, 13, "All must have 13 projects")
+  assert.strictEqual(counts.all, 14, "All must have 14 projects")
   assert.strictEqual(
     counts["telkom-indonesia"],
     1,
@@ -59,8 +59,8 @@ test("Project counts match required distribution across work experiences", () =>
   )
   assert.strictEqual(
     counts.personal,
-    1,
-    "Personal must have exactly 1 project (HiBlow Fleet)"
+    2,
+    "Personal must have exactly 2 projects (Koridor and HiBlow Fleet)"
   )
 })
 
@@ -84,12 +84,13 @@ test("Featured filter returns exact 6 curated projects in predefined order", () 
   )
 })
 
-test("All filter keeps Featured in the first six positions and adds the remaining seven newest first", () => {
+test("All filter keeps Featured in the first six positions and adds the remaining eight newest first", () => {
   const featuredIds = getFilteredProjects("featured").map(({ id }) => id)
   const allIds = getFilteredProjects("all").map(({ id }) => id)
 
   assert.deepEqual(allIds, [
     ...featuredIds,
+    "koridor",
     "bulk-orders",
     "pis-mars",
     "cis",
@@ -137,7 +138,7 @@ test("Telkomsigma filter returns all 10 Telkomsigma projects sorted newest first
   )
 })
 
-test("Single project filters (Telkom Indonesia, Tumbuhin Digital, Personal) return correct single items", () => {
+test("Affiliation filters (Telkom Indonesia, Tumbuhin Digital, Personal) return expected items newest first", () => {
   const telkom = getFilteredProjects("telkom-indonesia")
   assert.strictEqual(telkom.length, 1)
   assert.strictEqual(telkom[0].id, "netmonk")
@@ -147,8 +148,11 @@ test("Single project filters (Telkom Indonesia, Tumbuhin Digital, Personal) retu
   assert.strictEqual(tumbuhin[0].id, "bulk-orders")
 
   const personal = getFilteredProjects("personal")
-  assert.strictEqual(personal.length, 1)
-  assert.strictEqual(personal[0].id, "hiblow-fleet")
+  assert.strictEqual(personal.length, 2)
+  assert.deepStrictEqual(
+    personal.map((p) => p.id),
+    ["koridor", "hiblow-fleet"]
+  )
 })
 
 test("Filter definitions keep the display order and valid bilingual labels", () => {

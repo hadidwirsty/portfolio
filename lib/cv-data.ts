@@ -231,8 +231,8 @@ export const subpages = {
   portfolio: {
     title: bi("Portofolio", "Portfolio"),
     description: bi(
-      "Jelajahi 13 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya.",
-      "Explore 13 web projects I worked on during my internship, in professional roles, and independently."
+      "Jelajahi 14 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya.",
+      "Explore 14 web projects I worked on during my internship, in professional roles, and independently."
     ),
   },
   stack: {

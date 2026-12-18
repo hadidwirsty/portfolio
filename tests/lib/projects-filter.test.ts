@@ -11,6 +11,7 @@ import {
 test("getProjectCategory correctly classifies projects", () => {
   assert.strictEqual(getProjectCategory("imaps"), "enterprise")
   assert.strictEqual(getProjectCategory("wbs"), "enterprise")
+  assert.strictEqual(getProjectCategory("koridor"), "fullstack")
   assert.strictEqual(getProjectCategory("hiblow-fleet"), "fullstack")
   assert.strictEqual(getProjectCategory("netmonk"), "fullstack")
 })
@@ -20,14 +21,14 @@ test("filterProjects returns accurate counts per category", () => {
   const enterprise = filterProjects(projects, "enterprise")
   const fullstack = filterProjects(projects, "fullstack")
 
-  assert.strictEqual(all.length, 13)
+  assert.strictEqual(all.length, 14)
   assert.strictEqual(enterprise.length, 10)
-  assert.strictEqual(fullstack.length, 3)
+  assert.strictEqual(fullstack.length, 4)
 })
 
 test("getProjectCounts matches total and category breakdown", () => {
   const counts = getProjectCounts(projects)
-  assert.deepStrictEqual(counts, { all: 13, enterprise: 10, fullstack: 3 })
+  assert.deepStrictEqual(counts, { all: 14, enterprise: 10, fullstack: 4 })
 })
 
 test("projectCategories contains valid bilingual definitions", () => {

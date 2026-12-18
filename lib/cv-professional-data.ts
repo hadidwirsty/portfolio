@@ -156,6 +156,12 @@ function technicalDetail(
   return { title, description: bi(id, en) }
 }
 
+export type ProjectExternalLink = {
+  label: Bi
+  href: string
+  note?: Bi
+}
+
 export type ProjectEntry = {
   id: string
   publicRef?: string
@@ -169,10 +175,161 @@ export type ProjectEntry = {
   roleLabel?: Bi
   highlights?: { value: string; label: Bi }[]
   technicalDetails?: ProjectTechnicalDetail[]
+  caseStudyLinks?: ProjectExternalLink[]
+  repositoryLinks?: ProjectExternalLink[]
   link?: string
 }
 
 export const projects: ProjectEntry[] = [
+  {
+    id: "koridor",
+    name: "Koridor",
+    period: bi("Des 2026 – Sekarang", "Dec 2026 – Present"),
+    company: bi("Proyek Pribadi", "Personal Project"),
+    shortDescription: bi(
+      "Portal studi kasus rekayasa fullstack untuk sistem transportasi publik berbasis data simulasi: Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte).",
+      "Full-stack engineering case study portal for public transit systems built on simulated data: Koridor Armada (Bus Fleet Dashboard) and Koridor Halte (Station Access Guide)."
+    ),
+    description: bi(
+      "Portal studi kasus interaktif untuk sistem transportasi publik berbasis data simulasi yang memaparkan arsitektur Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte), lengkap dengan papan simulasi timeline GPS, observasi halte, dan diorama 3D interaktif.",
+      "Interactive case study portal for public transit systems built on simulated data, presenting the architecture of Koridor Armada (Bus Fleet Dashboard) and Koridor Halte (Station Access Guide) with a GPS timeline and station observation simulation board plus an interactive 3D diorama."
+    ),
+    role: bi(
+      "Saya membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D (<model-viewer>), serta optimasi SEO teknis dan performa produksi. Saya juga merancang arsitektur dan repositori studi kasus fullstack Koridor Armada dan Koridor Halte (dalam pengembangan).",
+      "I built the interactive Koridor case study portal featuring a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and production technical SEO and performance optimization. I also designed the architecture and repositories for the Koridor Armada and Koridor Halte full-stack case studies (in development)."
+    ),
+    roleLabel: bi("Pengembang Full-Stack", "Full-Stack Developer"),
+    highlights: [
+      {
+        value: "100",
+        label: bi(
+          "Lighthouse Desktop (100/100/100/100)",
+          "Desktop Lighthouse (100/100/100/100)"
+        ),
+      },
+      {
+        value: "97",
+        label: bi(
+          "Lighthouse Mobile (97/100/100/100)",
+          "Mobile Lighthouse (97/100/100/100)"
+        ),
+      },
+      {
+        value: "50 m",
+        label: bi(
+          "radius geofence Koridor Armada",
+          "Koridor Armada geofence radius"
+        ),
+      },
+    ],
+    technicalDetails: [
+      technicalDetail(
+        bi(
+          "Portal interaktif & aksesibilitas",
+          "Interactive portal & accessibility"
+        ),
+        "Membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D interaktif (<model-viewer>), serta navigasi responsif dengan dukungan tema terang/gelap dan prefers-reduced-motion.",
+        "Built the interactive Koridor case study portal with a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and responsive navigation supporting light/dark themes and prefers-reduced-motion."
+      ),
+      technicalDetail(
+        bi(
+          "Arsitektur Koridor Armada (simulasi)",
+          "Koridor Armada architecture (simulated)"
+        ),
+        "Memaparkan aliran data simulator GPS ke Mosquitto MQTT (QoS 1) lalu backend Go (Gin) dan PostgreSQL, serta pengiriman event geofence radius 50 meter ke RabbitMQ dengan filter riwayat GPS terpisah dari posisi terakhir.",
+        "Documents the simulated GPS data flow to Eclipse Mosquitto MQTT (QoS 1), processed by a Go (Gin) and PostgreSQL backend, publishing 50-meter geofence events to RabbitMQ with GPS history filtering separated from the latest position."
+      ),
+      technicalDetail(
+        bi(
+          "Arsitektur Koridor Halte (simulasi)",
+          "Koridor Halte architecture (simulated)"
+        ),
+        "Memaparkan pelacakan aksesibilitas jalur tanpa tangga dan lift per pintu masuk yang mengurutkan observasi terbit berdasarkan waktu pengamatan (diamati_pada DESC) agar laporan lama tidak menimpa kondisi terbaru, dengan kontras dan status ramah screen reader (WCAG 2.2).",
+        "Documents step-free path and elevator accessibility tracking per entrance, ordering published observations by observation timestamp (diamati_pada DESC) so older reports do not overwrite newer conditions, with screen-reader-friendly contrast and status (WCAG 2.2)."
+      ),
+      technicalDetail(
+        bi(
+          "SEO teknis, performa & repositori",
+          "Technical SEO, performance & repositories"
+        ),
+        "Menerapkan SEO teknis (sitemap.xml, robots.txt, canonical, JSON-LD, Open Graph 1200x630) dengan skor Google Lighthouse produksi Desktop 100/100/100/100 serta Mobile 97/100/100/100. Repositori portal: github.com/hadidwirsty/portofolio-transportasi-frontend; studi kasus dalam pengembangan: dashboard-armada-bus-frontend, dashboard-armada-bus-backend, panduan-akses-halte-frontend, dan panduan-akses-halte-backend.",
+        "Implemented technical SEO (sitemap.xml, robots.txt, canonical, JSON-LD, 1200x630 Open Graph) achieving production Google Lighthouse scores of Desktop 100/100/100/100 and Mobile 97/100/100/100. Portal repository: github.com/hadidwirsty/portofolio-transportasi-frontend; case study repositories in development: dashboard-armada-bus-frontend, dashboard-armada-bus-backend, panduan-akses-halte-frontend, and panduan-akses-halte-backend."
+      ),
+    ],
+    tech: [
+      "Next.js 16 (App Router)",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "shadcn/ui (@base-ui/react)",
+      "Framer Motion",
+      "@google/model-viewer",
+      "Go",
+      "Gin",
+      "PostgreSQL",
+      "MQTT (Eclipse Mosquitto)",
+      "RabbitMQ",
+      "Docker Compose",
+    ],
+    caseStudyLinks: [
+      {
+        label: bi(
+          "Studi Kasus: Koridor Armada (Dashboard Armada Bus)",
+          "Case Study: Koridor Armada (Bus Fleet Dashboard)"
+        ),
+        href: "https://koridor.vercel.app/studi-kasus/koridor-armada",
+      },
+      {
+        label: bi(
+          "Studi Kasus: Koridor Halte (Panduan Akses Halte)",
+          "Case Study: Koridor Halte (Station Access Guide)"
+        ),
+        href: "https://koridor.vercel.app/studi-kasus/koridor-halte",
+      },
+    ],
+    repositoryLinks: [
+      {
+        label: bi(
+          "Portal Utama (portofolio-transportasi-frontend)",
+          "Main Portal (portofolio-transportasi-frontend)"
+        ),
+        href: "https://github.com/hadidwirsty/portofolio-transportasi-frontend",
+      },
+      {
+        label: bi(
+          "Koridor Armada Frontend (dashboard-armada-bus-frontend)",
+          "Koridor Armada Frontend (dashboard-armada-bus-frontend)"
+        ),
+        href: "https://github.com/hadidwirsty/dashboard-armada-bus-frontend",
+        note: bi("Dalam pengembangan", "In development"),
+      },
+      {
+        label: bi(
+          "Koridor Armada Backend (dashboard-armada-bus-backend)",
+          "Koridor Armada Backend (dashboard-armada-bus-backend)"
+        ),
+        href: "https://github.com/hadidwirsty/dashboard-armada-bus-backend",
+        note: bi("Dalam pengembangan", "In development"),
+      },
+      {
+        label: bi(
+          "Koridor Halte Frontend (panduan-akses-halte-frontend)",
+          "Koridor Halte Frontend (panduan-akses-halte-frontend)"
+        ),
+        href: "https://github.com/hadidwirsty/panduan-akses-halte-frontend",
+        note: bi("Dalam pengembangan", "In development"),
+      },
+      {
+        label: bi(
+          "Koridor Halte Backend (panduan-akses-halte-backend)",
+          "Koridor Halte Backend (panduan-akses-halte-backend)"
+        ),
+        href: "https://github.com/hadidwirsty/panduan-akses-halte-backend",
+        note: bi("Dalam pengembangan", "In development"),
+      },
+    ],
+    link: "https://koridor.vercel.app",
+  },
   {
     id: "hiblow-fleet",
     name: "HiBlow Fleet",

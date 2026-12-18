@@ -245,6 +245,89 @@ export function ProjectDetailDialog({
                 ))}
               </div>
             </section>
+
+            {((project.caseStudyLinks && project.caseStudyLinks.length > 0) ||
+              (project.repositoryLinks &&
+                project.repositoryLinks.length > 0)) && (
+              <section className="space-y-4">
+                <h3 className="text-base font-semibold">
+                  {lang === "id"
+                    ? "Studi Kasus & Repositori"
+                    : "Case Studies & Repositories"}
+                </h3>
+
+                {project.caseStudyLinks &&
+                  project.caseStudyLinks.length > 0 && (
+                    <div className="space-y-2">
+                      <h4 className="font-mono text-xs tracking-wide text-zinc-300 uppercase">
+                        {lang === "id"
+                          ? "Halaman Studi Kasus"
+                          : "Case Study Pages"}
+                      </h4>
+                      <ul className="space-y-2">
+                        {project.caseStudyLinks.map(({ label, href }) => (
+                          <li key={href}>
+                            <a
+                              href={href}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                            >
+                              <span className="min-w-0 wrap-break-word">
+                                {label[lang]}
+                              </span>
+                              <ExternalLink
+                                aria-hidden="true"
+                                className="size-4 shrink-0 text-zinc-300"
+                              />
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                {project.repositoryLinks &&
+                  project.repositoryLinks.length > 0 && (
+                    <div className="space-y-2">
+                      <h4 className="font-mono text-xs tracking-wide text-zinc-300 uppercase">
+                        {lang === "id"
+                          ? "Repositori GitHub"
+                          : "GitHub Repositories"}
+                      </h4>
+                      <ul className="space-y-2">
+                        {project.repositoryLinks.map(
+                          ({ label, href, note }) => (
+                            <li key={href}>
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-sm text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                              >
+                                <span className="min-w-0 wrap-break-word">
+                                  <span className="font-medium text-white">
+                                    {label[lang]}
+                                  </span>
+                                  {note && (
+                                    <span className="ml-2 inline-block font-mono text-xs text-zinc-300">
+                                      ({note[lang]})
+                                    </span>
+                                  )}
+                                </span>
+                                <ExternalLink
+                                  aria-hidden="true"
+                                  className="size-4 shrink-0 text-zinc-300"
+                                />
+                              </a>
+                            </li>
+                          )
+                        )}
+                      </ul>
+                    </div>
+                  )}
+              </section>
+            )}
           </div>
         </div>
 

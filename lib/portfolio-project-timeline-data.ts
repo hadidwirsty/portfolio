@@ -245,10 +245,27 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
     ],
     coverImage: "/images/portfolio/13-hiblow-fleet.png",
   },
+  {
+    projectEntryId: "koridor",
+    startMonth: "2026-12",
+    endMonth: "2026-12",
+    startYear: 2026,
+    endYear: 2026,
+    yearBadge: "'26",
+    techStack: [
+      "Next.js 16",
+      "React 19",
+      "TypeScript",
+      "Tailwind CSS v4",
+      "Go",
+      "PostgreSQL",
+    ],
+    coverImage: "/images/portfolio/14-koridor.png",
+  },
 ] as const
 
 /**
- * Builds the strictly sorted list of 13 chronological project timeline items
+ * Builds the strictly sorted list of 14 chronological project timeline items
  * mapped directly to the single source of truth in `lib/cv-professional-data.ts`.
  */
 function buildProjectTimelineItems(): ProjectTimelineItem[] {
@@ -286,7 +303,7 @@ function buildProjectTimelineItems(): ProjectTimelineItem[] {
 }
 
 /**
- * Exactly 13 chronological project timeline items, sorted from oldest to newest.
+ * Exactly 14 chronological project timeline items, sorted from oldest to newest.
  */
 export const projectTimelineItems: readonly ProjectTimelineItem[] =
   buildProjectTimelineItems()
