@@ -261,6 +261,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
       "PostgreSQL",
     ],
     coverImage: "/images/portfolio/14-koridor.png",
+    imagePosition: "72% center",
   },
 ] as const
 

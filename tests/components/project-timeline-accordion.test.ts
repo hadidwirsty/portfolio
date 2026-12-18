@@ -160,6 +160,21 @@ test("project-timeline-accordion supports controlled track shifting to prevent c
   )
 })
 
+test("project-timeline-accordion formats counter totals dynamically from items.length", () => {
+  const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
+
+  assert.doesNotMatch(
+    source,
+    /\/\s*13\b/,
+    "timeline counter divider must not hardcode / 13"
+  )
+  assert.match(
+    source,
+    /String\(projectTimelineItems\.length\)\.padStart\(2,\s*["']0["']\)/,
+    "timeline counter divider must format projectTimelineItems.length dynamically"
+  )
+})
+
 test("project-timeline-accordion respects prefers-reduced-motion", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 

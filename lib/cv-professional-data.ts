@@ -187,8 +187,8 @@ export const projects: ProjectEntry[] = [
     period: bi("Des 2026 – Sekarang", "Dec 2026 – Present"),
     company: bi("Proyek Pribadi", "Personal Project"),
     shortDescription: bi(
-      "Portal studi kasus rekayasa fullstack untuk sistem transportasi publik berbasis data simulasi: Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte).",
-      "Full-stack engineering case study portal for public transit systems built on simulated data: Koridor Armada (Bus Fleet Dashboard) and Koridor Halte (Station Access Guide)."
+      "Portal studi kasus rekayasa full-stack untuk Koridor Armada dan Koridor Halte.",
+      "Full-stack case study portal for Koridor Armada and Koridor Halte."
     ),
     description: bi(
       "Portal studi kasus interaktif untuk sistem transportasi publik berbasis data simulasi yang memaparkan arsitektur Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte), lengkap dengan papan simulasi timeline GPS, observasi halte, dan diorama 3D interaktif.",
@@ -198,7 +198,7 @@ export const projects: ProjectEntry[] = [
       "Saya membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D (<model-viewer>), serta optimasi SEO teknis dan performa produksi. Saya juga merancang arsitektur dan repositori studi kasus fullstack Koridor Armada dan Koridor Halte (dalam pengembangan).",
       "I built the interactive Koridor case study portal featuring a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and production technical SEO and performance optimization. I also designed the architecture and repositories for the Koridor Armada and Koridor Halte full-stack case studies (in development)."
     ),
-    roleLabel: bi("Pengembang Full-Stack", "Full-Stack Developer"),
+    roleLabel: bi("Full-Stack Developer", "Full-Stack Developer"),
     highlights: [
       {
         value: "100",
@@ -262,7 +262,7 @@ export const projects: ProjectEntry[] = [
       "TypeScript",
       "Tailwind CSS v4",
       "shadcn/ui (@base-ui/react)",
-      "Framer Motion",
+      "Motion (motion/react)",
       "@google/model-viewer",
       "Go",
       "Gin",
@@ -350,7 +350,7 @@ export const projects: ProjectEntry[] = [
       "Saya merancang dan membangun aplikasi full-stack ini untuk bisnis keluarga, dari logika keuangan dan basis data hingga dasbor operasional.",
       "I designed and built this full-stack app for my family’s business, from the financial logic and database to the operations dashboards."
     ),
-    roleLabel: bi("Pengembang Full-Stack", "Full-Stack Developer"),
+    roleLabel: bi("Full-Stack Developer", "Full-Stack Developer"),
     highlights: [
       {
         value: "296",

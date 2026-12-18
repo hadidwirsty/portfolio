@@ -108,7 +108,7 @@ export function ProjectTimelineAccordion({
   const totalGapsWidth = inactiveCount * cardGap
   const netCardSpace = Math.max(0, availableWidth - totalGapsWidth)
 
-  // Di desktop, seluruh 13 kartu membentang mengisi 100% dari availableWidth (0 space kosong)
+  // Di desktop, seluruh kartu membentang mengisi 100% dari availableWidth (0 space kosong)
   const desktopActiveWidth = Math.max(
     420,
     Math.min(
@@ -373,7 +373,8 @@ export function ProjectTimelineAccordion({
           {/* Navigation Controls & Counter */}
           <div className="flex items-center gap-3 self-end sm:self-auto">
             <span className="font-mono text-xs font-semibold text-muted-foreground">
-              {String(activeIndex + 1).padStart(2, "0")} / 13
+              {String(activeIndex + 1).padStart(2, "0")} /{" "}
+              {String(projectTimelineItems.length).padStart(2, "0")}
             </span>
             <div className="flex items-center gap-1.5">
               <Button
@@ -584,7 +585,11 @@ export function ProjectTimelineAccordion({
                         {/* Top Row: Clean Index Counter without category badge */}
                         <div className="flex items-center justify-end">
                           <span className="font-mono text-xs font-semibold text-white/60">
-                            {String(idx + 1).padStart(2, "0")} / 13
+                            {String(idx + 1).padStart(2, "0")} /{" "}
+                            {String(projectTimelineItems.length).padStart(
+                              2,
+                              "0"
+                            )}
                           </span>
                         </div>
 
