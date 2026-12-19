@@ -73,8 +73,8 @@ export const profile = {
       description: bi("Telkomsigma", "Telkomsigma"),
     },
     {
-      value: "3,74",
-      subvalue: "/ 4,00",
+      value: bi("3,74", "3.74"),
+      subvalue: bi("/ 4,00", "/ 4.00"),
       label: bi("IPK Ilmu Komputer UGM", "UGM Computer Science GPA"),
       description: bi(
         "Sarjana Ilmu Komputer (S.Kom.)",

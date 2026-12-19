@@ -548,7 +548,7 @@ export const projects: ProjectEntry[] = [
     name: "Whistleblowing System (WBS)",
     period: bi("Des 2025 – Agu 2026", "Dec 2025 – Aug 2026"),
     company: bi(
-      "PT Sigma Cipta Caraka (Tim Pengelola WBS Telkomsigma)",
+      "PT Sigma Cipta Caraka (Tim Pengelola WBS)",
       "PT Sigma Cipta Caraka (WBS Management Team)"
     ),
     shortDescription: bi(

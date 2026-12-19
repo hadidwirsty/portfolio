@@ -632,3 +632,10 @@ test("The Portfolio timeline and gallery use clear bilingual titles and descript
     "portfolio-card-folder must use polished EN description"
   )
 })
+
+test("profile GPA metric uses bilingual decimal formatting", () => {
+  const gpaMetric = profile.metrics[2]
+  assert.ok(gpaMetric, "GPA metric entry must exist")
+  assert.deepStrictEqual(gpaMetric.value, { id: "3,74", en: "3.74" })
+  assert.deepStrictEqual(gpaMetric.subvalue, { id: "/ 4,00", en: "/ 4.00" })
+})
