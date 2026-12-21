@@ -30,13 +30,13 @@ export const experience: ExperienceEntry[] = [
       "I contributed to 10 enterprise web application initiatives. My work covered frontend architecture, approval workflows, operational dashboards, and security improvements for existing applications."
     ),
     summary: bi(
-      "Untuk IMAPS, saya mengembangkan antarmuka inventaris dan persetujuan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan. Saya memakai Next.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi antarmuka modular, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
-      "On IMAPS, I built fixed-asset inventory and approval interfaces used across all BPJS Kesehatan branch offices. I used Next.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams. In cross-functional Agile/Scrum teams, I translated business requirements into modular interfaces, integrated APIs, and hardened client-side security."
+      "Untuk IMAPS, saya mengembangkan antarmuka inventaris dan persetujuan aset tetap bagi kantor cabang BPJS Kesehatan di berbagai wilayah. Saya memakai Next.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi antarmuka modular, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
+      "On IMAPS, I built fixed-asset inventory and approval interfaces for BPJS Kesehatan branch offices across regions. I used Next.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams. In cross-functional Agile/Scrum teams, I translated business requirements into modular interfaces, integrated APIs, and hardened client-side security."
     ),
     points: [
       bi(
-        "IMAPS BPJS Kesehatan: Mengembangkan antarmuka inventaris dan persetujuan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan dengan Angular 18, TypeScript, NG-ZORRO, dan RxJS. Mengerjakan detail aset, filter satuan kerja, usulan penghapusan, serta layar manajemen pengguna dan peran. Mengintegrasikan REST API untuk alur pengajuan dan persetujuan serta mengonfigurasi header anti-clickjacking.",
-        "IMAPS BPJS Kesehatan: Built fixed-asset inventory and approval interfaces used across all BPJS Kesehatan branch offices with Angular 18, TypeScript, NG-ZORRO, and RxJS. Built asset details, organization-unit filters, disposal proposal screens, and user and role management screens. Integrated REST APIs for submissions and approvals and configured anti-clickjacking headers."
+        "IMAPS BPJS Kesehatan: Mengembangkan antarmuka inventaris dan persetujuan aset tetap bagi kantor cabang BPJS Kesehatan di berbagai wilayah dengan Angular 18, TypeScript, NG-ZORRO, dan RxJS. Mengerjakan detail aset, filter satuan kerja, usulan penghapusan, serta layar manajemen pengguna dan peran. Mengintegrasikan REST API untuk alur pengajuan dan persetujuan serta mengonfigurasi header anti-clickjacking.",
+        "IMAPS BPJS Kesehatan: Built fixed-asset inventory and approval interfaces for BPJS Kesehatan branch offices across regions with Angular 18, TypeScript, NG-ZORRO, and RxJS. Built asset details, organization-unit filters, disposal proposal screens, and user and role management screens. Integrated REST APIs for submissions and approvals and configured anti-clickjacking headers."
       ),
       bi(
         "CART (Continuous Automated Red Teaming): Memelihara antarmuka CART dengan Nuxt 3, Vue.js, TypeScript, dan Pinia. Menyempurnakan konfigurasi paket, pengelolaan domain klien, serta dialog tambah, detail, edit, dan hapus template pemindaian. Mengintegrasikan formulir dengan REST API dan validasi skema Vee-Validate serta Yup.",
@@ -187,18 +187,18 @@ export const projects: ProjectEntry[] = [
     period: bi("Des 2026 – Sekarang", "Dec 2026 – Present"),
     company: bi("Proyek Pribadi", "Personal Project"),
     shortDescription: bi(
-      "Portal studi kasus rekayasa full-stack untuk Koridor Armada dan Koridor Halte.",
-      "Full-stack case study portal for Koridor Armada and Koridor Halte."
+      "Portal studi kasus transportasi publik (frontend aktif, backend dalam pengembangan awal).",
+      "Public transit case study portal (frontend live, backend in early development)."
     ),
     description: bi(
       "Portal studi kasus interaktif untuk sistem transportasi publik berbasis data simulasi yang memaparkan arsitektur Koridor Armada (Dashboard Armada Bus) dan Koridor Halte (Panduan Akses Halte), lengkap dengan papan simulasi timeline GPS, observasi halte, dan diorama 3D interaktif.",
       "Interactive case study portal for public transit systems built on simulated data, presenting the architecture of Koridor Armada (Bus Fleet Dashboard) and Koridor Halte (Station Access Guide) with a GPS timeline and station observation simulation board plus an interactive 3D diorama."
     ),
     role: bi(
-      "Saya membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D (<model-viewer>), serta optimasi SEO teknis dan performa produksi. Saya juga merancang arsitektur dan repositori studi kasus fullstack Koridor Armada dan Koridor Halte (dalam pengembangan).",
-      "I built the interactive Koridor case study portal featuring a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and production technical SEO and performance optimization. I also designed the architecture and repositories for the Koridor Armada and Koridor Halte full-stack case studies (in development)."
+      "Saya membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D (<model-viewer>), serta optimasi SEO teknis dan performa produksi. Saya juga menyiapkan rancangan dan repositori studi kasus Koridor Armada dan Koridor Halte (dalam pengembangan).",
+      "I built the interactive Koridor case study portal featuring a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and production technical SEO and performance optimization. I also prepared the design and repositories for the Koridor Armada and Koridor Halte case studies (in development)."
     ),
-    roleLabel: bi("Full-Stack Developer", "Full-Stack Developer"),
+    roleLabel: bi("Frontend & Perancang Sistem", "Frontend & Systems Designer"),
     highlights: [
       {
         value: "100",
@@ -215,37 +215,28 @@ export const projects: ProjectEntry[] = [
         ),
       },
       {
-        value: "50 m",
+        value: "1 / 5",
         label: bi(
-          "radius geofence Koridor Armada",
-          "Koridor Armada geofence radius"
+          "Repositori studi kasus (1 aktif · 4 dalam pengembangan)",
+          "Case study repositories (1 live · 4 in development)"
         ),
       },
     ],
     technicalDetails: [
       technicalDetail(
-        bi(
-          "Portal interaktif & aksesibilitas",
-          "Interactive portal & accessibility"
-        ),
+        bi("Portal interaktif", "Interactive portal"),
         "Membangun portal studi kasus interaktif Koridor dengan papan simulasi timeline GPS dan observasi halte, diorama 3D interaktif (<model-viewer>), serta navigasi responsif dengan dukungan tema terang/gelap dan prefers-reduced-motion.",
         "Built the interactive Koridor case study portal with a GPS timeline and station observation simulation board, an interactive 3D diorama (<model-viewer>), and responsive navigation supporting light/dark themes and prefers-reduced-motion."
       ),
       technicalDetail(
-        bi(
-          "Arsitektur Koridor Armada (simulasi)",
-          "Koridor Armada architecture (simulated)"
-        ),
-        "Memaparkan aliran data simulator GPS ke Mosquitto MQTT (QoS 1) lalu backend Go (Gin) dan PostgreSQL, serta pengiriman event geofence radius 50 meter ke RabbitMQ dengan filter riwayat GPS terpisah dari posisi terakhir.",
-        "Documents the simulated GPS data flow to Eclipse Mosquitto MQTT (QoS 1), processed by a Go (Gin) and PostgreSQL backend, publishing 50-meter geofence events to RabbitMQ with GPS history filtering separated from the latest position."
+        bi("Koridor Armada (rancangan)", "Koridor Armada (design)"),
+        "Rancangan (berawal dari latihan backend): backend Go dan PostgreSQL untuk pelacakan posisi dan riwayat perjalanan bus. Implementasi tahap awal: endpoint kesehatan layanan dan validasi data lokasi.",
+        "Design (started from a backend exercise): Go and PostgreSQL backend for bus position tracking and trip history. Early implementation: service health endpoint and location data validation."
       ),
       technicalDetail(
-        bi(
-          "Arsitektur Koridor Halte (simulasi)",
-          "Koridor Halte architecture (simulated)"
-        ),
-        "Memaparkan pelacakan aksesibilitas jalur tanpa tangga dan lift per pintu masuk yang mengurutkan observasi terbit berdasarkan waktu pengamatan (diamati_pada DESC) agar laporan lama tidak menimpa kondisi terbaru, dengan kontras dan status ramah screen reader (WCAG 2.2).",
-        "Documents step-free path and elevator accessibility tracking per entrance, ordering published observations by observation timestamp (diamati_pada DESC) so older reports do not overwrite newer conditions, with screen-reader-friendly contrast and status (WCAG 2.2)."
+        bi("Koridor Halte (rancangan)", "Koridor Halte (design)"),
+        "Rancangan: panduan aksesibilitas jalur tanpa tangga dan lift per pintu masuk; observasi terbit diurutkan menurut waktu pengamatan. Implementasi belum dimulai; target WCAG 2.2, pengujian direncanakan.",
+        "Design: step-free path and elevator accessibility guide per entrance; published observations ordered by observation time. Implementation has not started; WCAG 2.2 target, testing planned."
       ),
       technicalDetail(
         bi(
@@ -764,8 +755,8 @@ export const projects: ProjectEntry[] = [
       "A fixed asset management app for BPJS Kesehatan."
     ),
     description: bi(
-      "Integrated Management Asset and Procurement System — aplikasi pengelolaan aset tetap yang digunakan di seluruh kantor cabang BPJS Kesehatan dan mendukung berbagai satuan kerja pengelola aset.",
-      "Integrated Management Asset and Procurement System — a fixed-asset management application used across all BPJS Kesehatan branch offices, supporting multiple organizational units responsible for asset management."
+      "Integrated Management Asset and Procurement System — aplikasi pengelolaan aset tetap bagi kantor cabang BPJS Kesehatan di berbagai wilayah dan mendukung berbagai satuan kerja pengelola aset.",
+      "Integrated Management Asset and Procurement System — a fixed-asset management application for BPJS Kesehatan branch offices across regions, supporting multiple organizational units responsible for asset management."
     ),
     role: bi(
       "Saya mengembangkan antarmuka inventaris, persetujuan aset, dan manajemen pengguna menggunakan Angular 18 dan NG-ZORRO.",

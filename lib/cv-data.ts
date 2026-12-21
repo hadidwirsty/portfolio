@@ -69,7 +69,7 @@ export const profile = {
     },
     {
       value: "10",
-      label: bi("Inisiatif Web Enterprise", "Enterprise Web Initiatives"),
+      label: bi("Proyek yang saya kerjakan", "Projects I worked on"),
       description: bi("Telkomsigma", "Telkomsigma"),
     },
     {

@@ -340,8 +340,37 @@ test("IMAPS attributes Angular 18, NG-ZORRO, and RxJS without claiming Ant Desig
   )
   assert.ok(userManagement)
   assert.doesNotMatch(JSON.stringify(userManagement), /\bRBAC\b/i)
-  assert.match(imaps.description.id, /seluruh kantor cabang BPJS Kesehatan/)
-  assert.match(imaps.description.en, /all BPJS Kesehatan branch offices/)
+  assert.doesNotMatch(
+    imaps.description.id,
+    /seluruh kantor cabang BPJS Kesehatan/
+  )
+  assert.doesNotMatch(
+    imaps.description.en,
+    /all BPJS Kesehatan branch offices/
+  )
+  assert.match(
+    imaps.description.id,
+    /bagi kantor cabang BPJS Kesehatan di berbagai wilayah/
+  )
+  assert.match(
+    imaps.description.en,
+    /for BPJS Kesehatan branch offices across regions/
+  )
+
+  const sigma = experience.find((entry) => entry.id === "sigma")
+  assert.ok(sigma?.summary)
+  assert.match(
+    sigma.summary.id,
+    /bagi kantor cabang BPJS Kesehatan di berbagai wilayah/
+  )
+  assert.match(
+    sigma.summary.en,
+    /for BPJS Kesehatan branch offices across regions/
+  )
+  assert.doesNotMatch(
+    JSON.stringify(sigma),
+    /seluruh kantor cabang BPJS Kesehatan|all BPJS Kesehatan branch offices/
+  )
 
   const timeline = getProjectTimelineItemById("imaps")
   assert.ok(timeline)
@@ -638,4 +667,85 @@ test("profile GPA metric uses bilingual decimal formatting", () => {
   assert.ok(gpaMetric, "GPA metric entry must exist")
   assert.deepStrictEqual(gpaMetric.value, { id: "3,74", en: "3.74" })
   assert.deepStrictEqual(gpaMetric.subvalue, { id: "/ 4,00", en: "/ 4.00" })
+})
+
+test("profile projects metric uses accurate non-inflated bilingual label", () => {
+  const projectsMetric = profile.metrics[1]
+  assert.ok(projectsMetric, "Projects metric entry must exist")
+  assert.deepStrictEqual(projectsMetric.label, {
+    id: "Proyek yang saya kerjakan",
+    en: "Projects I worked on",
+  })
+})
+
+test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte as design", () => {
+  const koridor = projects.find((item) => item.id === "koridor")
+  assert.ok(koridor, "Koridor project must exist")
+  assert.strictEqual(
+    koridor.shortDescription.id,
+    "Portal studi kasus transportasi publik (frontend aktif, backend dalam pengembangan awal)."
+  )
+  assert.strictEqual(
+    koridor.shortDescription.en,
+    "Public transit case study portal (frontend live, backend in early development)."
+  )
+  assert.deepStrictEqual(koridor.roleLabel, {
+    id: "Frontend & Perancang Sistem",
+    en: "Frontend & Systems Designer",
+  })
+  assert.match(koridor.role.id, /menyiapkan rancangan dan repositori/)
+  assert.match(koridor.role.en, /prepared the design and repositories/)
+  assert.doesNotMatch(
+    `${koridor.shortDescription.id} ${koridor.shortDescription.en} ${koridor.role.id} ${koridor.role.en}`,
+    /full-?stack/i
+  )
+
+  assert.ok(koridor.highlights && koridor.highlights.length === 3)
+  const repoHighlight = koridor.highlights[2]
+  assert.match(repoHighlight.label.id, /repositori studi kasus/i)
+  assert.match(repoHighlight.label.en, /case study repositories/i)
+  assert.match(
+    `${repoHighlight.value} ${repoHighlight.label.id}`,
+    /1 aktif · 4 dalam pengembangan/
+  )
+  assert.doesNotMatch(
+    JSON.stringify(koridor.highlights),
+    /50\s*m|geofence/i
+  )
+
+  assert.ok(koridor.technicalDetails, "Koridor technicalDetails must exist")
+  const [portalDetail, armadaDetail, halteDetail] = koridor.technicalDetails
+  assert.deepStrictEqual(portalDetail.title, {
+    id: "Portal interaktif",
+    en: "Interactive portal",
+  })
+  assert.match(portalDetail.description.id, /tema terang\/gelap.*prefers-reduced-motion/)
+  assert.match(portalDetail.description.en, /light\/dark themes.*prefers-reduced-motion/)
+  assert.doesNotMatch(
+    JSON.stringify(portalDetail),
+    /aksesibilitas|accessibility|pa11y|WCAG/i
+  )
+
+  assert.strictEqual(
+    armadaDetail.description.id,
+    "Rancangan (berawal dari latihan backend): backend Go dan PostgreSQL untuk pelacakan posisi dan riwayat perjalanan bus. Implementasi tahap awal: endpoint kesehatan layanan dan validasi data lokasi."
+  )
+  assert.strictEqual(
+    armadaDetail.description.en,
+    "Design (started from a backend exercise): Go and PostgreSQL backend for bus position tracking and trip history. Early implementation: service health endpoint and location data validation."
+  )
+
+  assert.strictEqual(
+    halteDetail.description.id,
+    "Rancangan: panduan aksesibilitas jalur tanpa tangga dan lift per pintu masuk; observasi terbit diurutkan menurut waktu pengamatan. Implementasi belum dimulai; target WCAG 2.2, pengujian direncanakan."
+  )
+  assert.strictEqual(
+    halteDetail.description.en,
+    "Design: step-free path and elevator accessibility guide per entrance; published observations ordered by observation time. Implementation has not started; WCAG 2.2 target, testing planned."
+  )
+
+  assert.doesNotMatch(
+    JSON.stringify(koridor.technicalDetails),
+    /50\s*m|50\s*meter|QoS|timestamp|fleet\.events|geofence_alerts|B1234XYZ|pa11y/i
+  )
 })
