@@ -4,10 +4,13 @@ import { createPageMetadata } from "@/lib/site-metadata"
 
 export const metadata = createPageMetadata(
   "/",
-  bi(`${profile.name} — ${profile.role.id}`, "Hadidwirsty"),
   bi(
-    "Portofolio dan CV Muhammad Hadid Wiransetyo, Frontend Engineer di Semarang yang mengembangkan aplikasi web enterprise dengan TypeScript, React, dan Next.js.",
-    "Portfolio & résumé of Muhammad Hadid Wiransetyo, Frontend Engineer in Semarang working with TypeScript, React, and Next.js."
+    `${profile.name} — ${profile.role.id}`,
+    `${profile.name} — ${profile.role.en}`
+  ),
+  bi(
+    "Muhammad Hadid Wiransetyo, Frontend Engineer di Semarang. Dasbor operasional dan alur persetujuan dengan React, Next.js, dan TypeScript.",
+    "Muhammad Hadid Wiransetyo, Frontend Engineer in Semarang. Operational dashboards and approval flows with React and Next.js."
   )
 )
 

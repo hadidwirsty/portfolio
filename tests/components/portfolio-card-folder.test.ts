@@ -74,13 +74,13 @@ test("portfolio-card-folder implements responsive grid and section header", () =
   )
 })
 
-test("portfolio-card-folder includes expandable drawer for all 14 projects with bilingual toggle", () => {
+test("portfolio-card-folder includes expandable drawer for all 13 projects with bilingual toggle", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
   assert.equal(
     publicSelectedWorks.filters.find(({ id }) => id === "all")?.projectRefs
       .length,
-    14
+    13
   )
 
   const additionalProjects = [
@@ -90,7 +90,6 @@ test("portfolio-card-folder includes expandable drawer for all 14 projects with 
     "caterine-cm",
     "pis-mars",
     "cis",
-    "bulk-orders",
     "netmonk",
   ]
 
@@ -100,11 +99,11 @@ test("portfolio-card-folder includes expandable drawer for all 14 projects with 
     "additional projects must match required dataset"
   )
 
-  // Dynamic bilingual toggle labels supporting 14 projects
+  // Dynamic bilingual toggle labels supporting 13 projects
   assert.match(
     source,
-    /(Lihat Semua \$\{totalCount\} Proyek|View All \$\{totalCount\} Projects|Lihat Semua 14 Proyek|View All 14 Projects)/,
-    "must include dynamic bilingual toggle label for viewing all 14 projects"
+    /(Lihat Semua \$\{totalCount\} Proyek|View All \$\{totalCount\} Projects)/,
+    "must include dynamic bilingual toggle label for viewing all 13 projects"
   )
 
   // Accessible attributes

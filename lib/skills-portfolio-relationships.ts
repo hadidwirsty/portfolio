@@ -86,19 +86,6 @@ export const PUBLIC_PROJECT_TECHNOLOGIES = {
   "pis-mars": ["tailwind", "blazor"],
   "caterine-cm": ["typescript", "tailwind", "vue", "vite"],
   cart: ["typescript", "tailwind", "vue", "nuxt"],
-  "bulk-orders": [
-    "typescript",
-    "react",
-    "nextjs",
-    "base-ui",
-    "shadcn",
-    "tailwind",
-    "tanstack-query",
-    "zustand",
-    "react-hook-form",
-    "recharts",
-    "zod",
-  ],
   netmonk: ["react", "tailwind", "redux", "jwt", "nodejs"],
 } as const
 

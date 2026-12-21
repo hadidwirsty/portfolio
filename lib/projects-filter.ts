@@ -22,12 +22,7 @@ export const ENTERPRISE_PROJECT_IDS = new Set([
   "cis",
 ])
 
-export const FULLSTACK_PROJECT_IDS = new Set([
-  "koridor",
-  "hiblow-fleet",
-  "bulk-orders",
-  "netmonk",
-])
+export const FULLSTACK_PROJECT_IDS = new Set(["hiblow-fleet", "netmonk"])
 
 export const projectCategories: readonly CategoryDefinition[] = [
   {
@@ -50,22 +45,20 @@ export const projectCategories: readonly CategoryDefinition[] = [
     id: "fullstack",
     label: { id: "Full-Stack & Produk", en: "Full-Stack & Products" },
     description: {
-      id: "Solusi web end-to-end, e-commerce, dan purwarupa data analitik",
-      en: "End-to-end web solutions, e-commerce, and analytics prototypes",
+      id: "HiBlow Fleet dan versi skripsi Netmonk (2024)",
+      en: "HiBlow Fleet and the 2024 Netmonk thesis prototype",
     },
   },
 ] as const
 
-/**
- * Classifies a project into its respective category ('enterprise' or 'fullstack').
- */
-export function getProjectCategory(
-  projectId: string
-): "enterprise" | "fullstack" {
+export function getProjectCategory(projectId: string): ProjectCategory {
   if (FULLSTACK_PROJECT_IDS.has(projectId)) {
     return "fullstack"
   }
-  return "enterprise"
+  if (ENTERPRISE_PROJECT_IDS.has(projectId)) {
+    return "enterprise"
+  }
+  return "all"
 }
 
 /**
@@ -95,7 +88,7 @@ export function getProjectCounts(
 
   for (const project of projects) {
     const cat = getProjectCategory(project.id)
-    counts[cat]++
+    if (cat !== "all") counts[cat]++
   }
 
   return counts

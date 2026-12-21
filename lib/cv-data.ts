@@ -22,8 +22,12 @@ export const profile = {
   location: bi("Semarang, Indonesia", "Semarang, Indonesia"),
   role: bi("Frontend Engineer", "Frontend Engineer"),
   tagline: bi(
-    "Membangun antarmuka web yang rapi, cepat, dan mudah dipelihara.",
-    "Building clean, fast, and maintainable web interfaces."
+    "Saya membangun dasbor operasional dan alur persetujuan dengan React, Next.js, dan TypeScript.",
+    "I build operational dashboards and approval workflows with React, Next.js, and TypeScript."
+  ),
+  availability: bi(
+    "Posisi utama saya Frontend Engineer. Saya juga terbuka untuk posisi Fullstack Engineer, termasuk peluang di Jakarta.",
+    "My primary focus is Frontend Engineer. I’m also open to Fullstack Engineer roles, including opportunities in Jakarta."
   ),
   summary: bi(
     "Frontend Engineer lulusan Ilmu Komputer UGM (IPK 3,74/4,00) dengan 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun magang di Telkom Indonesia. Membangun antarmuka web modular dengan TypeScript, React, dan Next.js. Berpengalaman mengerjakan alur kerja enterprise, dasbor operasional, pengujian frontend dengan Vitest, dan keamanan sisi klien.",
@@ -133,20 +137,14 @@ export const ui = {
     "Dibangun dengan Next.js, Tailwind CSS, dan shadcn/ui.",
     "Built with Next.js, Tailwind CSS, and shadcn/ui."
   ),
-  availableFor: bi(
-    "Terbuka untuk peluang karier baru sebagai Frontend Engineer.",
-    "Open to new opportunities as a Frontend Engineer."
-  ),
+  availableFor: profile.availability,
   openToWork: bi("Terbuka untuk Peluang Kerja", "Open to Work"),
   openToWorkShort: bi("Siap Bekerja", "Open to Work"),
   copyEmail: bi("Salin Email", "Copy Email"),
   copied: bi("Email Disalin!", "Copied!"),
   greeting: bi("Halo 👋", "Hi 👋"),
   backToTop: bi("Kembali ke Atas", "Back to Top"),
-  contactSubcopy: bi(
-    "Saya terbuka untuk peluang kerja sebagai Frontend Engineer dan kolaborasi proyek. Anda bisa menghubungi saya lewat email.",
-    "I’m open to frontend engineering roles and project collaborations. Email is the best way to reach me."
-  ),
+  contactSubcopy: profile.availability,
   dragStickerHint: bi("Coba geser stikernya", "Try dragging the stickers"),
   stickerBoardModes: {
     pile: bi("Tumpukan", "Pile"),
@@ -231,8 +229,8 @@ export const subpages = {
   portfolio: {
     title: bi("Portofolio", "Portfolio"),
     description: bi(
-      "Jelajahi 14 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya.",
-      "Explore 14 web projects I worked on during my internship, in professional roles, and independently."
+      "Jelajahi 13 proyek web dari pengalaman magang, pekerjaan profesional, dan proyek pribadi saya.",
+      "Explore 13 web projects I worked on during my internship, in professional roles, and independently."
     ),
   },
   stack: {
@@ -288,8 +286,6 @@ export const skillGroups: SkillGroup[] = [
     title: bi("Pengujian & Keamanan Web", "Testing & Web Security"),
     items: [
       "Vitest",
-      "Jest",
-      "React Testing Library",
       "DOM Sanitization (XSS Hardening)",
       "HTTP CSP Headers",
       "Magic Bytes Binary Validation",
@@ -314,7 +310,6 @@ export const skillGroups: SkillGroup[] = [
       "Webpack",
       "Postman",
       "RESTful API Integration",
-      "AWS Cloud (S3/EC2 Basics)",
       "AI-Assisted Development",
     ],
   },

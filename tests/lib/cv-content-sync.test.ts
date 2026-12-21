@@ -114,7 +114,7 @@ test("Public PDFs contain zero phone number patterns", () => {
 // 2. Professional Experience Accuracy & Official Wording
 // ---------------------------------------------------------------------------
 
-test("Telkomsigma experience reflects exactly 2 years and official 10-initiatives wording", () => {
+test("Telkomsigma experience reflects exactly 2 years and 10-project wording", () => {
   const sigma = experience.find((e) => e.id === "sigma")
   assert.ok(sigma, "Telkomsigma experience entry must exist")
 
@@ -135,11 +135,11 @@ test("Telkomsigma experience reflects exactly 2 years and official 10-initiative
   // The overview carries the approved wording, followed by supporting detail.
   assert.match(
     sigma.overview.id,
-    /^Saya berkontribusi pada 10 inisiatif pengembangan dan pemeliharaan aplikasi web enterprise\./
+    /^Saya berkontribusi pada pengembangan dan pemeliharaan 10 proyek web enterprise\./
   )
   assert.match(
     sigma.overview.en,
-    /^I contributed to 10 enterprise web application initiatives\./
+    /^I helped develop and maintain 10 enterprise web projects\./
   )
   assert.ok(sigma.summary, "Telkomsigma must have a summary")
   assert.match(
@@ -163,31 +163,106 @@ test("Telkomsigma experience reflects exactly 2 years and official 10-initiative
   )
 })
 
-test("Telkom Indonesia and Tumbuhin Digital experiences have accurate parameters", () => {
+test("Telkom Indonesia internship has accurate dates and employment type", () => {
   const telkom = experience.find((e) => e.id === "telkom")
   assert.ok(telkom, "Telkom Indonesia entry must exist")
   assert.strictEqual(telkom.period.id, "Jan 2023 – Des 2023")
   assert.strictEqual(telkom.period.en, "Jan 2023 – Dec 2023")
   assert.strictEqual(telkom.employmentType.id, "Magang")
   assert.strictEqual(telkom.employmentType.en, "Internship")
+})
 
-  const tumbuhin = experience.find((e) => e.id === "tumbuhin")
-  assert.ok(tumbuhin, "Tumbuhin Digital entry must exist")
-  assert.strictEqual(tumbuhin.period.id, "Mei 2026 – Jun 2026")
-  assert.strictEqual(tumbuhin.period.en, "May 2026 – Jun 2026")
-  assert.strictEqual(tumbuhin.employmentType.id, "Freelance")
-  assert.strictEqual(tumbuhin.employmentType.en, "Freelance")
+test("Netmonk separates the 2023 frontend work from the 2024 thesis backend", () => {
+  const telkom = experience.find(({ id }) => id === "telkom")
+  const netmonk = projects.find(({ id }) => id === "netmonk")
+  assert.ok(telkom && netmonk)
+  assert.equal(telkom.points.length, 1)
+  const [internship] = telkom.points
+  assert.match(
+    internship.id,
+    /2023.*halaman masuk.*Metabase.*pemantauan.*pesanan/i
+  )
+  assert.match(internship.en, /2023.*login page.*Metabase.*order.tracking/i)
+  assert.doesNotMatch(internship.en, /Express|MongoDB|JWT|renewal/i)
+  assert.match(
+    netmonk.role.id,
+    /2024.*Express\.js.*MongoDB.*pembaruan token sesi otomatis.*JWT/i
+  )
+  assert.match(
+    netmonk.role.en,
+    /2024.*Express\.js.*MongoDB.*automatic session token renewal.*signed JWT/i
+  )
+  for (const lang of ["id", "en"] as const) {
+    assert.ok(netmonk.role[lang].includes(internship[lang]))
+    assert.doesNotMatch(telkom.overview[lang], /skripsi|thesis|backend|JWT/i)
+  }
+})
+
+test("Public positioning keeps Frontend first and includes Fullstack and Jakarta", () => {
+  assert.equal(profile.role.en, "Frontend Engineer")
+  assert.equal(profile.location.id, "Semarang, Indonesia")
+  assert.match(profile.tagline.id, /dasbor operasional dan alur persetujuan/)
+  assert.match(
+    profile.tagline.en,
+    /operational dashboards and approval workflows/
+  )
+  for (const lang of ["id", "en"] as const) {
+    assert.match(
+      profile.availability[lang],
+      /Frontend Engineer.*Fullstack Engineer.*Jakarta/
+    )
+  }
+})
+
+test("Koridor distinguishes the public simulation, early backend, and planned parts", () => {
+  const koridor = projects.find(({ id }) => id === "koridor")
+  assert.ok(koridor)
+  assert.match(koridor.description.id, /Portal dan simulasi aktif/)
+  assert.match(koridor.description.id, /backend Armada.*tahap awal/i)
+  assert.match(
+    koridor.description.id,
+    /frontend Armada terpisah.*frontend dan backend Halte.*rancangan/i
+  )
+  assert.match(koridor.description.en, /portal and simulations are live/i)
+  assert.match(koridor.description.en, /Armada backend.*early stage/i)
+  assert.match(
+    koridor.description.en,
+    /separate Armada frontend.*Halte frontend and backend.*planned/i
+  )
+})
+
+test("withdrawn client project is absent from the website data and public assets", () => {
+  const withdrawn = /tumbuhin|momiji|bulk[ -]orders/i
+  const publicDatasets = {
+    experience,
+    projects,
+    timelineMilestones,
+    projectTimelineItems,
+    PROJECT_WORK_AFFILIATION,
+    TECH_CATEGORIES,
+  }
+
+  for (const [name, dataset] of Object.entries(publicDatasets)) {
+    assert.equal(withdrawn.test(JSON.stringify(dataset)), false, name)
+  }
+
+  for (const filename of [
+    "public/images/portfolio/12-bulk-orders.png",
+    "public/images/experience/tumbuhin-digital-sticker.webp",
+  ]) {
+    assert.equal(fs.existsSync(filename), false, filename)
+  }
 })
 
 // ---------------------------------------------------------------------------
-// 3. 10 Initiatives vs 11 Codebases vs 13 Projects
+// 3. Enterprise Projects and Public Portfolio Totals
 // ---------------------------------------------------------------------------
 
-test("Initiatives, codebases, and projects follow exact authoritative mapping", () => {
+test("Enterprise affiliation and public projects follow the verified counts", () => {
   const sigma = experience.find((e) => e.id === "sigma")
   assert.ok(sigma)
 
-  // Telkomsigma maps exactly 10 projects / initiatives
+  // Telkomsigma maps exactly 10 projects
   assert.strictEqual(
     sigma.projectIds.length,
     10,
@@ -203,12 +278,12 @@ test("Initiatives, codebases, and projects follow exact authoritative mapping", 
     )
   }
 
-  // Total projects in cv-data is exactly 14
-  assert.strictEqual(projects.length, 14, "Total projects must be exactly 14")
+  // Count all public projects once
+  assert.strictEqual(projects.length, 13, "Total projects must be exactly 13")
   assert.strictEqual(
     projectTimelineItems.length,
-    14,
-    "Project timeline items must be exactly 14"
+    13,
+    "Project timeline items must be exactly 13"
   )
 })
 
@@ -247,7 +322,7 @@ test("Thesis titles match exact official wording across education and milestones
 // 5. Updated Milestone Wording in Timeline V1
 // ---------------------------------------------------------------------------
 
-test("Career Timeline V1 milestone wording reflects 10 Initiatives and four categories", () => {
+test("Career Timeline V1 milestone wording reflects 10 projects and four categories", () => {
   const sigmaMilestone = timelineMilestones.find(
     (m) => m.id === "telkomsigma-enterprise"
   )
@@ -255,18 +330,20 @@ test("Career Timeline V1 milestone wording reflects 10 Initiatives and four cate
 
   assert.strictEqual(
     sigmaMilestone.title.id,
-    "Junior Programmer — 10 Inisiatif Web Enterprise",
-    "Milestone title.id must say '10 Inisiatif Web Enterprise'"
+    "Junior Programmer — 10 Proyek Web Enterprise",
+    "Milestone title.id must say '10 Proyek Web Enterprise'"
   )
   assert.strictEqual(
     sigmaMilestone.title.en,
-    "Junior Programmer — 10 Enterprise Web Initiatives",
-    "Milestone title.en must say '10 Enterprise Web Initiatives'"
+    "Junior Programmer — 10 Enterprise Web Projects",
+    "Milestone title.en must say '10 Enterprise Web Projects'"
   )
 
   // Summary distinguishes the 4 categories
   const summaryId = sigmaMilestone.summary.id
   const summaryEn = sigmaMilestone.summary.en
+  assert.match(summaryId, /10 proyek web enterprise/i)
+  assert.match(summaryEn, /10 enterprise web projects/i)
 
   assert.ok(
     summaryId.includes("pengembangan baru") &&
@@ -344,10 +421,7 @@ test("IMAPS attributes Angular 18, NG-ZORRO, and RxJS without claiming Ant Desig
     imaps.description.id,
     /seluruh kantor cabang BPJS Kesehatan/
   )
-  assert.doesNotMatch(
-    imaps.description.en,
-    /all BPJS Kesehatan branch offices/
-  )
+  assert.doesNotMatch(imaps.description.en, /all BPJS Kesehatan branch offices/)
   assert.match(
     imaps.description.id,
     /bagi kantor cabang BPJS Kesehatan di berbagai wilayah/
@@ -377,7 +451,7 @@ test("IMAPS attributes Angular 18, NG-ZORRO, and RxJS without claiming Ant Desig
   assert.deepStrictEqual(timeline.techStack, imaps.tech.slice(0, -1))
 })
 
-test("MONARA reflects confirmed ~40 standby service providers, 30-second refresh, and two work phases", () => {
+test("MONARA reflects confirmed ~40 standby service providers, and two work phases", () => {
   const monara = projects.find(({ id }) => id === "monara")
   assert.ok(monara)
   assert.match(monara.period.en, /Feb–Mar 2025 and Dec 2025/)
@@ -396,11 +470,11 @@ test("MONARA reflects confirmed ~40 standby service providers, 30-second refresh
     ({ title }) => title.en === "Ticket dashboards"
   )
   assert.ok(dashboard)
-  assert.match(
+  assert.doesNotMatch(
     dashboard.description.en,
     /The dashboard refreshes data every 30 seconds/
   )
-  assert.match(
+  assert.doesNotMatch(
     dashboard.description.id,
     /Dasbor memperbarui data setiap 30 detik/
   )
@@ -503,24 +577,24 @@ test("The public-safe enterprise maintenance project wording is preserved and se
   )
 })
 
-test("PIS MARS attributes Blazor component standardization to 384 C# files rather than Razor files", () => {
-  const pisMars = projects.find(({ id }) => id === "pis-mars")
-  assert.ok(pisMars)
-  assert.doesNotMatch(JSON.stringify(pisMars), /\bRazor\b/i)
-  assert.ok(
-    pisMars.highlights?.some(
-      ({ value, label }) =>
-        value === "384" &&
-        label.id.includes("berkas C#") &&
-        label.en.includes("C# files")
-    )
+test("PIS MARS describes the Blazor work without an unverified file count", () => {
+  const project = projects.find(({ id }) => id === "pis-mars")
+  assert.ok(project)
+  assert.match(JSON.stringify(project), /Blazor component standardization/)
+  assert.doesNotMatch(JSON.stringify(project), /384|Razor/i)
+})
+
+test("Public project claims separate Netmonk phases and omit disputed metrics", () => {
+  const netmonk = getProjectTimelineItemById("netmonk")
+  assert.equal(netmonk?.endYear, 2024)
+  assert.match(
+    projects.find((item) => item.id === "netmonk")!.period.en,
+    /Thesis 2024/
   )
-  const standardization = pisMars.technicalDetails?.find(
-    ({ title }) => title.en === "Blazor component standardization"
+  assert.doesNotMatch(
+    JSON.stringify(projects),
+    /Lighthouse|75 m|#1|296|384|30 seconds|30 detik/
   )
-  assert.ok(standardization)
-  assert.match(standardization.description.id, /384 berkas C#/)
-  assert.match(standardization.description.en, /384 C# files/)
 })
 
 test("Project timeline items reflect verified tech stacks (IMAPS Angular 18, CART Nuxt/Vue, etc.)", () => {
@@ -587,26 +661,26 @@ test("Project timeline items reflect verified tech stacks (IMAPS Angular 18, CAR
 // 9. Portfolio Copywriting Polish & Precision Wording
 // ---------------------------------------------------------------------------
 
-test("Portfolio Hero avoids unverified enterprise-applications claim and uses verified 14-project scope", () => {
+test("Portfolio Hero uses verified 13-project scope without calling every project enterprise", () => {
   const descId = subpages.portfolio.description.id
   const descEn = subpages.portfolio.description.en
 
   assert.ok(
-    !descId.includes("14 aplikasi web enterprise"),
-    "subpages.portfolio.description.id must NOT claim all 14 are enterprise web applications"
+    !descId.includes("13 aplikasi web enterprise"),
+    "subpages.portfolio.description.id must NOT claim all 13 are enterprise web applications"
   )
   assert.ok(
-    !descEn.includes("14 enterprise web applications"),
-    "subpages.portfolio.description.en must NOT claim all 14 are enterprise web applications"
+    !descEn.includes("13 enterprise web applications"),
+    "subpages.portfolio.description.en must NOT claim all 13 are enterprise web applications"
   )
 
   assert.strictEqual(
     descId,
-    "Jelajahi 14 proyek web dari pengalaman magang, pekerjaan profesional, dan inisiatif pribadi saya."
+    "Jelajahi 13 proyek web dari pengalaman magang, pekerjaan profesional, dan proyek pribadi saya."
   )
   assert.strictEqual(
     descEn,
-    "Explore 14 web projects I worked on during my internship, in professional roles, and independently."
+    "Explore 13 web projects I worked on during my internship, in professional roles, and independently."
   )
 })
 
@@ -683,35 +757,36 @@ test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte 
   assert.ok(koridor, "Koridor project must exist")
   assert.strictEqual(
     koridor.shortDescription.id,
-    "Portal studi kasus transportasi publik (frontend aktif, backend dalam pengembangan awal)."
+    "Portal studi kasus transportasi publik dengan simulasi aktif."
   )
   assert.strictEqual(
     koridor.shortDescription.en,
-    "Public transit case study portal (frontend live, backend in early development)."
+    "Public transit case study portal with live simulations."
   )
   assert.deepStrictEqual(koridor.roleLabel, {
     id: "Frontend & Perancang Sistem",
     en: "Frontend & Systems Designer",
   })
-  assert.match(koridor.role.id, /menyiapkan rancangan dan repositori/)
-  assert.match(koridor.role.en, /prepared the design and repositories/)
+  assert.match(koridor.role.id, /rancangan arsitektur Armada dan Halte/)
+  assert.match(koridor.role.en, /Armada and Halte architecture designs/)
   assert.doesNotMatch(
     `${koridor.shortDescription.id} ${koridor.shortDescription.en} ${koridor.role.id} ${koridor.role.en}`,
     /full-?stack/i
   )
 
-  assert.ok(koridor.highlights && koridor.highlights.length === 3)
-  const repoHighlight = koridor.highlights[2]
-  assert.match(repoHighlight.label.id, /repositori studi kasus/i)
-  assert.match(repoHighlight.label.en, /case study repositories/i)
+  assert.ok(koridor.highlights && koridor.highlights.length === 2)
+  assert.equal(koridor.highlights[0].value, "5")
+  const repoHighlight = koridor.highlights[1]
   assert.match(
-    `${repoHighlight.value} ${repoHighlight.label.id}`,
-    /1 aktif · 4 dalam pengembangan/
+    repoHighlight.label.id,
+    /repositori aktif \/ tahap awal \/ rancangan/i
   )
-  assert.doesNotMatch(
-    JSON.stringify(koridor.highlights),
-    /50\s*m|geofence/i
+  assert.match(
+    repoHighlight.label.en,
+    /repositories: live \/ early stage \/ planned/i
   )
+  assert.equal(repoHighlight.value, "1 / 1 / 3")
+  assert.doesNotMatch(JSON.stringify(koridor.highlights), /50\s*m|geofence/i)
 
   assert.ok(koridor.technicalDetails, "Koridor technicalDetails must exist")
   const [portalDetail, armadaDetail, halteDetail] = koridor.technicalDetails
@@ -719,8 +794,14 @@ test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte 
     id: "Portal interaktif",
     en: "Interactive portal",
   })
-  assert.match(portalDetail.description.id, /tema terang\/gelap.*prefers-reduced-motion/)
-  assert.match(portalDetail.description.en, /light\/dark themes.*prefers-reduced-motion/)
+  assert.match(
+    portalDetail.description.id,
+    /tema terang\/gelap.*prefers-reduced-motion/
+  )
+  assert.match(
+    portalDetail.description.en,
+    /light\/dark themes.*prefers-reduced-motion/
+  )
   assert.doesNotMatch(
     JSON.stringify(portalDetail),
     /aksesibilitas|accessibility|pa11y|WCAG/i
@@ -728,11 +809,11 @@ test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte 
 
   assert.strictEqual(
     armadaDetail.description.id,
-    "Rancangan (berawal dari latihan backend): backend Go dan PostgreSQL untuk pelacakan posisi dan riwayat perjalanan bus. Implementasi tahap awal: endpoint kesehatan layanan dan validasi data lokasi."
+    "Backend Armada tahap awal dengan pemeriksaan kesehatan layanan dan validasi lokasi. Frontend terpisah, penyimpanan riwayat di PostgreSQL, dan batas area depot masih dirancang."
   )
   assert.strictEqual(
     armadaDetail.description.en,
-    "Design (started from a backend exercise): Go and PostgreSQL backend for bus position tracking and trip history. Early implementation: service health endpoint and location data validation."
+    "The early Armada backend implements a health check and location validation. The separate frontend, PostgreSQL trip history, and the depot geofence are planned."
   )
 
   assert.strictEqual(
@@ -749,3 +830,43 @@ test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte 
     /50\s*m|50\s*meter|QoS|timestamp|fleet\.events|geofence_alerts|B1234XYZ|pa11y/i
   )
 })
+
+test("Cross-framework claims describe enterprise apps and CART frontend work", () => {
+  const category = TECH_CATEGORIES.find(({ id }) => id === "cross-framework")
+  assert.ok(category)
+  assert.match(category.description.id, /aplikasi enterprise di luar/)
+  assert.match(category.description.en, /on enterprise applications/)
+  assert.deepEqual(category.techs.find(({ id }) => id === "nuxt")?.verifiedIn, [
+    "CART Nuxt 3 frontend modules & Pinia",
+  ])
+})
+
+test(
+  "CV templates scope IMAPS to regional branches and count projects",
+  {
+    skip: !fs.existsSync("cv_templates"),
+  },
+  () => {
+    for (const [lang, required, forbidden] of [
+      [
+        "en",
+        /for BPJS Kesehatan branch offices across regions/,
+        /all BPJS|initiatives/i,
+      ],
+      [
+        "id",
+        /bagi kantor cabang BPJS Kesehatan di berbagai wilayah/,
+        /seluruh kantor cabang|inisiatif/i,
+      ],
+    ] as const) {
+      for (const pages of [1, 2]) {
+        const html = fs.readFileSync(
+          `cv_templates/cv_${lang}_${pages}page.html`,
+          "utf8"
+        )
+        assert.match(html, required)
+        assert.doesNotMatch(html, forbidden)
+      }
+    }
+  }
+)

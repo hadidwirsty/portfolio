@@ -70,8 +70,8 @@ export const TECH_STACK_HERO = {
   sectionIndex: bi("01 / TEKNOLOGI", "01 / TECHNOLOGIES"),
   sectionTitle: bi("Teknologi yang Saya Gunakan", "Inside My Toolkit"),
   sectionSubtitle: bi(
-    "Buka folder untuk melihat teknologi di tiap kategori.",
-    "Open a folder to see the technologies in each category."
+    "Jest, Testing Library, Cypress, dan AWS dipelajari melalui kursus Dicoding.",
+    "Jest, Testing Library, Cypress and AWS were covered in Dicoding courses."
   ),
 }
 
@@ -194,7 +194,6 @@ export const TECH_CATEGORIES: TechCategory[] = [
           "MONARA",
           "WBS Internal",
           "HiBlow Fleet",
-          "Tumbuhin Digital",
           "Portfolio CV",
         ],
         isCore: true,
@@ -214,25 +213,13 @@ export const TECH_CATEGORIES: TechCategory[] = [
         id: "tanstack-query",
         name: "TanStack Query",
         category: "state-data",
-        verifiedIn: [
-          "Info Tender",
-          "MONARA",
-          "WBS Internal",
-          "IS-WARE",
-          "Bulk Orders",
-        ],
+        verifiedIn: ["Info Tender", "MONARA", "WBS Internal", "IS-WARE"],
       },
       {
         id: "zustand",
         name: "Zustand",
         category: "state-data",
-        verifiedIn: [
-          "Info Tender",
-          "MONARA",
-          "IS-WARE",
-          "Alisa 2.0",
-          "Bulk Orders",
-        ],
+        verifiedIn: ["Info Tender", "MONARA", "IS-WARE", "Alisa 2.0"],
       },
       {
         id: "redux",
@@ -244,13 +231,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
         id: "react-hook-form",
         name: "React Hook Form",
         category: "state-data",
-        verifiedIn: [
-          "WBS Internal",
-          "MONARA",
-          "Info Tender",
-          "IS-WARE",
-          "Bulk Orders",
-        ],
+        verifiedIn: ["WBS Internal", "MONARA", "Info Tender", "IS-WARE"],
       },
       {
         id: "tanstack-table",
@@ -273,7 +254,6 @@ export const TECH_CATEGORIES: TechCategory[] = [
           "MONARA 2.0 Incident Charts",
           "WBS Internal Analytics",
           "HiBlow Fleet FinTech Charts",
-          "Tumbuhin Digital Analytics",
         ],
       },
     ],
@@ -300,19 +280,19 @@ export const TECH_CATEGORIES: TechCategory[] = [
         id: "jest",
         name: "Jest",
         category: "testing-security",
-        verifiedIn: ["JavaScript test runner baseline"],
+        verifiedIn: ["Dicoding"],
       },
       {
         id: "rtl",
         name: "Testing Library",
         category: "testing-security",
-        verifiedIn: ["Component behavior & DOM integration tests"],
+        verifiedIn: ["Dicoding"],
       },
       {
         id: "cypress",
         name: "Cypress",
         category: "testing-security",
-        verifiedIn: ["Dicoding React Developer Expert", "E2E Testing"],
+        verifiedIn: ["Dicoding React Developer Expert"],
       },
       {
         id: "jwt",
@@ -344,8 +324,8 @@ export const TECH_CATEGORIES: TechCategory[] = [
       "Frameworks & Reactive Programming"
     ),
     description: bi(
-      "Pengalaman rekayasa aplikasi enterprise berskala nasional di luar ekosistem React serta pemrograman reaktif.",
-      "Engineering experience on nationwide enterprise applications beyond React and reactive programming."
+      "Pengalaman rekayasa aplikasi enterprise di luar ekosistem React serta pemrograman reaktif.",
+      "Engineering experience on enterprise applications beyond React and reactive programming."
     ),
     techs: [
       {
@@ -360,7 +340,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
         name: "Nuxt 3",
         category: "cross-framework",
         icon: "/icons/skills/nuxt.svg",
-        verifiedIn: ["CART Nuxt 3 fullstack modules & Pinia"],
+        verifiedIn: ["CART Nuxt 3 frontend modules & Pinia"],
       },
       {
         id: "angular",

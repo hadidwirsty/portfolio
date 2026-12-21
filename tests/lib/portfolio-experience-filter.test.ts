@@ -9,14 +9,14 @@ import {
   sortProjectsNewestFirst,
 } from "../../lib/portfolio-experience-filter.ts"
 
-test("Work Experience Affiliation maps all 14 projects uniquely", () => {
-  assert.strictEqual(projects.length, 14, "must have exactly 14 projects")
+test("Work Experience Affiliation maps all 13 projects uniquely", () => {
+  assert.strictEqual(projects.length, 13, "must have exactly 13 projects")
 
   const mappedIds = Object.keys(PROJECT_WORK_AFFILIATION)
   assert.strictEqual(
     mappedIds.length,
-    14,
-    "affiliation mapping must contain exactly 14 projects"
+    13,
+    "affiliation mapping must contain exactly 13 projects"
   )
 
   for (const project of projects) {
@@ -26,12 +26,7 @@ test("Work Experience Affiliation maps all 14 projects uniquely", () => {
       `project '${project.id}' must have a valid work experience affiliation`
     )
     assert.ok(
-      [
-        "telkom-indonesia",
-        "telkomsigma",
-        "tumbuhin-digital",
-        "personal",
-      ].includes(affiliation),
+      ["telkom-indonesia", "telkomsigma", "personal"].includes(affiliation),
       `project '${project.id}' affiliation '${affiliation}' must be valid`
     )
   }
@@ -41,7 +36,7 @@ test("Project counts match required distribution across work experiences", () =>
   const counts = getExperienceCategoryCounts()
 
   assert.strictEqual(counts.featured, 6, "Featured must have 6 projects")
-  assert.strictEqual(counts.all, 14, "All must have 14 projects")
+  assert.strictEqual(counts.all, 13, "All must have 13 projects")
   assert.strictEqual(
     counts["telkom-indonesia"],
     1,
@@ -51,11 +46,6 @@ test("Project counts match required distribution across work experiences", () =>
     counts.telkomsigma,
     10,
     "Telkomsigma must have exactly 10 projects"
-  )
-  assert.strictEqual(
-    counts["tumbuhin-digital"],
-    1,
-    "Tumbuhin Digital must have exactly 1 project (Bulk Orders)"
   )
   assert.strictEqual(
     counts.personal,
@@ -84,14 +74,13 @@ test("Featured filter returns exact 6 curated projects in predefined order", () 
   )
 })
 
-test("All filter keeps Featured in the first six positions and adds the remaining eight newest first", () => {
+test("All filter keeps Featured in the first six positions and adds the remaining seven newest first", () => {
   const featuredIds = getFilteredProjects("featured").map(({ id }) => id)
   const allIds = getFilteredProjects("all").map(({ id }) => id)
 
   assert.deepEqual(allIds, [
     ...featuredIds,
     "koridor",
-    "bulk-orders",
     "pis-mars",
     "cis",
     "caterine-cm",
@@ -102,16 +91,23 @@ test("All filter keeps Featured in the first six positions and adds the remainin
   assert.deepEqual(new Set(allIds), new Set(projects.map(({ id }) => id)))
 })
 
-test("Deterministic tie-breaking works for projects starting on the same month", () => {
-  // bulk-orders and pis-mars both start in 2026-05 and end in 2026-06
+test("Newer end dates break ties on start dates, then IDs break undated ties", () => {
   const sample = projects.filter(
-    (p) => p.id === "bulk-orders" || p.id === "pis-mars"
+    ({ id }) => id === "cart" || id === "info-tender"
   )
-  const sorted = sortProjectsNewestFirst(sample)
+  assert.deepEqual(
+    sortProjectsNewestFirst(sample).map(({ id }) => id),
+    ["info-tender", "cart"]
+  )
 
-  // id ASC tie-breaking: 'bulk-orders' < 'pis-mars'
-  assert.strictEqual(sorted[0].id, "bulk-orders")
-  assert.strictEqual(sorted[1].id, "pis-mars")
+  const undatedProjects = [
+    { ...projects[0], id: "sample-b" },
+    { ...projects[0], id: "sample-a" },
+  ]
+  assert.deepEqual(
+    sortProjectsNewestFirst(undatedProjects).map(({ id }) => id),
+    ["sample-a", "sample-b"]
+  )
 })
 
 test("Telkomsigma filter returns all 10 Telkomsigma projects sorted newest first", () => {
@@ -138,14 +134,10 @@ test("Telkomsigma filter returns all 10 Telkomsigma projects sorted newest first
   )
 })
 
-test("Affiliation filters (Telkom Indonesia, Tumbuhin Digital, Personal) return expected items newest first", () => {
+test("Affiliation filters (Telkom Indonesia and Personal) return expected items newest first", () => {
   const telkom = getFilteredProjects("telkom-indonesia")
   assert.strictEqual(telkom.length, 1)
   assert.strictEqual(telkom[0].id, "netmonk")
-
-  const tumbuhin = getFilteredProjects("tumbuhin-digital")
-  assert.strictEqual(tumbuhin.length, 1)
-  assert.strictEqual(tumbuhin[0].id, "bulk-orders")
 
   const personal = getFilteredProjects("personal")
   assert.strictEqual(personal.length, 2)
@@ -158,14 +150,7 @@ test("Affiliation filters (Telkom Indonesia, Tumbuhin Digital, Personal) return 
 test("Filter definitions keep the display order and valid bilingual labels", () => {
   assert.deepStrictEqual(
     EXPERIENCE_FILTER_DEFS.map(({ id }) => id),
-    [
-      "featured",
-      "all",
-      "telkomsigma",
-      "tumbuhin-digital",
-      "telkom-indonesia",
-      "personal",
-    ]
+    ["featured", "all", "telkomsigma", "telkom-indonesia", "personal"]
   )
 
   for (const def of EXPERIENCE_FILTER_DEFS) {

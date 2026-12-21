@@ -8,12 +8,7 @@ import { getProjectTimelineItemById } from "./portfolio-project-timeline-data.ts
 // ---------------------------------------------------------------------------
 
 export type ExperienceFilterCategory =
-  | "featured"
-  | "all"
-  | "telkom-indonesia"
-  | "telkomsigma"
-  | "tumbuhin-digital"
-  | "personal"
+  "featured" | "all" | "telkom-indonesia" | "telkomsigma" | "personal"
 
 export type WorkExperienceAffiliation = Exclude<
   ExperienceFilterCategory,
@@ -49,9 +44,6 @@ export const PROJECT_WORK_AFFILIATION: Record<
   cis: "telkomsigma",
   "pis-mars": "telkomsigma",
 
-  // Tumbuhin Digital (Professional / Profesional)
-  "bulk-orders": "tumbuhin-digital",
-
   // Personal Projects (Proyek Pribadi)
   koridor: "personal",
   "hiblow-fleet": "personal",
@@ -77,7 +69,6 @@ export const ADDITIONAL_PROJECT_IDS = [
   "caterine-cm",
   "pis-mars",
   "cis",
-  "bulk-orders",
   "netmonk",
 ] as const
 
@@ -105,19 +96,11 @@ export const EXPERIENCE_FILTER_DEFS: readonly ExperienceFilterDef[] = [
     },
   },
   {
-    id: "tumbuhin-digital",
-    label: { id: "Tumbuhin Digital", en: "Tumbuhin Digital" },
-    badgeLabel: {
-      id: "Profesional Tumbuhin Digital",
-      en: "Tumbuhin Digital Professional",
-    },
-  },
-  {
     id: "telkom-indonesia",
-    label: { id: "Telkom Indonesia", en: "Telkom Indonesia" },
+    label: { id: "Magang & Skripsi", en: "Internship & Thesis" },
     badgeLabel: {
-      id: "Magang Telkom Indonesia",
-      en: "Telkom Indonesia Internship",
+      id: "Magang Telkom 2023 · Skripsi UGM 2024",
+      en: "Telkom Internship 2023 · UGM Thesis 2024",
     },
   },
   {
@@ -200,7 +183,6 @@ export function getExperienceCategoryCounts(): Record<
     all: projects.length,
     "telkom-indonesia": 0,
     telkomsigma: 0,
-    "tumbuhin-digital": 0,
     personal: 0,
   }
 

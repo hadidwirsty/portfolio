@@ -1681,7 +1681,7 @@ test("Phase 2.7B content refinement verifies sanitized evidence, shadcn/ui name,
   assert.ok(crossCat, "cross-framework category must exist")
   assert.match(
     crossCat.description.en,
-    /^Engineering experience on nationwide enterprise applications/,
+    /^Engineering experience on enterprise applications/,
     "cross-framework description.en must use 'Engineering experience' instead of 'Architectural experience'"
   )
 
@@ -1720,7 +1720,6 @@ test("Phase 2.7B content refinement verifies sanitized evidence, shadcn/ui name,
     "WBS",
     "WBS Internal",
     "Info Tender",
-    "Bulk Orders",
     "Netmonk",
     "Netmonk Analytics",
   ]

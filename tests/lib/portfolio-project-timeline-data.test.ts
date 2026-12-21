@@ -21,12 +21,12 @@ import { projects } from "../../lib/cv-professional-data.ts"
 // ---------------------------------------------------------------------------
 // 1. Data Integrity & Mapping Tests
 // ---------------------------------------------------------------------------
-test("Data Integrity: projectTimelineItems contains exactly 14 unique verified projects", () => {
-  assert.equal(projectTimelineItems.length, 14)
+test("Data Integrity: projectTimelineItems contains exactly 13 unique verified projects", () => {
+  assert.equal(projectTimelineItems.length, 13)
 
   const ids = projectTimelineItems.map((p) => p.id)
   const uniqueIds = new Set(ids)
-  assert.equal(uniqueIds.size, 14, "All 14 project IDs must be unique")
+  assert.equal(uniqueIds.size, 13, "All 13 project IDs must be unique")
 
   // Every project item must map to an existing project entry in cv-data
   for (const item of projectTimelineItems) {
@@ -76,8 +76,8 @@ test("Data Integrity: bilingual fields are complete without empty strings", () =
     )
     assert.match(
       p.yearBadge,
-      /^'\d{2}$/,
-      `${p.id} yearBadge must match format 'YY (e.g. '23, '24)`
+      /^'\d{2}(?:–\d{2})?$/,
+      `${p.id} yearBadge must show a year or range`
     )
   }
 })
@@ -140,8 +140,7 @@ test("Chronology: items are strictly sorted from oldest (2023-01) to newest (202
     "caterine-cm", // 2025-08
     "wbs", // 2025-12
     "cis", // 2026-03
-    "pis-mars", // 2026-05 (tie 1)
-    "bulk-orders", // 2026-05 (tie 2)
+    "pis-mars", // 2026-05
     "hiblow-fleet", // 2026-09
     "koridor", // 2026-12
   ]

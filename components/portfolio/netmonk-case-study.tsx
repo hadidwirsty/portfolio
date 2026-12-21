@@ -22,8 +22,8 @@ const subtitle = bi(
 )
 const contribution = bi("Kontribusi saya", "My contribution")
 const workflowTitle = bi(
-  "Alur pemantauan pesanan",
-  "The order tracking workflow"
+  "Alur pemantauan pesanan versi skripsi",
+  "Order tracking in the thesis prototype"
 )
 const decisionsTitle = bi("Keputusan teknis", "Engineering decisions")
 
@@ -68,8 +68,8 @@ const decisions = [
       "Sign dashboard access on the server"
     ),
     description: bi(
-      "Pada versi skripsi, backend yang saya bangun membuat token bertanda tangan untuk dasbor Metabase tertanam. Token berlaku 10 menit, sehingga tautan dasbor memiliki masa berlaku yang terbatas.",
-      "In the thesis version, the backend I built issues a signed token for the embedded Metabase dashboard. The token expires after 10 minutes, giving the dashboard link a limited lifetime."
+      "Pada versi skripsi, token sesi diperbarui otomatis. Backend menerbitkan JWT bertanda tangan untuk dasbor Metabase yang berlaku 10 menit.",
+      "The thesis version renews session tokens automatically. Its backend issues a signed JWT for Metabase that expires after 10 minutes."
     ),
   },
 ]

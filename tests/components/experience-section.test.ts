@@ -21,11 +21,11 @@ test("experience entries map to existing projects correctly", () => {
 test("the About timeline opens with Telkomsigma and ends with Telkom Indonesia", () => {
   assert.deepEqual(
     publicExperience.map(({ id }) => id),
-    ["sigma", "tumbuhin", "telkom"]
+    ["sigma", "telkom"]
   )
   assert.deepEqual(
     experience.map(({ id }) => id),
-    ["sigma", "tumbuhin", "telkom"]
+    ["sigma", "telkom"]
   )
 })
 
@@ -55,7 +55,7 @@ test("the About projection preserves experience and uses only public related-pro
   }
 })
 
-test("Telkomsigma displays all ten distinct initiatives and the IS-WARE outcome", () => {
+test("Telkomsigma displays all ten distinct initiatives without an IS-WARE ranking", () => {
   const sigma = publicExperience.find(({ id }) => id === "sigma")
   assert.ok(sigma)
   assert.equal(sigma.relatedProjects.length, 10)
@@ -63,8 +63,7 @@ test("Telkomsigma displays all ten distinct initiatives and the IS-WARE outcome"
   const proposalResult = sigma.relatedProjects
     .find(({ ref }) => ref === "is-ware")
     ?.highlights?.find(({ value }) => value === "#1")
-  assert.match(proposalResult?.label.id ?? "", /proposal tim.*rapat/)
-  assert.match(proposalResult?.label.en ?? "", /team.*reported in a meeting/)
+  assert.equal(proposalResult, undefined)
   for (const project of sigma.relatedProjects) {
     assert.ok(project.context.id && project.context.en)
     assert.ok(project.contribution.id && project.contribution.en)

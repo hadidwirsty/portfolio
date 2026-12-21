@@ -27,8 +27,8 @@ test("first project has all required data for detail dialog", () => {
   assert.ok(project.tech.length > 0)
 })
 
-test("all 14 projects have complete company, period, and category data", () => {
-  assert.strictEqual(projects.length, 14, "must have exactly 14 projects")
+test("all 13 projects have complete company, period, and category data", () => {
+  assert.strictEqual(projects.length, 13, "must have exactly 13 projects")
   for (const project of projects) {
     assert.ok(project.id, "project must have id")
     assert.ok(project.name, `project ${project.id} must have name`)
@@ -38,7 +38,9 @@ test("all 14 projects have complete company, period, and category data", () => {
     assert.ok(project.period.en, `project ${project.id} must have period.en`)
     const category = getProjectCategory(project.id)
     assert.ok(
-      category === "enterprise" || category === "fullstack",
+      category === "enterprise" ||
+        category === "fullstack" ||
+        category === "all",
       `project ${project.id} category must be enterprise or fullstack`
     )
     assert.ok(project.technicalDetails?.length)
@@ -127,12 +129,9 @@ test("project detail presents a keyboard-scrollable overview, contribution, high
   assert.match(source, /project\.tech\.map/)
 })
 
-test("HiBlow Fleet includes the route count and describes automated testing", () => {
+test("HiBlow Fleet omits the route count and describes automated testing", () => {
   const project = publicSelectedWorks.projectsByRef["hiblow-fleet"]
-  assert.deepEqual(
-    project.highlights?.map(({ value }) => value),
-    ["296"]
-  )
+  assert.doesNotMatch(JSON.stringify(project), /296|297/)
   assert.ok(
     project.technicalDetails?.some(({ description }) =>
       description.en.includes("automated testing with Vitest")

@@ -40,7 +40,7 @@ test("project-timeline-accordion exists and exports ProjectTimelineAccordion", (
   )
 })
 
-test("project-timeline-accordion integrates all 14 chronological projects from data layer", () => {
+test("project-timeline-accordion integrates all 13 chronological projects from data layer", () => {
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
 
   assert.match(
@@ -48,9 +48,9 @@ test("project-timeline-accordion integrates all 14 chronological projects from d
     /projectTimelineItems/,
     "must import and utilize projectTimelineItems"
   )
-  assert.equal(projectTimelineItems.length, 14)
+  assert.equal(projectTimelineItems.length, 13)
   assert.equal(projectTimelineItems[0].id, "netmonk")
-  assert.equal(projectTimelineItems[13].id, "koridor")
+  assert.equal(projectTimelineItems.at(-1)?.id, "koridor")
 })
 
 test("project-timeline-accordion renders a bilingual section heading", () => {

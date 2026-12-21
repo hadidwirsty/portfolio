@@ -68,9 +68,11 @@ test("timeline-ruler synchronizes active scrubber position with project startMon
   assert.ok(
     infoTenderPos !== null && Math.abs(infoTenderPos - (24 / 47) * 100) < 0.001
   )
-  // PIS MARS & Bulk Orders: 2026-05 -> 40/47 * 100 = 85.106%
-  const tiePos1 = getTimelineRulerPosition("2026-05")
-  assert.ok(tiePos1 !== null && Math.abs(tiePos1 - (40 / 47) * 100) < 0.001)
+  // PIS MARS: 2026-05 -> 40/47 * 100 = 85.106%
+  const pisMarsPos = getTimelineRulerPosition("2026-05")
+  assert.ok(
+    pisMarsPos !== null && Math.abs(pisMarsPos - (40 / 47) * 100) < 0.001
+  )
   // HiBlow Fleet: 2026-09 -> 44/47 * 100 = 93.617%
   const hiblowPos = getTimelineRulerPosition("2026-09")
   assert.ok(hiblowPos !== null && Math.abs(hiblowPos - (44 / 47) * 100) < 0.001)

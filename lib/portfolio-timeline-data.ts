@@ -46,7 +46,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       "Universitas Gadjah Mada (UGM)"
     ),
     summary: bi(
-      "Lulus dengan predikat Sangat Memuaskan (IPK 3,74/4,00). Menyelesaikan skripsi tentang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan pada purwarupa analitik Netmonk yang menggunakan backend yang dikembangkan sendiri.",
+      "Lulus dengan predikat Cum Laude (IPK 3,74/4,00). Menyelesaikan skripsi tentang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan pada purwarupa analitik Netmonk yang menggunakan backend yang dikembangkan sendiri.",
       "Graduated with honors (GPA 3.74/4.00). Completed an undergraduate thesis on securing embedded Metabase dashboards with signed JWTs in a Netmonk Analytics prototype with a self-developed backend."
     ),
     highlights: [
@@ -73,8 +73,8 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     ),
     institution: bi("Telkom Indonesia", "Telkom Indonesia"),
     summary: bi(
-      "Memelihara antarmuka monitoring Netmonk HI pada awal magang, lalu mulai mengembangkan Netmonk Analytics untuk memantau pesanan layanan telekomunikasi.",
-      "Maintained the Netmonk HI monitoring interface early in the internship, then began developing Netmonk Analytics to track telecom service orders."
+      "Memelihara antarmuka monitoring Netmonk HI pada awal magang, lalu mengerjakan halaman masuk, integrasi dasbor Metabase, dan tampilan pemantauan pesanan pada frontend Netmonk Analytics.",
+      "Maintained the Netmonk HI monitoring interface early in the internship, then worked on the login page, Metabase dashboard integration, and service order tracking screens for the Netmonk Analytics frontend."
     ),
     highlights: [
       bi(
@@ -124,16 +124,16 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     period: bi("Nov 2024 – Okt 2026", "Nov 2024 – Oct 2026"),
     badge: bi("Rekayasa Enterprise", "Enterprise Engineering"),
     title: bi(
-      "Junior Programmer — 10 Inisiatif Web Enterprise",
-      "Junior Programmer — 10 Enterprise Web Initiatives"
+      "Junior Programmer — 10 Proyek Web Enterprise",
+      "Junior Programmer — 10 Enterprise Web Projects"
     ),
     institution: bi(
       "PT Sigma Cipta Caraka (Telkomsigma)",
       "PT Sigma Cipta Caraka (Telkomsigma)"
     ),
     summary: bi(
-      "Berkontribusi dalam 10 inisiatif web enterprise bagi klien B2B dan Telkom Group yang mencakup pengembangan baru, modul fitur, purwarupa sistem (PoC), serta pemeliharaan aplikasi menggunakan Next.js, React, Angular 18, Vue, dan Blazor.",
-      "Contributed to 10 enterprise web initiatives for B2B clients and Telkom Group spanning new development, feature modules, proof of concept (PoC), and application maintenance using Next.js, React, Angular 18, Vue, and Blazor."
+      "Berkontribusi dalam 10 proyek web enterprise bagi klien B2B dan Telkom Group yang mencakup pengembangan baru, modul fitur, purwarupa sistem (PoC), serta pemeliharaan aplikasi menggunakan Next.js, React, Angular 18, Vue, dan Blazor.",
+      "Contributed to 10 enterprise web projects for B2B clients and Telkom Group spanning new development, feature modules, proof of concept (PoC), and application maintenance using Next.js, React, Angular 18, Vue, and Blazor."
     ),
     highlights: [
       bi(
@@ -154,19 +154,19 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
   {
     id: "hiblow-fullstack",
     year: "2026",
-    period: bi("Mei 2026 – Okt 2026", "May 2026 – Oct 2026"),
+    period: bi("Sep 2026 – Okt 2026", "Sep 2026 – Oct 2026"),
     badge: bi("Produk Mandiri", "Independent Full-Stack"),
     title: bi(
       "Full-Stack & Pure Domain Engine — HiBlow Fleet",
       "Full-Stack & Pure Domain Engine — HiBlow Fleet"
     ),
     institution: bi(
-      "Proyek Pribadi / Bisnis Keluarga & Tumbuhin",
-      "Personal Project / Family Business & Tumbuhin"
+      "Proyek Pribadi / Bisnis Keluarga",
+      "Personal Project / Family Business"
     ),
     summary: bi(
-      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Membangun Pure Domain Engine untuk menghitung tarif angkutan berdasarkan 296 entri tarif rute pabrik.",
-      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Built a Pure Domain Engine to calculate freight rates using 296 factory-route tariff entries."
+      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Membangun Pure Domain Engine untuk menghitung tarif angkutan berdasarkan entri tarif rute pabrik.",
+      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Built a Pure Domain Engine to calculate freight rates using factory-route tariff entries."
     ),
     highlights: [
       bi(
@@ -176,10 +176,6 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       bi(
         "Kalkulasi tarif angkutan otomatis berdasarkan katalog tarif rute",
         "Automated freight calculations using the route tariff catalog"
-      ),
-      bi(
-        "State management keranjang belanja & split payment di Tumbuhin Digital",
-        "Cart state management & split payments at Tumbuhin Digital"
       ),
     ],
     labelPosition: "bottom",

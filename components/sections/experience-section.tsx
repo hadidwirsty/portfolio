@@ -39,14 +39,6 @@ const experienceStickers: Record<
       className: "h-auto w-1/2 max-w-28",
     },
   ],
-  tumbuhin: [
-    {
-      name: "tumbuhin-digital",
-      width: 288,
-      height: 288,
-      className: "h-full w-auto",
-    },
-  ],
   sigma: [
     {
       name: "telkomsigma",
@@ -70,7 +62,7 @@ function ExperienceSection({
         showDivider={false}
       />
 
-      <ol className="grid gap-2 sm:grid-cols-3 sm:gap-4">
+      <ol className="grid gap-2 sm:grid-cols-2 sm:gap-4">
         {entries.map((entry) => (
           <ExperienceItem key={entry.id} entry={entry} />
         ))}
