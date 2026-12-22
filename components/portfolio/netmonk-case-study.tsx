@@ -119,7 +119,12 @@ export function NetmonkCaseStudy({
           <p className="max-w-prose leading-relaxed text-muted-foreground">
             {introText}
           </p>
-          <a href={thesisUrl} className={detailActionStyles.outline}>
+          <a
+            href={thesisUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={detailActionStyles.outline}
+          >
             <LetterRoll text={thesisLabel} {...detailActionRollProps} />
             <ExternalLink aria-hidden="true" className="size-4 shrink-0" />
           </a>

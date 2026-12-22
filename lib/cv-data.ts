@@ -109,6 +109,7 @@ export const ui = {
   downloadCv: bi("Unduh CV", "Download CV"),
   downloadPortfolio: bi("Unduh Portofolio (PDF)", "Download Portfolio (PDF)"),
   viewPortfolio: bi("Lihat Portofolio", "View Portfolio"),
+  viewStack: bi("Lihat Teknologi dan Keahlian", "View Tech Stack and Skills"),
   contactMe: bi("Hubungi Saya", "Contact Me"),
   contactPrompt: bi("Mari berdiskusi.", "Let’s connect."),
   present: bi("Sekarang", "Present"),
@@ -133,6 +134,7 @@ export const ui = {
   gpa: bi("IPK", "GPA"),
   score: bi("Skor", "Score"),
   thesis: bi("Skripsi", "Thesis"),
+  copyrightNotice: bi("Hak Cipta Dilindungi.", "All rights reserved."),
   footerNote: bi(
     "Dibangun dengan Next.js, Tailwind CSS, dan shadcn/ui.",
     "Built with Next.js, Tailwind CSS, and shadcn/ui."
@@ -416,12 +418,14 @@ export const organizations: OrganizationEntry[] = [
   },
 ]
 
+export const kknVolunteering = {
+  org: "KKN-PPM UGM Periode II",
+  role: bi("Mahasiswa Peserta", "Student Participant"),
+  period: bi("Jun 2023 – Agu 2023", "Jun 2023 – Aug 2023"),
+}
+
 export const volunteering: { org: string; role: Bi; period: string | Bi }[] = [
-  {
-    org: "KKN-PPM UGM Periode II",
-    role: bi("Mahasiswa Peserta", "Student Participant"),
-    period: bi("Jun 2023 – Agu 2023", "Jun 2023 – Aug 2023"),
-  },
+  kknVolunteering,
   {
     org: "PPSMB UGM",
     role: bi("Peserta", "Participant"),

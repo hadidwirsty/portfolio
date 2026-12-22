@@ -176,6 +176,8 @@ export function VexooDashboard() {
   const location = useT(profile.location)
   const cvFile = useT(profile.cvFile)
   const downloadCvText = useT(ui.downloadCv)
+  const viewStackText = useT(ui.viewStack)
+  const copyrightNotice = useT(ui.copyrightNotice)
   const openToWorkText = useT(ui.openToWork)
   const openToWorkShortText = useT(ui.openToWorkShort)
 
@@ -437,7 +439,7 @@ export function VexooDashboard() {
                     }}
                     {...hoverProps("stack")}
                     className="group relative flex h-full w-full cursor-pointer flex-col justify-between overflow-hidden rounded-xl border border-border/50 bg-card/8 p-4 shadow-xs backdrop-blur-[10px] transition-all duration-500 hover:border-border hover:bg-card/2 hover:shadow-2xl hover:shadow-black/15 sm:rounded-3xl sm:p-5 lg:p-3.5 xl:p-4 dark:hover:shadow-[0_20px_50px_-12px_rgba(0,0,0,0.7)]"
-                    title="Lihat Tech Stack & Keahlian"
+                    title={viewStackText}
                   >
                     <GradientMotionBackground
                       seed={55}
@@ -565,8 +567,7 @@ export function VexooDashboard() {
         className="relative z-20 mt-2 flex shrink-0 flex-col items-center justify-between gap-1.5 font-sans text-xs text-muted-foreground/60 sm:mt-3 md:text-sm lg:mt-4 lg:flex-row"
       >
         <div>
-          © {new Date().getFullYear()} {profile.name}.{" "}
-          {lang === "id" ? "Hak Cipta Dilindungi." : "All rights reserved."}
+          © {new Date().getFullYear()} {profile.name}. {copyrightNotice}
         </div>
         <div className="flex items-center gap-1">
           <span>{lang === "id" ? "Terinspirasi dari" : "Inspired by"}</span>

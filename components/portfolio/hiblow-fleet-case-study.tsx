@@ -115,7 +115,12 @@ export function HiBlowFleetCaseStudy({
             <span>{period[lang]}</span>
           </p>
           {demoUrl && (
-            <a href={demoUrl} className={detailActionStyles.outline}>
+            <a
+              href={demoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={detailActionStyles.outline}
+            >
               <LetterRoll text={demoLink[lang]} {...detailActionRollProps} />
               <ExternalLink aria-hidden="true" className="size-4" />
             </a>

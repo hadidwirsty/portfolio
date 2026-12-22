@@ -3,7 +3,12 @@
 import { SectionHeading } from "@/components/section-heading"
 import { Card, CardContent } from "@/components/ui/card"
 import { FeaturePanelBackground } from "@/components/ui/feature-panel-background"
-import { achievements, himakomLeadership, nav } from "@/lib/cv-data"
+import {
+  achievements,
+  himakomLeadership,
+  kknVolunteering,
+  nav,
+} from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 
 function AchievementsSection() {
@@ -18,6 +23,11 @@ function AchievementsSection() {
       title: himakomLeadership.role[lang],
       name: himakomLeadership.org,
       period: himakomLeadership.period,
+    },
+    {
+      title: kknVolunteering.role[lang],
+      name: kknVolunteering.org,
+      period: kknVolunteering.period[lang],
     },
   ]
 

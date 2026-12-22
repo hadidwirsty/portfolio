@@ -323,6 +323,7 @@ export function PlayfulFooter() {
   const copyEmailText = useT(ui.copyEmail)
   const copiedText = useT(ui.copied)
   const backToTopText = useT(ui.backToTop)
+  const copyrightNotice = useT(ui.copyrightNotice)
 
   const [copied, setCopied] = React.useState(false)
 
@@ -691,7 +692,9 @@ export function PlayfulFooter() {
 
         {/* Bottom Footer */}
         <div className="relative z-10 flex flex-col-reverse items-center justify-between gap-4 border-t border-border/50 pt-4 text-center font-mono text-xs text-muted-foreground sm:flex-row sm:pt-5 sm:text-left">
-          <div>© 2026 {profile.name}. All rights reserved.</div>
+          <div>
+            © 2026 {profile.name}. {copyrightNotice}
+          </div>
           <button
             type="button"
             onClick={handleScrollToTop}
