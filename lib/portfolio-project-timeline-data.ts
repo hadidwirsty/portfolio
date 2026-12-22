@@ -279,7 +279,7 @@ function buildProjectTimelineItems(): ProjectTimelineItem[] {
       shortDescription: cvProject.shortDescription,
       techStack: meta.techStack,
       coverImage: meta.coverImage,
-      imagePosition: meta.imagePosition,
+      imagePosition: meta.imagePosition ?? "86% top",
     })
   }
 

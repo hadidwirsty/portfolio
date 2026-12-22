@@ -136,7 +136,7 @@ export function FolderBentoCard({
         <div className="absolute inset-0 size-full overflow-hidden bg-neutral-900">
           {resolvedCoverImage ? (
             <motion.div
-              className="absolute inset-0 size-full"
+              className="absolute inset-x-0 top-0 h-2/3"
               animate={{
                 scale: isLifted ? 1.05 : 1,
               }}
