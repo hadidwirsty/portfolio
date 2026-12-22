@@ -1,3 +1,4 @@
+import { PlayfulFooter } from "@/components/playful-footer"
 import { HiBlowFleetCaseStudy } from "@/components/portfolio/hiblow-fleet-case-study"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { bi } from "@/lib/cv-data"
@@ -17,7 +18,7 @@ export const metadata = createPageMetadata(
 
 export default function HiBlowFleetPage() {
   return (
-    <VexooSubpageShell currentSectionKey="portfolio">
+    <VexooSubpageShell currentSectionKey="portfolio" footer={<PlayfulFooter />}>
       <HiBlowFleetCaseStudy
         period={project.period}
         role={project.roleLabel}

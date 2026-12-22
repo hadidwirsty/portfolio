@@ -1,3 +1,4 @@
+import { PlayfulFooter } from "@/components/playful-footer"
 import { NetmonkCaseStudy } from "@/components/portfolio/netmonk-case-study"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { publicSelectedWorks } from "@/lib/public-portfolio-data"
@@ -12,7 +13,7 @@ export const metadata = createPageMetadata(
 
 export default function NetmonkPage() {
   return (
-    <VexooSubpageShell currentSectionKey="portfolio">
+    <VexooSubpageShell currentSectionKey="portfolio" footer={<PlayfulFooter />}>
       <NetmonkCaseStudy
         name={project.name}
         description={project.description}
