@@ -1434,7 +1434,7 @@ test("ticker pause is exposed as a native toggle only in the opt-in ticker", () 
     stack,
     /<button type="button" aria-label="Jeda teks berjalan" aria-pressed="false"/
   )
-  assert.ok(stack.includes("animation-play-state:paused"))
+  assert.ok(stack.includes("group-hover/ticker:paused"))
   assert.ok(!render(false).includes("<button"))
 })
 
