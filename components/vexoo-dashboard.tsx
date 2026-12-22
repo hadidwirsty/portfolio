@@ -74,7 +74,7 @@ function DashboardHeaderTicker({
   const locationMobile = `${location.split(",")[0].trim()} • ${timeString || "14:00"}`
 
   return (
-    <div className="relative flex h-7 items-center justify-center justify-self-center overflow-hidden md:h-8 [@media(any-pointer:coarse)]:max-[384px]:col-span-full [@media(any-pointer:coarse)]:max-[384px]:row-start-2">
+    <div className="relative flex h-7 items-center justify-center justify-self-center overflow-hidden md:h-8 any-pointer-coarse:max-[384px]:col-span-full any-pointer-coarse:max-[384px]:row-start-2">
       <AnimatePresence mode="wait">
         {tickerIndex === 0 && (
           <motion.div
@@ -238,7 +238,7 @@ export function VexooDashboard() {
             : { opacity: 1, y: 0 }
         }
         transition={{ duration: 0.4, ease: "easeOut" }}
-        className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] grid-rows-1 items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm [@media(any-pointer:coarse)]:max-[384px]:h-auto [@media(any-pointer:coarse)]:max-[384px]:grid-rows-none"
+        className="relative z-20 grid h-10 shrink-0 grid-cols-[auto_1fr_auto] grid-rows-1 items-center gap-1.5 font-sans text-xs tracking-tight sm:gap-3 md:h-12 md:grid-cols-[1fr_auto_1fr] md:gap-4 md:text-sm any-pointer-coarse:max-[384px]:h-auto any-pointer-coarse:max-[384px]:grid-rows-none"
       >
         {/* Left: Logo */}
         <div className="flex shrink-0 items-center justify-self-start">

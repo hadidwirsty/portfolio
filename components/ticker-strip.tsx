@@ -40,7 +40,7 @@ function PausableTickerStrip({
         <span className="sr-only motion-reduce:not-sr-only">{tickerText}</span>
         <div
           aria-hidden="true"
-          className="flex w-max animate-[stack-ticker-scroll_25s_linear_infinite] mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] whitespace-nowrap group-hover/ticker:[animation-play-state:paused] motion-reduce:hidden"
+          className="flex w-max animate-[stack-ticker-scroll_25s_linear_infinite] mask-[linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] whitespace-nowrap group-hover/ticker:paused motion-reduce:hidden"
           style={{ animationPlayState: isPaused ? "paused" : undefined }}
         >
           <span className="shrink-0 pr-8">{repeatedText}</span>

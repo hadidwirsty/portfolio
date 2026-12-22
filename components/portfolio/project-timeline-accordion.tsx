@@ -469,7 +469,7 @@ export function ProjectTimelineAccordion({
                   className={cn(
                     "group relative h-full shrink-0 overflow-hidden rounded-2xl text-left select-none",
                     "border transition-colors duration-200",
-                    "has-[:focus-visible]:outline-2 has-[:focus-visible]:-outline-offset-2 has-[:focus-visible]:outline-ring",
+                    "has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-ring",
                     isActive
                       ? "border-foreground/30 shadow-lg shadow-black/20"
                       : isSelected

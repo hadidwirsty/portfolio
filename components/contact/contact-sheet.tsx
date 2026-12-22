@@ -64,7 +64,7 @@ export function ContactSheet() {
       <FeaturePanelBackground />
 
       {/* Retain the vertical spacing previously occupied by the sheet labels. */}
-      <div className="relative z-10 grid flex-1 grid-cols-1 items-stretch gap-8 px-2 py-[3.4375rem] sm:px-4 sm:pt-16 sm:pb-17 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+      <div className="relative z-10 grid flex-1 grid-cols-1 items-stretch gap-8 px-2 py-13.75 sm:px-4 sm:pt-16 sm:pb-17 lg:grid-cols-12 lg:gap-8 xl:gap-10">
         <div className="my-auto flex flex-col justify-center gap-5 lg:col-span-4">
           <div className="flex items-center">
             <div className="group/badge inline-flex items-center gap-1.5 rounded-full border border-border/50 bg-foreground/5 px-2.5 py-0.5 font-pixel text-xs font-semibold tracking-wider text-muted-foreground shadow-2xs transition-all duration-300 select-none hover:border-border hover:bg-foreground/10 hover:text-foreground sm:gap-2 sm:px-3 sm:py-1">

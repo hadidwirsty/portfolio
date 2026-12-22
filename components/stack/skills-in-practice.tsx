@@ -164,7 +164,7 @@ export function SkillsInPractice({
                 <SelectGroup>
                   <SelectItem
                     value=""
-                    className="[@media(any-pointer:coarse)]:min-h-11"
+                    className="any-pointer-coarse:min-h-11"
                   >
                     {labels.clear}
                   </SelectItem>
@@ -179,7 +179,7 @@ export function SkillsInPractice({
                       <SelectItem
                         key={id}
                         value={id}
-                        className="[@media(any-pointer:coarse)]:min-h-11"
+                        className="any-pointer-coarse:min-h-11"
                       >
                         {name}
                       </SelectItem>

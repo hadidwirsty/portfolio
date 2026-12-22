@@ -38,7 +38,7 @@ export function ThemeSwitch({ className }: ThemeSwitchProps) {
       : resolvedTheme === "dark"
 
   return (
-    <div className="grid place-items-center [@media(any-pointer:coarse)]:size-11">
+    <div className="grid place-items-center any-pointer-coarse:size-11">
       {mounted ? (
         <Switch
           checked={checked}
@@ -50,7 +50,7 @@ export function ThemeSwitch({ className }: ThemeSwitchProps) {
           aria-label={themeLabel}
           title={themeLabel}
           className={cn(
-            "[@media(any-pointer:coarse)]:after:inset-auto [@media(any-pointer:coarse)]:after:top-1/2 [@media(any-pointer:coarse)]:after:left-1/2 [@media(any-pointer:coarse)]:after:size-11 [@media(any-pointer:coarse)]:after:-translate-1/2",
+            "any-pointer-coarse:after:inset-auto any-pointer-coarse:after:top-1/2 any-pointer-coarse:after:left-1/2 any-pointer-coarse:after:size-11 any-pointer-coarse:after:-translate-1/2",
             className
           )}
         />

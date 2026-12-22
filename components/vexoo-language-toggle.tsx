@@ -105,7 +105,7 @@ export function VexooLanguageToggle() {
         aria-expanded={isLangOpen}
         aria-label={languageLabel}
         title={`${languageLabel} (ID / EN)`}
-        className="group grid cursor-pointer place-items-center rounded-full [@media(any-pointer:coarse)]:size-11"
+        className="group grid cursor-pointer place-items-center rounded-full any-pointer-coarse:size-11"
       >
         <span
           className={cn(
@@ -161,7 +161,7 @@ export function VexooLanguageToggle() {
             }
             className="absolute top-full left-1/2 z-50 mt-2 origin-top -translate-x-1/2 min-[700px]:top-1/2 min-[700px]:right-full min-[700px]:left-auto min-[700px]:mt-0 min-[700px]:mr-2 min-[700px]:origin-right min-[700px]:translate-x-0 min-[700px]:-translate-y-1/2"
           >
-            <div className="relative flex h-7 items-center rounded-full border border-border/50 bg-background/95 p-0.5 font-sans text-xs shadow-xl backdrop-blur-md sm:h-8 [@media(any-pointer:coarse)]:h-auto [@media(any-pointer:coarse)]:gap-1">
+            <div className="relative flex h-7 items-center rounded-full border border-border/50 bg-background/95 p-0.5 font-sans text-xs shadow-xl backdrop-blur-md sm:h-8 any-pointer-coarse:h-auto any-pointer-coarse:gap-1">
               {/* Opsi ID */}
               <button
                 type="button"
@@ -170,7 +170,7 @@ export function VexooLanguageToggle() {
                 aria-pressed={lang === "id"}
                 onClick={() => handleSelectLang("id")}
                 className={cn(
-                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",
+                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 any-pointer-coarse:min-h-11 any-pointer-coarse:min-w-11",
                   lang === "id"
                     ? "font-semibold text-background"
                     : "text-muted-foreground hover:text-foreground"
@@ -203,7 +203,7 @@ export function VexooLanguageToggle() {
                 aria-pressed={lang === "en"}
                 onClick={() => handleSelectLang("en")}
                 className={cn(
-                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 [@media(any-pointer:coarse)]:min-h-11 [@media(any-pointer:coarse)]:min-w-11",
+                  "relative z-10 flex h-full cursor-pointer items-center justify-center px-2.5 font-medium transition-colors sm:px-3 any-pointer-coarse:min-h-11 any-pointer-coarse:min-w-11",
                   lang === "en"
                     ? "font-semibold text-background"
                     : "text-muted-foreground hover:text-foreground"
