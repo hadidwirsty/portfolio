@@ -82,8 +82,8 @@ test("selectors return the same relationships in either direction and handle uns
     assert.deepEqual(getProjectsForTechnology(id), expected, id)
     return expected.length > 0
   })
-  assert.equal(attributed.length, 25)
-  assert.equal(technologies.length - attributed.length, 11)
+  assert.equal(attributed.length, 26)
+  assert.equal(technologies.length - attributed.length, 10)
   assert.deepEqual(getProjectsForTechnology("rxjs"), ["imaps"])
   assert.deepEqual(getProjectsForTechnology("ant-design"), ["alisa"])
   assert.deepEqual(getProjectsForTechnology("vitest"), ["hiblow-fleet"])
@@ -192,7 +192,7 @@ test("P08 uses the approved public reference in the registry and both Portfolio 
   assert.ok(!Object.hasOwn(timeline, "projectEntryId"))
   assert.ok(!Object.hasOwn(timeline, "id"))
   assert.deepEqual(getTechnologiesForProject(ref), [
-    "typescript",
+    "javascript",
     "tailwind",
     "vue",
     "nuxt",

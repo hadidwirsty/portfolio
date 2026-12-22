@@ -505,7 +505,7 @@ test("Caterine documents the confirmed CAB workflows and current upload limits",
     approvals.description.en,
     /adding, reassigning, and removing reviewers and taking over reviews/
   )
-  assert.match(documents.description.en, /35 document types/)
+  assert.match(documents.description.en, /37 document types/)
   assert.match(documents.description.en, /10 MB limit per file and 10 MB total/)
 })
 
@@ -870,3 +870,26 @@ test(
     }
   }
 )
+
+test("Audit sync: HiBlow Fleet period, CIS JavaScript tag, and Netmonk without Docker", () => {
+  const hiblow = projects.find(({ id }) => id === "hiblow-fleet")
+  assert.ok(hiblow)
+  assert.deepStrictEqual(hiblow.period, {
+    id: "Sep 2026 – Sekarang",
+    en: "Sep 2026 – Present",
+  })
+  const hiblowTimeline = getProjectTimelineItemById("hiblow-fleet")
+  assert.equal(hiblowTimeline?.endMonth, "2026-12")
+
+  const cis = projects.find(({ id }) => id === "cis")
+  assert.ok(cis)
+  assert.ok(cis.tech.includes("JavaScript"))
+  assert.ok(!cis.tech.includes("TypeScript"))
+  const cisTimeline = getProjectTimelineItemById("cis")
+  assert.ok(cisTimeline?.techStack.includes("JavaScript"))
+  assert.ok(!cisTimeline?.techStack.includes("TypeScript"))
+
+  const netmonk = projects.find(({ id }) => id === "netmonk")
+  assert.ok(netmonk)
+  assert.ok(!netmonk.tech.includes("Docker"))
+})

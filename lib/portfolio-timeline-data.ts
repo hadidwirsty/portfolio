@@ -154,7 +154,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
   {
     id: "hiblow-fullstack",
     year: "2026",
-    period: bi("Sep 2026 – Okt 2026", "Sep 2026 – Oct 2026"),
+    period: bi("Sep 2026 – Sekarang", "Sep 2026 – Present"),
     badge: bi("Produk Mandiri", "Independent Full-Stack"),
     title: bi(
       "Full-Stack & Pure Domain Engine — HiBlow Fleet",

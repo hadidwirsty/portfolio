@@ -194,7 +194,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
     startYear: 2026,
     endYear: 2026,
     yearBadge: "'26",
-    techStack: ["Vue.js", "Nuxt 3", "TypeScript", "Tailwind CSS", "CSP"],
+    techStack: ["Vue.js", "Nuxt 3", "JavaScript", "Tailwind CSS", "CSP"],
     coverImage: "/images/portfolio/10-maintenance-operations.png",
   },
   {
@@ -216,7 +216,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
   {
     projectEntryId: "hiblow-fleet",
     startMonth: "2026-09",
-    endMonth: "2026-10",
+    endMonth: "2026-12",
     startYear: 2026,
     endYear: 2026,
     yearBadge: "'26",
@@ -249,7 +249,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
 ] as const
 
 /**
- * Builds the strictly sorted list of 14 chronological project timeline items
+ * Builds the strictly sorted list of 13 chronological project timeline items
  * mapped directly to the single source of truth in `lib/cv-professional-data.ts`.
  */
 function buildProjectTimelineItems(): ProjectTimelineItem[] {
@@ -287,7 +287,7 @@ function buildProjectTimelineItems(): ProjectTimelineItem[] {
 }
 
 /**
- * Exactly 14 chronological project timeline items, sorted from oldest to newest.
+ * Exactly 13 chronological project timeline items, sorted from oldest to newest.
  */
 export const projectTimelineItems: readonly ProjectTimelineItem[] =
   buildProjectTimelineItems()

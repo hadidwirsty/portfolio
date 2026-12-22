@@ -27,7 +27,7 @@ test("the picker projects all 92 public relations in Selected Works order", () =
   const all = publicSelectedWorks.filters.find(({ id }) => id === "all")
   assert.ok(all)
   assert.equal(publicSkillsInPractice.length, 6)
-  assert.equal(skillIds.size, 25)
+  assert.equal(skillIds.size, 26)
   assert.equal(skills.flatMap(({ projects }) => projects).length, 92)
   for (const skill of skills) {
     const related = new Set(getProjectsForTechnology(skill.id))

@@ -16,6 +16,16 @@ test("education has UGM CS entry with thesis details", () => {
     "https://etd.repository.ugm.ac.id/penelitian/detail/239217"
   )
   assert.strictEqual(ugm.period, "2020 – 2024")
+  assert.match(ugm.score.id, /Pujian \(Cum Laude\)/)
+  assert.match(ugm.score.en, /Cum Laude/)
+})
+
+test("volunteering KKN-PPM uses bilingual period labels", () => {
+  const kkn = volunteering[0]
+  assert.deepStrictEqual(kkn.period, {
+    id: "Jun 2023 – Agu 2023",
+    en: "Jun 2023 – Aug 2023",
+  })
 })
 
 test("achievements and organizations have valid structures", () => {

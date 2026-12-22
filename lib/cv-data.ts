@@ -336,7 +336,7 @@ export const education: EducationEntry[] = [
       "Bachelor's Degree in Computer Science (S.Kom.)"
     ),
     period: "2020 – 2024",
-    score: bi("3,74 / 4,00", "3.74 / 4.00"),
+    score: bi("3,74 / 4,00 — Pujian (Cum Laude)", "3.74 / 4.00 — Cum Laude"),
     thesis: {
       title: bi(
         "Keamanan Akses Embed Dashboard Metabase dengan JSON Web Token (JWT) pada Purwarupa Web Analytics Netmonk",
@@ -416,11 +416,11 @@ export const organizations: OrganizationEntry[] = [
   },
 ]
 
-export const volunteering: OrganizationEntry[] = [
+export const volunteering: { org: string; role: Bi; period: string | Bi }[] = [
   {
     org: "KKN-PPM UGM Periode II",
     role: bi("Mahasiswa Peserta", "Student Participant"),
-    period: "Jun 2023 – Aug 2023",
+    period: bi("Jun 2023 – Agu 2023", "Jun 2023 – Aug 2023"),
   },
   {
     org: "PPSMB UGM",

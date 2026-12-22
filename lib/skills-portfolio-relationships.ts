@@ -77,7 +77,7 @@ export const PUBLIC_PROJECT_TECHNOLOGIES = {
   ],
   imaps: ["typescript", "ng-zorro", "tailwind", "angular", "rxjs"],
   "enterprise-web-maintenance-operations": [
-    "typescript",
+    "javascript",
     "tailwind",
     "vue",
     "nuxt",

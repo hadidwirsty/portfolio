@@ -69,8 +69,8 @@ export const experience: ExperienceEntry[] = [
         "IS-WARE (Proof of Concept – PT KBI): Developed the frontend of a warehouse receipt prototype in a 2-week sprint for PT KBI (Danareksa Group), including inspection and insurance document workflows, receipt status history, and interfaces for 5 user roles."
       ),
       bi(
-        "Caterine (Change Management): Memelihara frontend Change Management Telkomsigma dengan Vue 3, TypeScript, dan Pinia. Mengerjakan penambahan, penugasan ulang, penghapusan, dan pengambilalihan peninjauan CAB. Mengembangkan alur matriks 35 jenis dokumen justifikasi dan menyesuaikan izin aksi koordinator.",
-        "Caterine (Change Management): Maintained Telkomsigma's Change Management frontend with Vue 3, TypeScript, and Pinia. Built CAB reviewer workflows for adding, reassigning, removing, and taking over reviews. Developed a justification workflow covering 35 document types and updated coordinator permissions."
+        "Caterine (Change Management): Memelihara frontend Change Management Telkomsigma dengan Vue 3, TypeScript, dan Pinia. Mengerjakan penambahan, penugasan ulang, penghapusan, dan pengambilalihan peninjauan CAB. Mengembangkan alur matriks 37 jenis dokumen justifikasi dan menyesuaikan izin aksi koordinator.",
+        "Caterine (Change Management): Maintained Telkomsigma's Change Management frontend with Vue 3, TypeScript, and Pinia. Built CAB reviewer workflows for adding, reassigning, removing, and taking over reviews. Developed a justification workflow covering 37 document types and updated coordinator permissions."
       ),
       bi(
         "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dasbor Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
@@ -280,7 +280,7 @@ export const projects: ProjectEntry[] = [
   {
     id: "hiblow-fleet",
     name: "HiBlow Fleet",
-    period: bi("Sep 2026 – Okt 2026", "Sep 2026 – Oct 2026"),
+    period: bi("Sep 2026 – Sekarang", "Sep 2026 – Present"),
     company: bi(
       "Proyek Pribadi (Bisnis Keluarga)",
       "Personal Project (Family Business)"
@@ -798,7 +798,7 @@ export const projects: ProjectEntry[] = [
       "Vue.js",
       "Nuxt 2",
       "Nuxt 3",
-      "TypeScript",
+      "JavaScript",
       "Tailwind CSS",
       "Pinia",
       "Content Security Policy",
@@ -895,7 +895,7 @@ export const projects: ProjectEntry[] = [
     ),
     highlights: [
       {
-        value: "35",
+        value: "37",
         label: bi(
           "jenis dokumen justifikasi dalam matriks",
           "justification document types in the matrix"
@@ -910,8 +910,8 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Validasi dokumen risiko", "Risk document validation"),
-        "Mengembangkan alur matriks untuk 35 jenis dokumen justifikasi. Daftar dokumen tiap tiket dimuat dari API. Antarmuka menangani pratinjau dan unggahan sementara, dengan batas 10 MB per berkas dan 10 MB total.",
-        "Built a justification matrix workflow covering 35 document types. Each ticket loads its document requirements from the API. The interface supports previews and temporary uploads, with a 10 MB limit per file and 10 MB total."
+        "Mengembangkan alur matriks untuk 37 jenis dokumen justifikasi. Daftar dokumen tiap tiket dimuat dari API. Antarmuka menangani pratinjau dan unggahan sementara, dengan batas 10 MB per berkas dan 10 MB total.",
+        "Built a justification matrix workflow covering 37 document types. Each ticket loads its document requirements from the API. The interface supports previews and temporary uploads, with a 10 MB limit per file and 10 MB total."
       ),
       technicalDetail(
         bi("Pengelolaan dan filter tiket", "Ticket management and filters"),
@@ -1073,7 +1073,6 @@ export const projects: ProjectEntry[] = [
       "Mongoose",
       "Metabase BI",
       "JSON Web Token (JWT)",
-      "Docker",
     ],
   },
 ]
