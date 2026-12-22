@@ -6,7 +6,10 @@ import {
   FEATURED_PROJECT_IDS,
   ADDITIONAL_PROJECT_IDS,
 } from "../../lib/portfolio-experience-filter.ts"
-import { publicSelectedWorks } from "../../lib/public-portfolio-data.ts"
+import {
+  getPublicProjectRef,
+  publicSelectedWorks,
+} from "../../lib/public-portfolio-data.ts"
 
 const COMPONENT_PATH = path.resolve(
   process.cwd(),
@@ -30,11 +33,11 @@ test("portfolio-card-folder file exists and exports PortfolioCardFolder componen
 test("portfolio-card-folder curates exactly 6 featured projects in exact order", () => {
   const expectedSequence = [
     "hiblow-fleet",
-    "is-ware",
-    "alisa",
-    "wbs",
     "info-tender",
-    "imaps",
+    "wbs",
+    "caterine-cm",
+    "alisa",
+    "netmonk",
   ]
 
   assert.deepStrictEqual(
@@ -85,18 +88,23 @@ test("portfolio-card-folder includes expandable drawer for all 13 projects with 
 
   const additionalProjects = [
     "koridor",
-    "monara",
-    "cart",
-    "caterine-cm",
     "pis-mars",
     "cis",
-    "netmonk",
+    "is-ware",
+    "monara",
+    "cart",
+    "imaps",
   ]
 
   assert.deepStrictEqual(
     ADDITIONAL_PROJECT_IDS,
     additionalProjects,
     "additional projects must match required dataset"
+  )
+  assert.deepStrictEqual(
+    publicSelectedWorks.filters.find(({ id }) => id === "all")?.projectRefs,
+    [...FEATURED_PROJECT_IDS, ...additionalProjects].map(getPublicProjectRef),
+    "the client projection must keep the featured sequence first"
   )
 
   // Dynamic bilingual toggle labels supporting 13 projects

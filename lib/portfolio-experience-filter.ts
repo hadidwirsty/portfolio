@@ -55,21 +55,21 @@ export const PROJECT_WORK_AFFILIATION: Record<
 
 export const FEATURED_PROJECT_IDS = [
   "hiblow-fleet",
-  "is-ware",
-  "alisa",
-  "wbs",
   "info-tender",
-  "imaps",
+  "wbs",
+  "caterine-cm",
+  "alisa",
+  "netmonk",
 ] as const
 
 export const ADDITIONAL_PROJECT_IDS = [
   "koridor",
-  "monara",
-  "cart",
-  "caterine-cm",
   "pis-mars",
   "cis",
-  "netmonk",
+  "is-ware",
+  "monara",
+  "cart",
+  "imaps",
 ] as const
 
 // ---------------------------------------------------------------------------

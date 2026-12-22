@@ -72,8 +72,11 @@ test("only public project fragments and attributed technology fragments resolve"
 
 test("a project target retains a filter when visible and otherwise falls back to All", () => {
   const { filters } = publicSelectedWorks
-  assert.equal(getProjectTargetFilter(filters, "featured", "imaps"), "featured")
-  assert.equal(getProjectTargetFilter(filters, "featured", p08), "all")
+  assert.equal(
+    getProjectTargetFilter(filters, "featured", "netmonk"),
+    "featured"
+  )
+  assert.equal(getProjectTargetFilter(filters, "featured", "imaps"), "all")
   assert.equal(
     getProjectTargetFilter(filters, "telkomsigma", p08),
     "telkomsigma"

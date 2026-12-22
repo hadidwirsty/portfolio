@@ -60,11 +60,11 @@ test("Featured filter returns exact 6 curated projects in predefined order", () 
 
   const expectedOrder = [
     "hiblow-fleet",
-    "is-ware",
-    "alisa",
-    "wbs",
     "info-tender",
-    "imaps",
+    "wbs",
+    "caterine-cm",
+    "alisa",
+    "netmonk",
   ]
 
   assert.deepStrictEqual(
@@ -83,10 +83,10 @@ test("All filter keeps Featured in the first six positions and adds the remainin
     "koridor",
     "pis-mars",
     "cis",
-    "caterine-cm",
+    "is-ware",
     "monara",
     "cart",
-    "netmonk",
+    "imaps",
   ])
   assert.deepEqual(new Set(allIds), new Set(projects.map(({ id }) => id)))
 })
