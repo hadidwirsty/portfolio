@@ -162,10 +162,7 @@ export function SkillsInPractice({
             <SelectContent align="start" alignItemWithTrigger={false}>
               {selected && (
                 <SelectGroup>
-                  <SelectItem
-                    value=""
-                    className="any-pointer-coarse:min-h-11"
-                  >
+                  <SelectItem value="" className="any-pointer-coarse:min-h-11">
                     {labels.clear}
                   </SelectItem>
                 </SelectGroup>
