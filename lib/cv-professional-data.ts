@@ -15,8 +15,8 @@ export type ExperienceEntry = {
 }
 
 export const netmonkInternship = bi(
-  "Saat magang pada 2023, saya mengembangkan halaman masuk, mengintegrasikan dasbor Metabase ke antarmuka, dan mengerjakan tampilan pemantauan pesanan layanan.",
-  "During my 2023 internship, I built the login page, embedded Metabase dashboards in the frontend, and worked on the service order-tracking screens."
+  "Saat magang pada 2023, saya memelihara antarmuka Netmonk HI. Untuk Netmonk Analytics, saya mengembangkan halaman masuk, menyematkan dasbor Metabase, dan mengerjakan tampilan pemantauan pesanan layanan.",
+  "During my 2023 internship, I maintained the Netmonk HI interface. For Netmonk Analytics, I built the login page, embedded Metabase dashboards, and worked on the service order-tracking screens."
 )
 
 export const netmonkThesis = bi(
@@ -40,10 +40,30 @@ export const experience: ExperienceEntry[] = [
       "I helped develop and maintain 10 enterprise web projects. My work covered frontend architecture, approval workflows, operational dashboards, and security improvements for existing applications."
     ),
     summary: bi(
-      "Untuk IMAPS, saya mengembangkan antarmuka inventaris dan persetujuan aset tetap bagi kantor cabang BPJS Kesehatan di berbagai wilayah. Saya memakai Next.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi antarmuka modular, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
-      "On IMAPS, I built fixed-asset inventory and approval interfaces for BPJS Kesehatan branch offices across regions. I used Next.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams. In cross-functional Agile/Scrum teams, I translated business requirements into modular interfaces, integrated APIs, and hardened client-side security."
+      "Saya mengembangkan dan memelihara antarmuka untuk 10 proyek web perusahaan bagi klien B2B dan unit internal Telkom Group dengan Next.js, React, Angular 18, Vue, dan Blazor. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi komponen yang dapat digunakan ulang, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
+      "I developed and maintained frontends for 10 enterprise web projects for B2B clients and internal Telkom Group teams using Next.js, React, Angular 18, Vue, and Blazor. In cross-functional Agile/Scrum teams, I translated business requirements into reusable components, integrated APIs, and improved client-side security."
     ),
     points: [
+      bi(
+        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dasbor Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
+        "Whistleblowing System (Internal WBS): Developed Telkomsigma's internal WBS interfaces with Next.js (App Router), React 19, TypeScript, and TanStack Query. Built Recharts dashboards, staged case review, multi-channel report registration, and questionnaires. Added client-side file type validation and integrated evidence uploads with the ClamAV scanning service."
+      ),
+      bi(
+        "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan fitur dasbor tiket dengan Recharts dan modul data master penyedia, kategori, serta shift untuk memantau sekitar 40 penyedia layanan selama periode siaga hari raya menggunakan Next.js (App Router) dan React 19. Menambahkan unggah bukti penanganan dan validasi jadwal shift.",
+        "MONARA 2.0 (Christmas, New Year & Ramadan Monitoring): Developed ticket dashboard features with Recharts and master data screens for providers, categories, and shifts used to monitor around 40 service providers during holiday standby operations using Next.js (App Router) and React 19. Added evidence uploads and shift schedule validation."
+      ),
+      bi(
+        "Info Tender (LPSE & SiRUP): Mengembangkan katalog tender LPSE pada 2025 dan menambahkan katalog SiRUP, dasbor Recharts, serta perbandingan berdampingan pada 2026. Mengintegrasikan pengaturan kata kunci dan kode KBLI dengan REST API serta pelacak durasi kunjungan berbasis rute.",
+        "Info Tender (LPSE & SiRUP): Developed the LPSE tender catalog in 2025 and added the SiRUP catalog, Recharts dashboards, and side-by-side comparisons in 2026. Integrated keyword and KBLI code settings with a REST API and built a route-based dwell tracker."
+      ),
+      bi(
+        "Alisa 2.0 (Smart Contracting): Mengembangkan konfigurasi kontrak untuk Infomedia Nusantara dengan React 19 dan Ant Design 5, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas serta pratinjau templat dari API. Berkontribusi pada konfigurasi modul jarak jauh dengan Module Federation serta navigasi bersama di Host Shell dengan Vite dan TanStack Router.",
+        "Alisa 2.0 (Smart Contracting): Developed contract configuration features for Infomedia Nusantara with React 19 and Ant Design 5, including drag-and-drop ordering for stages and approval roles and template previews loaded from an API. Contributed to Module Federation by configuring remote modules and shared Host Shell navigation with Vite and TanStack Router."
+      ),
+      bi(
+        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan antarmuka purwarupa resi gudang dalam sprint 2 minggu untuk proposal teknis PT KBI (Grup Danareksa) dengan Next.js 15 dan React 19. Membangun formulir bertahap, alur dokumen LPK dan asuransi, riwayat status resi, dan tampilan untuk 5 peran pengguna.",
+        "IS-WARE (Proof of Concept – PT KBI): Developed the frontend of a warehouse receipt prototype in a 2-week sprint for PT KBI (Danareksa Group) with Next.js 15 and React 19. Built multi-step forms, LPK inspection and insurance document workflows, receipt status history, and interfaces for 5 user roles."
+      ),
       bi(
         "IMAPS BPJS Kesehatan: Mengembangkan antarmuka inventaris dan persetujuan aset tetap bagi kantor cabang BPJS Kesehatan di berbagai wilayah dengan Angular 18, TypeScript, NG-ZORRO, dan RxJS. Mengerjakan detail aset, filter satuan kerja, usulan penghapusan, serta layar manajemen pengguna dan peran. Mengintegrasikan REST API untuk alur pengajuan dan persetujuan serta mengonfigurasi header anti-clickjacking.",
         "IMAPS BPJS Kesehatan: Built fixed-asset inventory and approval interfaces for BPJS Kesehatan branch offices across regions with Angular 18, TypeScript, NG-ZORRO, and RxJS. Built asset details, organization-unit filters, disposal proposal screens, and user and role management screens. Integrated REST APIs for submissions and approvals and configured anti-clickjacking headers."
@@ -53,28 +73,8 @@ export const experience: ExperienceEntry[] = [
         "CART (Continuous Automated Red Teaming): Maintained CART interfaces using Nuxt 3, Vue.js, TypeScript, and Pinia. Improved package settings, client domain management, and dialogs to create, view, edit, and delete scan templates. Integrated forms with REST APIs and schema validation using Vee-Validate and Yup."
       ),
       bi(
-        "Info Tender (LPSE & SiRUP): Mengembangkan katalog tender LPSE pada 2025 dan menambahkan katalog SiRUP, dasbor Recharts, serta perbandingan berdampingan pada 2026. Mengintegrasikan pengaturan kata kunci dan kode KBLI dengan REST API serta pelacak durasi kunjungan berbasis rute.",
-        "Info Tender (LPSE & SiRUP): Developed the LPSE tender catalog in 2025 and added the SiRUP catalog, Recharts dashboards, and side-by-side comparisons in 2026. Integrated keyword and KBLI code settings with a REST API and built a route-based dwell tracker."
-      ),
-      bi(
-        "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan fitur dasbor tiket dengan Recharts dan modul data master penyedia, kategori, serta shift untuk memantau sekitar 40 penyedia layanan selama periode siaga hari raya menggunakan Next.js (App Router) dan React 19. Menambahkan unggah bukti penanganan dan validasi jadwal shift.",
-        "MONARA 2.0 (Christmas, New Year & Ramadan Monitoring): Developed ticket dashboard features with Recharts and master data screens for providers, categories, and shifts used to monitor around 40 service providers during holiday standby operations using Next.js (App Router) and React 19. Added evidence uploads and shift schedule validation."
-      ),
-      bi(
-        "Alisa 2.0 (Smart Contracting): Mengembangkan konfigurasi kontrak untuk Infomedia Nusantara, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas serta pratinjau template dari layanan. Berkontribusi pada konfigurasi Module Federation dan navigasi bersama di Host Shell dengan Vite dan TanStack Router.",
-        "Alisa 2.0 (Smart Contracting): Developed contract configuration features for Infomedia Nusantara, including drag-and-drop ordering for stages and approval roles and template previews loaded from an API. Contributed to Module Federation configuration and shared navigation in the Host Shell with Vite and TanStack Router."
-      ),
-      bi(
-        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan frontend purwarupa resi gudang dalam sprint 2 minggu untuk proposal teknis PT KBI (Grup Danareksa), termasuk alur dokumen LPK dan asuransi, riwayat status resi, dan tampilan untuk 5 peran pengguna.",
-        "IS-WARE (Proof of Concept – PT KBI): Developed the frontend of a warehouse receipt prototype in a 2-week sprint for PT KBI (Danareksa Group), including inspection and insurance document workflows, receipt status history, and interfaces for 5 user roles."
-      ),
-      bi(
         "Caterine (Change Management): Memelihara frontend Change Management Telkomsigma dengan Vue 3, TypeScript, dan Pinia. Mengerjakan penambahan, penugasan ulang, penghapusan, dan pengambilalihan peninjauan CAB. Mengembangkan alur matriks 37 jenis dokumen justifikasi dan menyesuaikan izin aksi koordinator.",
         "Caterine (Change Management): Maintained Telkomsigma's Change Management frontend with Vue 3, TypeScript, and Pinia. Built CAB reviewer workflows for adding, reassigning, removing, and taking over reviews. Developed a justification workflow covering 37 document types and updated coordinator permissions."
-      ),
-      bi(
-        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dasbor Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
-        "Whistleblowing System (Internal WBS): Developed Telkomsigma's internal WBS interfaces with Next.js (App Router), React 19, TypeScript, and TanStack Query. Built Recharts dashboards, staged case review, multi-channel report registration, and questionnaires. Added client-side file type validation and integrated evidence uploads with the ClamAV scanning service."
       ),
       bi(
         "PIS MARS (Pertamina International Shipping): Mengembangkan dan memelihara antarmuka portal serta CMS Pertamina International Shipping menggunakan C#, .NET 8, dan Blazor Server. Menstandarkan komponen dan kontrak parameter, memperbaiki penanganan parameter null dan serialisasi pada editor CMS, serta memperbarui navigasi StickyMenu.",
@@ -162,8 +162,8 @@ export const projects: ProjectEntry[] = [
       "Public transit case study portal with live simulations."
     ),
     description: bi(
-      "Portal dan simulasi aktif dengan data contoh untuk riwayat GPS bus dan pengamatan halte. Armada berawal dari latihan backend. Backend Armada masih tahap awal. Frontend Armada terpisah serta frontend dan backend Halte masih dalam rancangan.",
-      "The portal and simulations are live, using sample data for bus GPS history and station observations. Armada began as a backend exercise. The Armada backend is at an early stage. The separate Armada frontend and the Halte frontend and backend are still planned."
+      "Portal dan simulasi aktif menampilkan riwayat GPS bus dan pengamatan halte dengan data contoh, disertai diorama 3D. Layanan sisi server Armada berbasis Go masih tahap awal (pemeriksaan kesehatan layanan dan validasi lokasi), sedangkan antarmuka Armada terpisah serta antarmuka dan layanan sisi server Halte masih dalam rancangan.",
+      "The live portal features simulated bus GPS history, station observations, and an interactive 3D diorama. The Go-based Armada backend is at an early stage (health checks and location validation), while the separate Armada frontend and the Halte frontend and backend are still planned."
     ),
     role: bi(
       "Saya membangun portal Koridor, papan simulasi GPS dan pengamatan halte, serta diorama 3D. Saya juga mengerjakan SEO teknis, optimasi performa, dan rancangan arsitektur Armada dan Halte.",
@@ -309,8 +309,8 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Kalkulasi tarif dan keuangan", "Rates and financial calculations"),
-        "Membangun Pure Domain Engine untuk menghitung ongkos angkutan, mencatat potongan pajak, dan mengelola bagi hasil investor. Menambahkan pengujian otomatis dengan Vitest.",
-        "Built a Pure Domain Engine to calculate freight charges, record tax withholding, and manage investor profit sharing. Added automated testing with Vitest."
+        "Membuat modul terpisah dari antarmuka untuk menghitung ongkos angkutan dari entri tarif rute pabrik, mencatat potongan pajak, dan mengelola bagi hasil bulanan investor. Menambahkan pengujian otomatis dengan Vitest.",
+        "Built modules independent of the UI to calculate freight charges from factory-route tariff entries, record tax withholding, and manage monthly investor profit sharing. Added automated testing with Vitest."
       ),
       technicalDetail(
         bi("Basis data dan hak akses", "Database and access control"),

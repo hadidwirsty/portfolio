@@ -1,4 +1,4 @@
-import type { Bi } from "./cv-data.ts"
+import { education, type Bi } from "./cv-data.ts"
 
 const bi = (id: string, en: string): Bi => ({ id, en })
 
@@ -35,11 +35,11 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
   {
     id: "ugm-cs",
     year: "2020",
-    period: bi("2020 – 2024", "2020 – 2024"),
+    period: bi(education[0].period, education[0].period),
     badge: bi("Akademik & Fondasi", "Academic Foundations"),
     title: bi(
       "Sarjana Ilmu Komputer di Universitas Gadjah Mada",
-      "Bachelor of Computer Science at Universitas Gadjah Mada"
+      "Bachelor of Science in Computer Science at Universitas Gadjah Mada"
     ),
     institution: bi(
       "Universitas Gadjah Mada (UGM)",
@@ -157,21 +157,21 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     period: bi("Sep 2026 – Sekarang", "Sep 2026 – Present"),
     badge: bi("Produk Mandiri", "Independent Full-Stack"),
     title: bi(
-      "Full-Stack & Pure Domain Engine — HiBlow Fleet",
-      "Full-Stack & Pure Domain Engine — HiBlow Fleet"
+      "Aplikasi Web Full-Stack — HiBlow Fleet",
+      "Full-Stack Web Application — HiBlow Fleet"
     ),
     institution: bi(
       "Proyek Pribadi / Bisnis Keluarga",
       "Personal Project / Family Business"
     ),
     summary: bi(
-      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Membangun Pure Domain Engine untuk menghitung tarif angkutan berdasarkan entri tarif rute pabrik.",
-      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Built a Pure Domain Engine to calculate freight rates using factory-route tariff entries."
+      "Merancang dan mengembangkan aplikasi web full-stack operasional dan keuangan armada truk semen curah menggunakan Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, dan Drizzle ORM (PostgreSQL). Memisahkan modul kalkulasi tarif angkutan dari antarmuka agar aturannya dapat diuji otomatis dengan Vitest.",
+      "Designed and developed full-stack fleet operations and financial management for a bulk cement carrier using Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, and Drizzle ORM (PostgreSQL). Separated freight calculation modules from the UI so rules can be tested automatically with Vitest."
     ),
     highlights: [
       bi(
-        "Pengujian otomatis Pure Domain Engine dengan Vitest",
-        "Automated testing of the Pure Domain Engine with Vitest"
+        "Pengujian otomatis modul kalkulasi dengan Vitest",
+        "Automated testing of calculation modules with Vitest"
       ),
       bi(
         "Kalkulasi tarif angkutan otomatis berdasarkan katalog tarif rute",

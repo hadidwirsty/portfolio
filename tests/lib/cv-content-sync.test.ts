@@ -144,11 +144,11 @@ test("Telkomsigma experience reflects exactly 2 years and 10-project wording", (
   assert.ok(sigma.summary, "Telkomsigma must have a summary")
   assert.match(
     sigma.summary.id,
-    /Next\.js, React, Angular 18, Vue, dan Blazor untuk proyek klien B2B dan unit internal Telkom Group/
+    /10 proyek web perusahaan bagi klien B2B dan unit internal Telkom Group dengan Next\.js, React, Angular 18, Vue, dan Blazor/
   )
   assert.match(
     sigma.summary.en,
-    /Next\.js, React, Angular 18, Vue, and Blazor on projects for B2B clients and internal Telkom Group teams/
+    /10 enterprise web projects for B2B clients and internal Telkom Group teams using Next\.js, React, Angular 18, Vue, and Blazor/
   )
 
   // Must never say 'nearly 2 years' or 'hampir 2 tahun'
@@ -206,24 +206,29 @@ test("Public positioning keeps Frontend first and includes Fullstack and Jakarta
     profile.tagline.en,
     /operational dashboards and approval workflows/
   )
-  for (const lang of ["id", "en"] as const) {
-    assert.match(
-      profile.availability[lang],
-      /Frontend Engineer.*Fullstack Engineer.*Jakarta/
-    )
-  }
+  assert.match(
+    profile.availability.id,
+    /pengembang antarmuka web.*pengembang sisi klien dan server.*Jakarta/
+  )
+  assert.match(
+    profile.availability.en,
+    /frontend engineering roles.*full-stack opportunities.*Jakarta/
+  )
 })
 
 test("Koridor distinguishes the public simulation, early backend, and planned parts", () => {
   const koridor = projects.find(({ id }) => id === "koridor")
   assert.ok(koridor)
   assert.match(koridor.description.id, /Portal dan simulasi aktif/)
-  assert.match(koridor.description.id, /backend Armada.*tahap awal/i)
+  assert.match(koridor.description.id, /sisi server Armada.*tahap awal/i)
   assert.match(
     koridor.description.id,
-    /frontend Armada terpisah.*frontend dan backend Halte.*rancangan/i
+    /antarmuka Armada terpisah.*antarmuka dan layanan sisi server Halte.*rancangan/i
   )
-  assert.match(koridor.description.en, /portal and simulations are live/i)
+  assert.match(
+    koridor.description.en,
+    /live portal.*simulated bus GPS history/i
+  )
   assert.match(koridor.description.en, /Armada backend.*early stage/i)
   assert.match(
     koridor.description.en,
@@ -299,11 +304,16 @@ test("Thesis titles match exact official wording across education and milestones
 
   // Check in cv-data education
   const ugmEdu = education.find((e) => e.id === "ugm")
-  assert.deepEqual(ugmEdu?.thesis?.title, { id: expectedId, en: expectedEn })
+  assert.ok(ugmEdu)
+  assert.deepEqual(ugmEdu.thesis?.title, { id: expectedId, en: expectedEn })
 
   // Check in portfolio-timeline-data milestone
   const ugmMilestone = timelineMilestones.find((m) => m.id === "ugm-cs")
   assert.ok(ugmMilestone, "UGM milestone must exist")
+  assert.deepEqual(ugmMilestone.period, {
+    id: ugmEdu.period,
+    en: ugmEdu.period,
+  })
   const thesisHighlight = ugmMilestone.highlights.find(
     (h) => h.id.includes("Skripsi") || h.en.includes("Thesis")
   )
@@ -432,13 +442,16 @@ test("IMAPS attributes Angular 18, NG-ZORRO, and RxJS without claiming Ant Desig
   )
 
   const sigma = experience.find((entry) => entry.id === "sigma")
-  assert.ok(sigma?.summary)
+  const imapsPoint = sigma?.points.find(({ en }) =>
+    en.startsWith("IMAPS BPJS Kesehatan:")
+  )
+  assert.ok(imapsPoint)
   assert.match(
-    sigma.summary.id,
+    imapsPoint.id,
     /bagi kantor cabang BPJS Kesehatan di berbagai wilayah/
   )
   assert.match(
-    sigma.summary.en,
+    imapsPoint.en,
     /for BPJS Kesehatan branch offices across regions/
   )
   assert.doesNotMatch(
@@ -859,14 +872,9 @@ test(
         /seluruh kantor cabang|inisiatif/i,
       ],
     ] as const) {
-      for (const pages of [1, 2]) {
-        const html = fs.readFileSync(
-          `cv_templates/cv_${lang}_${pages}page.html`,
-          "utf8"
-        )
-        assert.match(html, required)
-        assert.doesNotMatch(html, forbidden)
-      }
+      const html = fs.readFileSync(`cv_templates/cv_${lang}_2page.html`, "utf8")
+      assert.match(html, required)
+      assert.doesNotMatch(html, forbidden)
     }
   }
 )

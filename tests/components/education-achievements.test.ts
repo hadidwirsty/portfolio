@@ -15,7 +15,11 @@ test("education has UGM CS entry with thesis details", () => {
     ugm.thesis?.url,
     "https://etd.repository.ugm.ac.id/penelitian/detail/239217"
   )
-  assert.strictEqual(ugm.period, "2020 – 2024")
+  assert.strictEqual(ugm.period, "Sep 2020 – Jul 2024")
+  assert.equal(
+    ugm.degree.en,
+    "Bachelor of Science in Computer Science (S.Kom.)"
+  )
   assert.match(ugm.score.id, /Pujian \(Cum Laude\)/)
   assert.match(ugm.score.en, /Cum Laude/)
 })

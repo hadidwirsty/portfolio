@@ -26,12 +26,12 @@ export const profile = {
     "I build operational dashboards and approval workflows with React, Next.js, and TypeScript."
   ),
   availability: bi(
-    "Posisi utama saya Frontend Engineer. Saya juga terbuka untuk posisi Fullstack Engineer, termasuk peluang di Jakarta.",
-    "My primary focus is Frontend Engineer. I’m also open to Fullstack Engineer roles, including opportunities in Jakarta."
+    "Saya mencari posisi pengembang antarmuka web serta terbuka untuk posisi pengembang sisi klien dan server, termasuk di Jakarta.",
+    "I am seeking frontend engineering roles and am also open to full-stack opportunities, including in Jakarta."
   ),
   summary: bi(
-    "Frontend Engineer lulusan Ilmu Komputer UGM (IPK 3,74/4,00) dengan 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun magang di Telkom Indonesia. Membangun antarmuka web modular dengan TypeScript, React, dan Next.js. Berpengalaman mengerjakan alur kerja enterprise, dasbor operasional, pengujian frontend dengan Vitest, dan keamanan sisi klien.",
-    "Frontend Engineer and UGM Computer Science graduate (GPA 3.74/4.00) with 2 years of professional experience at Telkomsigma and a 1-year internship at Telkom Indonesia. Builds modular web interfaces with TypeScript, React, and Next.js. Experience includes enterprise workflows, operational dashboards, frontend testing with Vitest, and client-side security."
+    "Saya pengembang antarmuka web lulusan Ilmu Komputer UGM dengan predikat Pujian (Cum Laude) dan IPK 3,74/4,00. Saya memiliki 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun magang di Telkom Indonesia, dengan fokus pada dasbor operasional dan alur persetujuan menggunakan TypeScript, React, dan Next.js.",
+    "I am a frontend engineer and UGM Computer Science graduate (Cum Laude, GPA 3.74/4.00) with 2 years of professional experience at Telkomsigma and a 1-year internship at Telkom Indonesia. I build operational dashboards and approval workflows with TypeScript, React, and Next.js."
   ),
   email: "m.hadid.2001@gmail.com",
   linkedin: {
@@ -218,7 +218,7 @@ export const subpages = {
   about: {
     title: bi("Tentang", "About"),
     description: bi(
-      "Saya mengembangkan dasbor operasional dan alur persetujuan untuk aplikasi web enterprise. Fokus saya adalah membangun antarmuka dengan TypeScript, React, dan Next.js untuk membantu tim memantau pekerjaan dan memproses pengajuan.",
+      "Saya mengembangkan dasbor operasional dan alur persetujuan untuk aplikasi web perusahaan. Fokus saya adalah membangun antarmuka dengan TypeScript, React, dan Next.js untuk membantu tim memantau pekerjaan dan memproses pengajuan.",
       "I build operational dashboards and approval workflows for enterprise web applications. I use TypeScript, React, and Next.js to help teams track work and process requests."
     ),
   },
@@ -336,9 +336,9 @@ export const education: EducationEntry[] = [
     institution: "Universitas Gadjah Mada (UGM)",
     degree: bi(
       "Sarjana Ilmu Komputer (S.Kom.)",
-      "Bachelor's Degree in Computer Science (S.Kom.)"
+      "Bachelor of Science in Computer Science (S.Kom.)"
     ),
-    period: "2020 – 2024",
+    period: "Sep 2020 – Jul 2024",
     score: bi("3,74 / 4,00 — Pujian (Cum Laude)", "3.74 / 4.00 — Cum Laude"),
     thesis: {
       title: bi(
