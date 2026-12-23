@@ -81,6 +81,7 @@ function getGridPositions(
 export function StickerBoard() {
   const shouldReduceMotion = useReducedMotion() ?? false
   const areaLabel = useT(ui.stickerAreaLabel)
+  const boardTitle = useT(ui.stickerBoardTitle)
   const hintText = useT(ui.dragStickerHint)
   const shuffleLabel = useT(ui.shuffle)
   const tidyUpLabel = useT(ui.tidyUp)
@@ -238,7 +239,7 @@ export function StickerBoard() {
       <div className="relative mb-3 flex items-center justify-between gap-2 border-b border-border/50 pb-2.5">
         <div className="flex items-center gap-2">
           <span className="font-mono text-[10px] font-semibold tracking-wider text-muted-foreground uppercase sm:text-xs">
-            CUTTING MAT // 01
+            {`${boardTitle} // 01`}
           </span>
           <span className="hidden size-1 rounded-full bg-border sm:inline-block" />
           <span className="hidden font-mono text-xs text-muted-foreground/70 uppercase sm:inline-block">

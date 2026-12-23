@@ -1,3 +1,4 @@
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { PlayfulFooter } from "@/components/playful-footer"
 import { CertificationFolderGrid } from "@/components/stack/certification-folder-grid"
 import { TechStackHero } from "@/components/stack/tech-stack-hero"
@@ -25,6 +26,9 @@ export default function StackPage() {
 
   return (
     <VexooSubpageShell currentSectionKey="stack" footer={<PlayfulFooter />}>
+      <LocalizedPageTitle
+        title={bi(metadata.title, metadata.openGraph.title)}
+      />
       <div className="relative flex w-full flex-1 flex-col justify-between">
         <div className="relative flex w-full flex-col gap-12 sm:gap-16">
           {/* Tech Stack Hero with Kinetic Heading & Always-Visible Core Stack */}

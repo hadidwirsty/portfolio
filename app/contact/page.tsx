@@ -1,3 +1,4 @@
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { bi, subpages } from "@/lib/cv-data"
 import { createPageMetadata } from "@/lib/site-metadata"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
@@ -16,6 +17,9 @@ export const metadata = createPageMetadata(
 export default function ContactPage() {
   return (
     <VexooSubpageShell currentSectionKey="contact" footer={<PlayfulFooter />}>
+      <LocalizedPageTitle
+        title={bi(metadata.title, metadata.openGraph.title)}
+      />
       <ContactHero />
     </VexooSubpageShell>
   )

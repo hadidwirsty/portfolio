@@ -36,7 +36,7 @@ export function createPageMetadata(
   path: PublicPagePath,
   title: Bi | string,
   description: Bi
-): Metadata {
+) {
   const isCaseStudy =
     path === "/portfolio/netmonk" || path === "/portfolio/hiblow-fleet"
   const image = isCaseStudy ? projectCards[path] : portfolioCard
@@ -53,5 +53,5 @@ export function createPageMetadata(
       url: path,
       images: [{ ...image, width: 1200, height: 630 }],
     },
-  }
+  } satisfies Metadata
 }

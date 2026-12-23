@@ -1,3 +1,4 @@
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { bi, subpages } from "@/lib/cv-data"
 import { createPageMetadata } from "@/lib/site-metadata"
 import {
@@ -34,6 +35,9 @@ const caseStudies = [
 export default function PortfolioPage() {
   return (
     <VexooSubpageShell currentSectionKey="portfolio" footer={<PlayfulFooter />}>
+      <LocalizedPageTitle
+        title={bi(metadata.title, metadata.openGraph.title)}
+      />
       <div className="relative flex w-full flex-1 flex-col justify-between">
         <div className="relative flex w-full flex-col gap-4 sm:gap-6">
           <PortfolioHero caseStudies={caseStudies} />

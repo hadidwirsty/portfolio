@@ -135,6 +135,7 @@ export const ui = {
   score: bi("Skor", "Score"),
   thesis: bi("Skripsi", "Thesis"),
   copyrightNotice: bi("Hak Cipta Dilindungi.", "All rights reserved."),
+  framerTemplate: bi("Templat Framer", "Framer Template"),
   footerNote: bi(
     "Dibangun dengan Next.js, Tailwind CSS, dan shadcn/ui.",
     "Built with Next.js, Tailwind CSS, and shadcn/ui."
@@ -148,6 +149,7 @@ export const ui = {
   backToTop: bi("Kembali ke Atas", "Back to Top"),
   contactSubcopy: profile.availability,
   dragStickerHint: bi("Coba geser stikernya", "Try dragging the stickers"),
+  stickerBoardTitle: bi("Papan Stiker", "Sticker Board"),
   stickerBoardModes: {
     pile: bi("Tumpukan", "Pile"),
     tidy: bi("Kisi", "Grid"),

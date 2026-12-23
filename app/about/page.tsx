@@ -1,3 +1,4 @@
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { PlayfulFooter } from "@/components/playful-footer"
 import { AboutIntro } from "@/components/sections/about-intro"
 import { AchievementsSection } from "@/components/sections/achievements-section"
@@ -23,6 +24,9 @@ export const metadata = createPageMetadata(
 export default function AboutPage() {
   return (
     <VexooSubpageShell currentSectionKey="about" footer={<PlayfulFooter />}>
+      <LocalizedPageTitle
+        title={bi(metadata.title, metadata.openGraph.title)}
+      />
       <div id="top" className="flex w-full flex-1 flex-col justify-between">
         <div className="flex min-w-0 flex-col gap-9 pt-5 sm:gap-12 sm:pt-7 lg:gap-16 lg:pt-10">
           <AboutIntro />

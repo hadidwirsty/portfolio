@@ -125,6 +125,10 @@ test("Data Integrity: getProjectTimelineItemById returns item or undefined", () 
   assert.equal(nonExistent, undefined)
 })
 
+test("Info Tender displays the years of both contribution phases", () => {
+  assert.equal(getProjectTimelineItemById("info-tender")?.yearBadge, "'25–26")
+})
+
 // ---------------------------------------------------------------------------
 // 2. Chronological Sorting & Tie-Breaking Tests
 // ---------------------------------------------------------------------------

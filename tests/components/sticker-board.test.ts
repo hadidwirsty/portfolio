@@ -33,9 +33,10 @@ test("sticker-board renders cutting mat surface with grid, accents, and ruler ma
   // Cutting mat visual details: 24px grid, accent markings, ruler numbers
   assert.match(
     source,
-    /CUTTING MAT \/\/ 01/,
-    "sticker-board.tsx must display CUTTING MAT // 01 title"
+    /const boardTitle = useT\(ui\.stickerBoardTitle\)/,
+    "sticker-board.tsx must localize the board title"
   )
+  assert.match(source, /\$\{boardTitle\} \/\/ 01/)
   assert.match(
     source,
     /role=["']group["']/,

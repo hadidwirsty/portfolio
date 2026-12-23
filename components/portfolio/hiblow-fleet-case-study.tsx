@@ -15,6 +15,10 @@ import type { PublicProjectCard } from "@/lib/public-portfolio-data"
 
 const backLink = bi("Kembali ke portofolio", "Back to portfolio")
 const demoLink = bi("Lihat repositori demo", "View demo repository")
+const demoNote = bi(
+  "Keluarga saya memakai aplikasi ini secara privat. Repositori ini berisi demo yang dapat dijalankan secara lokal dengan 100% data sintetis.",
+  "My family uses the app privately. The repository contains a demo you can run locally with 100% synthetic data."
+)
 const heading = bi(
   "Dari ritase ke laporan armada",
   "From trip logs to fleet reports"
@@ -115,15 +119,20 @@ export function HiBlowFleetCaseStudy({
             <span>{period[lang]}</span>
           </p>
           {demoUrl && (
-            <a
-              href={demoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={detailActionStyles.outline}
-            >
-              <LetterRoll text={demoLink[lang]} {...detailActionRollProps} />
-              <ExternalLink aria-hidden="true" className="size-4" />
-            </a>
+            <div className="space-y-2">
+              <a
+                href={demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={detailActionStyles.outline}
+              >
+                <LetterRoll text={demoLink[lang]} {...detailActionRollProps} />
+                <ExternalLink aria-hidden="true" className="size-4" />
+              </a>
+              <p className="max-w-prose text-sm text-muted-foreground">
+                {demoNote[lang]}
+              </p>
+            </div>
           )}
         </div>
 

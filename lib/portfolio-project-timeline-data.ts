@@ -93,7 +93,7 @@ const PROJECT_CHRONOLOGICAL_METAS: readonly ProjectChronologicalMeta[] = [
     endMonth: "2026-08",
     startYear: 2025,
     endYear: 2026,
-    yearBadge: "'25",
+    yearBadge: "'25–26",
     techStack: [
       "React 18",
       "TypeScript",

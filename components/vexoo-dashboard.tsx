@@ -579,7 +579,7 @@ export function VexooDashboard() {
           >
             Vexoo
           </a>
-          <span>Framer Template</span>
+          <span>{ui.framerTemplate[lang]}</span>
         </div>
       </motion.footer>
     </div>

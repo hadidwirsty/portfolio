@@ -405,7 +405,7 @@ const CATEGORY_HEADER_MAP: Record<string, CategoryHeaderCopy> = {
     },
   },
   "dev-tools-cloud": {
-    title: { id: "Tools & Cloud", en: "Tools & Cloud" },
+    title: { id: "Peralatan & Komputasi Awan", en: "Tools & Cloud" },
     subtitle: {
       id: "GitLab, Toolchain & Cloud",
       en: "GitLab, Toolchains & Cloud",

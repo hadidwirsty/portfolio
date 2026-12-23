@@ -1,3 +1,4 @@
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { VexooDashboard } from "@/components/vexoo-dashboard"
 import { bi, profile } from "@/lib/cv-data"
 import { createPageMetadata } from "@/lib/site-metadata"
@@ -15,5 +16,12 @@ export const metadata = createPageMetadata(
 )
 
 export default function Page() {
-  return <VexooDashboard />
+  return (
+    <>
+      <LocalizedPageTitle
+        title={bi(metadata.title, metadata.openGraph.title)}
+      />
+      <VexooDashboard />
+    </>
+  )
 }

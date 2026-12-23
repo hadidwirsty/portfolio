@@ -1,9 +1,16 @@
 import type { Metadata } from "next"
 
+import { LocalizedPageTitle } from "@/components/localized-page-title"
 import { MaintenanceView } from "@/components/maintenance-view"
+import { bi } from "@/lib/cv-data"
+
+const title = bi(
+  "Halaman sedang diperbarui — Hadidwirsty",
+  "Page under maintenance — Hadidwirsty"
+)
 
 export const metadata: Metadata = {
-  title: "Halaman sedang diperbarui — Hadidwirsty",
+  title: title.id,
   description:
     "Halaman sedang diperbarui. Kembali ke beranda atau unduh CV dari halaman ini.",
   robots: {
@@ -13,5 +20,10 @@ export const metadata: Metadata = {
 }
 
 export default function MaintenancePage() {
-  return <MaintenanceView />
+  return (
+    <>
+      <LocalizedPageTitle title={title} />
+      <MaintenanceView />
+    </>
+  )
 }

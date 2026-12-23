@@ -6,7 +6,7 @@ import Image from "next/image"
 import { motion, useReducedMotion } from "framer-motion"
 import type { Transition } from "framer-motion"
 
-import { profile } from "@/lib/cv-data"
+import { profile, ui } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 import { cn } from "@/lib/utils"
 import { AsciiWaterReveal } from "@/components/ui/ascii-water-reveal"
@@ -218,7 +218,7 @@ export function StatusPage({
           >
             Vexoo
           </a>
-          <span>Framer Template</span>
+          <span>{ui.framerTemplate[lang]}</span>
         </div>
       </footer>
     </div>
