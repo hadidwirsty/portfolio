@@ -151,6 +151,10 @@ test("project detail offers the public link as its primary action and respects t
     publicSelectedWorks.projectsByRef.koridor.liveApp?.href,
     "https://koridor.vercel.app"
   )
+  assert.equal(
+    publicSelectedWorks.projectsByRef.netmonk.liveApp?.href,
+    "https://web-analytics.netmonk.id/login"
+  )
 })
 
 test("project-detail-dialog satisfies WAI-ARIA compliance with hidden DialogDescription", () => {

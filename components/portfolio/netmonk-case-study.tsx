@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 
+import { LiveProjectLink } from "@/components/portfolio/live-project-link"
 import {
   detailActionRollProps,
   detailActionStyles,
@@ -80,9 +81,10 @@ export function NetmonkCaseStudy({
   role,
   coverImage,
   highlights,
+  liveApp,
 }: Pick<
   PublicProjectCard,
-  "name" | "description" | "role" | "coverImage" | "highlights"
+  "name" | "description" | "role" | "coverImage" | "highlights" | "liveApp"
 >) {
   const { lang } = useLanguage()
   const introText = useT(description)
@@ -119,6 +121,7 @@ export function NetmonkCaseStudy({
           <p className="max-w-prose leading-relaxed text-muted-foreground">
             {introText}
           </p>
+          {liveApp && <LiveProjectLink app={liveApp} lang={lang} />}
           <a
             href={thesisUrl}
             target="_blank"

@@ -1078,5 +1078,13 @@ export const projects: ProjectEntry[] = [
       "Metabase BI",
       "JSON Web Token (JWT)",
     ],
+    liveApp: {
+      label: bi("Buka Portal Netmonk", "Open Netmonk Portal"),
+      href: "https://web-analytics.netmonk.id/login",
+      note: bi(
+        "Portal produksi Telkom Indonesia. Akses memerlukan akun.",
+        "Telkom Indonesia’s production portal. An account is required."
+      ),
+    },
   },
 ]

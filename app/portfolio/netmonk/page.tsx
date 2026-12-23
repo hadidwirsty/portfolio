@@ -25,6 +25,7 @@ export default function NetmonkPage() {
         role={project.role}
         coverImage={project.coverImage}
         highlights={project.highlights}
+        liveApp={project.liveApp}
       />
     </VexooSubpageShell>
   )
