@@ -16,7 +16,11 @@ export const metadata = createPageMetadata(
 
 export default function NetmonkPage() {
   return (
-    <VexooSubpageShell currentSectionKey="portfolio" footer={<PlayfulFooter />}>
+    <VexooSubpageShell
+      currentSectionKey="portfolio"
+      footer={<PlayfulFooter />}
+      compactTickerOnPortraitTablet
+    >
       <LocalizedPageTitle
         title={bi(metadata.title, metadata.openGraph.title)}
       />

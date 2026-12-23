@@ -11,16 +11,19 @@ import { VexooLanguageToggle } from "@/components/vexoo-language-toggle"
 import { ThemeSwitch } from "@/components/theme-switch"
 import { TickerStrip } from "@/components/ticker-strip"
 import { markDashboardVisited } from "@/lib/dashboard-visit"
+import { cn } from "@/lib/utils"
 
 export interface VexooSubpageShellProps {
   children: React.ReactNode
   footer?: React.ReactNode
   currentSectionKey?: string
+  compactTickerOnPortraitTablet?: boolean
 }
 
 export function VexooSubpageShell({
   children,
   footer,
+  compactTickerOnPortraitTablet = false,
 }: VexooSubpageShellProps) {
   React.useEffect(() => {
     markDashboardVisited()
@@ -85,7 +88,12 @@ export function VexooSubpageShell({
 
           <main className="relative z-10 flex min-h-0 flex-1 flex-col py-1.5 md:py-2 lg:pt-2 lg:pb-0">
             {children}
-            <div className="mt-auto py-6">
+            <div
+              className={cn(
+                "mt-auto pt-6 pb-6",
+                compactTickerOnPortraitTablet && "md:max-xl:portrait:pb-3.5"
+              )}
+            >
               <TickerStrip />
             </div>
           </main>
