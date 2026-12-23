@@ -19,9 +19,30 @@ export function LiveProjectLink({
   inDialog?: boolean
 }) {
   return (
+    <ProjectActionLink
+      href={app.href}
+      label={app.label[lang]}
+      note={app.note?.[lang]}
+      inDialog={inDialog}
+    />
+  )
+}
+
+export function ProjectActionLink({
+  href,
+  label,
+  note,
+  inDialog = false,
+}: {
+  href: string
+  label: string
+  note?: string
+  inDialog?: boolean
+}) {
+  return (
     <div className={cn("space-y-2", inDialog && "max-w-full text-center")}>
       <a
-        href={app.href}
+        href={href}
         target="_blank"
         rel="noopener noreferrer"
         className={cn(
@@ -30,21 +51,21 @@ export function LiveProjectLink({
         )}
       >
         <LetterRoll
-          text={app.label[lang]}
+          text={label}
           {...detailActionRollProps}
           breakLongWords
           style={{ width: "100%" }}
         />
         <ExternalLink aria-hidden="true" className="size-4" />
       </a>
-      {app.note && (
+      {note && (
         <p
           className={cn(
             "text-sm",
             inDialog ? "text-zinc-300" : "text-muted-foreground"
           )}
         >
-          {app.note[lang]}
+          {note}
         </p>
       )}
     </div>

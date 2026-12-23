@@ -3,6 +3,7 @@ import { PlayfulFooter } from "@/components/playful-footer"
 import { NetmonkCaseStudy } from "@/components/portfolio/netmonk-case-study"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { bi } from "@/lib/cv-data"
+import { netmonkInternship, netmonkThesis } from "@/lib/cv-professional-data"
 import { publicSelectedWorks } from "@/lib/public-portfolio-data"
 import { createPageMetadata } from "@/lib/site-metadata"
 
@@ -21,8 +22,8 @@ export default function NetmonkPage() {
       />
       <NetmonkCaseStudy
         name={project.name}
-        description={project.description}
-        role={project.role}
+        internship={netmonkInternship}
+        thesisProject={netmonkThesis}
         coverImage={project.coverImage}
         highlights={project.highlights}
         liveApp={project.liveApp}

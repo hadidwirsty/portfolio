@@ -14,12 +14,12 @@ export type ExperienceEntry = {
   projectIds: string[]
 }
 
-const netmonkInternship = bi(
+export const netmonkInternship = bi(
   "Saat magang pada 2023, saya mengembangkan halaman masuk, mengintegrasikan dasbor Metabase ke antarmuka, dan mengerjakan tampilan pemantauan pesanan layanan.",
   "During my 2023 internship, I built the login page, embedded Metabase dashboards in the frontend, and worked on the service order-tracking screens."
 )
 
-const netmonkThesis = bi(
+export const netmonkThesis = bi(
   "Untuk skripsi UGM pada 2024, saya membangun backend Express.js dan MongoDB, menambahkan pembaruan token sesi otomatis, dan memakai JWT bertanda tangan untuk akses dasbor Metabase tertanam.",
   "For my 2024 UGM thesis, I built the Express.js and MongoDB backend, added automatic session token renewal, and used signed JWTs to control access to embedded Metabase dashboards."
 )
