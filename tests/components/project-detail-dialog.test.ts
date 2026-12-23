@@ -147,14 +147,18 @@ test("project detail offers the public link as its primary action and respects t
     /\{project\.liveApp && \([\s\S]*?env\(safe-area-inset-bottom\)[\s\S]*?<LiveProjectLink app=\{project\.liveApp\} lang=\{lang\} inDialog/
   )
   assert.equal(source.match(/<DialogClose\s/g)?.length, 1)
+  const {
+    koridor,
+    "hiblow-fleet": hiblow,
+    netmonk,
+  } = publicSelectedWorks.projectsByRef
+  assert.equal(koridor.liveApp?.href, "https://koridor.vercel.app")
+  assert.equal(hiblow.liveApp?.href, "https://hiblow-fleet.vercel.app/login")
   assert.equal(
-    publicSelectedWorks.projectsByRef.koridor.liveApp?.href,
-    "https://koridor.vercel.app"
+    hiblow.repositoryLinks?.[0]?.href,
+    "https://github.com/hadidwirsty/hiblow-fleet-demo"
   )
-  assert.equal(
-    publicSelectedWorks.projectsByRef.netmonk.liveApp?.href,
-    "https://web-analytics.netmonk.id/login"
-  )
+  assert.equal(netmonk.liveApp?.href, "https://web-analytics.netmonk.id/login")
 })
 
 test("project-detail-dialog satisfies WAI-ARIA compliance with hidden DialogDescription", () => {

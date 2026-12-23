@@ -6,7 +6,6 @@ import { ArrowRight, Building2, Calendar, ExternalLink, X } from "lucide-react"
 
 import { LiveProjectLink } from "@/components/portfolio/live-project-link"
 import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
 import {
   detailActionRollProps,
   detailActionStyles,
@@ -290,9 +289,13 @@ export function ProjectDetailDialog({
                 project.repositoryLinks.length > 0)) && (
               <section className="space-y-4">
                 <h3 className="text-base font-semibold">
-                  {lang === "id"
-                    ? "Studi Kasus & Repositori"
-                    : "Case Studies & Repositories"}
+                  {project.caseStudyLinks?.length
+                    ? lang === "id"
+                      ? "Studi Kasus & Repositori"
+                      : "Case Studies & Repositories"
+                    : lang === "id"
+                      ? "Repositori"
+                      : "Repositories"}
                 </h3>
 
                 {project.caseStudyLinks &&
@@ -347,22 +350,6 @@ export function ProjectDetailDialog({
         {project.liveApp && (
           <div className="flex shrink-0 justify-center px-2 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-8">
             <LiveProjectLink app={project.liveApp} lang={lang} inDialog />
-          </div>
-        )}
-        {project.link && (
-          <div className="flex shrink-0 justify-center px-2 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-8">
-            <Button
-              className={detailActionStyles.primary}
-              render={
-                <a href={project.link} target="_blank" rel="noreferrer" />
-              }
-            >
-              <LetterRoll
-                text={lang === "id" ? "Kunjungi Proyek" : "Visit Project"}
-                {...detailActionRollProps}
-              />
-              <ExternalLink aria-hidden="true" className="size-4" />
-            </Button>
           </div>
         )}
       </DialogContent>

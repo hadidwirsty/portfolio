@@ -4,6 +4,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { ArrowLeft, ExternalLink } from "lucide-react"
 
+import { LiveProjectLink } from "@/components/portfolio/live-project-link"
 import {
   detailActionRollProps,
   detailActionStyles,
@@ -14,7 +15,6 @@ import { useLanguage } from "@/lib/language-context"
 import type { PublicProjectCard } from "@/lib/public-portfolio-data"
 
 const backLink = bi("Kembali ke portofolio", "Back to portfolio")
-const demoLink = bi("Lihat repositori demo", "View demo repository")
 const demoNote = bi(
   "Keluarga saya memakai aplikasi ini secara privat. Repositori ini berisi demo yang dapat dijalankan secara lokal dengan 100% data sintetis.",
   "My family uses the app privately. The repository contains a demo you can run locally with 100% synthetic data."
@@ -79,12 +79,14 @@ const decisions = [
 export function HiBlowFleetCaseStudy({
   period,
   role,
-  demoUrl,
+  demoRepository,
+  liveApp,
   highlights,
 }: {
   period: Bi
   role?: Bi
-  demoUrl?: string
+  demoRepository?: NonNullable<PublicProjectCard["repositoryLinks"]>[number]
+  liveApp: PublicProjectCard["liveApp"]
   highlights: PublicProjectCard["highlights"]
 }) {
   const { lang } = useLanguage()
@@ -118,15 +120,19 @@ export function HiBlowFleetCaseStudy({
             {role && <span>{role[lang]}</span>}
             <span>{period[lang]}</span>
           </p>
-          {demoUrl && (
+          {liveApp && <LiveProjectLink app={liveApp} lang={lang} />}
+          {demoRepository && (
             <div className="space-y-2">
               <a
-                href={demoUrl}
+                href={demoRepository.href}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={detailActionStyles.outline}
               >
-                <LetterRoll text={demoLink[lang]} {...detailActionRollProps} />
+                <LetterRoll
+                  text={demoRepository.label[lang]}
+                  {...detailActionRollProps}
+                />
                 <ExternalLink aria-hidden="true" className="size-4" />
               </a>
               <p className="max-w-prose text-sm text-muted-foreground">

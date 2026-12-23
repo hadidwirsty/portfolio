@@ -26,7 +26,8 @@ export default function HiBlowFleetPage() {
       <HiBlowFleetCaseStudy
         period={project.period}
         role={project.roleLabel}
-        demoUrl={project.link}
+        demoRepository={project.repositoryLinks?.[0]}
+        liveApp={project.liveApp}
         highlights={project.highlights}
       />
     </VexooSubpageShell>

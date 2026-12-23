@@ -149,7 +149,6 @@ export type ProjectEntry = {
   caseStudyLinks?: ProjectExternalLink[]
   repositoryLinks?: ProjectExternalLink[]
   liveApp?: ProjectExternalLink
-  link?: string
 }
 
 export const projects: ProjectEntry[] = [
@@ -343,7 +342,20 @@ export const projects: ProjectEntry[] = [
       "Vitest",
       "Zod",
     ],
-    link: "https://github.com/hadidwirsty/hiblow-fleet-demo",
+    liveApp: {
+      label: bi("Buka Portal Produksi", "Open Production Portal"),
+      href: "https://hiblow-fleet.vercel.app/login",
+      note: bi(
+        "Akses terbatas untuk operasional armada keluarga.",
+        "Access is restricted to family fleet operations."
+      ),
+    },
+    repositoryLinks: [
+      {
+        label: bi("Lihat repositori demo", "View demo repository"),
+        href: "https://github.com/hadidwirsty/hiblow-fleet-demo",
+      },
+    ],
   },
   {
     id: "is-ware",

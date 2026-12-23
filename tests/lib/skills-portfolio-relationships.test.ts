@@ -167,7 +167,6 @@ test("Portfolio projection retains filters, sort order and display data using pu
     assert.deepEqual(card.technicalDetails, p.technicalDetails)
     assert.deepEqual(card.tech, p.tech)
     assert.equal(card.liveApp, p.liveApp)
-    assert.equal(card.link, p.link)
     assert.ok(!Object.hasOwn(card, "id"))
   }
 })
