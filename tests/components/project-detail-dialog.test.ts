@@ -144,10 +144,13 @@ test("project detail offers the public link as its primary action and respects t
   const source = fs.readFileSync(COMPONENT_PATH, "utf-8")
   assert.match(
     source,
-    /\{project\.link && \([\s\S]*?env\(safe-area-inset-bottom\)[\s\S]*?<Button\s+className=[\s\S]*?<a href=\{project\.link\} target="_blank" rel="noreferrer"/
+    /\{project\.liveApp && \([\s\S]*?env\(safe-area-inset-bottom\)[\s\S]*?<LiveProjectLink app=\{project\.liveApp\} lang=\{lang\} inDialog/
   )
-  assert.match(source, /Kunjungi Proyek.*Visit Project/)
   assert.equal(source.match(/<DialogClose\s/g)?.length, 1)
+  assert.equal(
+    publicSelectedWorks.projectsByRef.koridor.liveApp?.href,
+    "https://koridor.vercel.app"
+  )
 })
 
 test("project-detail-dialog satisfies WAI-ARIA compliance with hidden DialogDescription", () => {

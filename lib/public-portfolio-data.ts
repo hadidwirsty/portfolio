@@ -67,6 +67,7 @@ const projectCards = projects.map((project) => {
     technologyLinks: getProjectTechnologyLinks(ref, project.tech),
     caseStudyLinks: project.caseStudyLinks,
     repositoryLinks: project.repositoryLinks,
+    liveApp: project.liveApp,
     link: project.link,
     coverImage: timeline?.coverImage,
     imagePosition: timeline?.imagePosition,

@@ -4,6 +4,7 @@ import * as React from "react"
 import Link from "next/link"
 import { ArrowRight, Building2, Calendar, ExternalLink, X } from "lucide-react"
 
+import { LiveProjectLink } from "@/components/portfolio/live-project-link"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -343,6 +344,11 @@ export function ProjectDetailDialog({
           </div>
         </div>
 
+        {project.liveApp && (
+          <div className="flex shrink-0 justify-center px-2 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-8">
+            <LiveProjectLink app={project.liveApp} lang={lang} inDialog />
+          </div>
+        )}
         {project.link && (
           <div className="flex shrink-0 justify-center px-2 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:px-8">
             <Button

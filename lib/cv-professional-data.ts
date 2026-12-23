@@ -148,6 +148,7 @@ export type ProjectEntry = {
   technicalDetails?: ProjectTechnicalDetail[]
   caseStudyLinks?: ProjectExternalLink[]
   repositoryLinks?: ProjectExternalLink[]
+  liveApp?: ProjectExternalLink
   link?: string
 }
 
@@ -275,7 +276,10 @@ export const projects: ProjectEntry[] = [
         note: bi("Dalam rancangan", "Planned"),
       },
     ],
-    link: "https://koridor.vercel.app",
+    liveApp: {
+      label: bi("Kunjungi Proyek", "Visit Project"),
+      href: "https://koridor.vercel.app",
+    },
   },
   {
     id: "hiblow-fleet",
