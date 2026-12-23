@@ -46,7 +46,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       "Universitas Gadjah Mada (UGM)"
     ),
     summary: bi(
-      "Lulus dengan predikat Cum Laude (IPK 3,74/4,00). Menyelesaikan skripsi tentang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan pada purwarupa analitik Netmonk yang menggunakan backend yang dikembangkan sendiri.",
+      "Lulus dengan predikat Cum Laude (IPK 3,74/4,00). Menyelesaikan skripsi tentang pengamanan akses dashboard Metabase yang disematkan dengan signed JWT pada prototype analitik Netmonk yang menggunakan backend yang dikembangkan sendiri.",
       "Graduated with honors (GPA 3.74/4.00). Completed an undergraduate thesis on securing embedded Metabase dashboards with signed JWTs in a Netmonk Analytics prototype with a self-developed backend."
     ),
     highlights: [
@@ -73,7 +73,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
     ),
     institution: bi("Telkom Indonesia", "Telkom Indonesia"),
     summary: bi(
-      "Memelihara antarmuka monitoring Netmonk HI pada awal magang, lalu mengerjakan halaman masuk, integrasi dasbor Metabase, dan tampilan pemantauan pesanan pada frontend Netmonk Analytics.",
+      "Memelihara antarmuka monitoring Netmonk HI pada awal magang, lalu mengerjakan halaman login, integrasi dashboard Metabase, dan tampilan pemantauan pesanan pada frontend Netmonk Analytics.",
       "Maintained the Netmonk HI monitoring interface early in the internship, then worked on the login page, Metabase dashboard integration, and service order tracking screens for the Netmonk Analytics frontend."
     ),
     highlights: [
@@ -82,7 +82,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
         "Netmonk HI monitoring interface maintenance"
       ),
       bi(
-        "Pengembangan awal purwarupa Netmonk Analytics",
+        "Pengembangan awal prototype Netmonk Analytics",
         "Early development of the Netmonk Analytics prototype"
       ),
     ],
@@ -132,7 +132,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
       "PT Sigma Cipta Caraka (Telkomsigma)"
     ),
     summary: bi(
-      "Berkontribusi dalam 10 proyek web enterprise bagi klien B2B dan Telkom Group yang mencakup pengembangan baru, modul fitur, purwarupa sistem (PoC), serta pemeliharaan aplikasi menggunakan Next.js, React, Angular 18, Vue, dan Blazor.",
+      "Berkontribusi dalam 10 proyek web enterprise bagi klien B2B dan Telkom Group yang mencakup pengembangan baru, modul fitur, prototype sistem (PoC), serta pemeliharaan aplikasi menggunakan Next.js, React, Angular 18, Vue, dan Blazor.",
       "Contributed to 10 enterprise web projects for B2B clients and Telkom Group spanning new development, feature modules, proof of concept (PoC), and application maintenance using Next.js, React, Angular 18, Vue, and Blazor."
     ),
     highlights: [
@@ -141,7 +141,7 @@ export const timelineMilestones: readonly TimelineMilestone[] = [
         "IMAPS BPJS Kesehatan (Angular 18 & NG-ZORRO) fixed asset lifecycle"
       ),
       bi(
-        "Frontend purwarupa IS-WARE untuk proposal PT KBI (Next.js 15, React 19)",
+        "Frontend prototype IS-WARE untuk proposal PT KBI (Next.js 15, React 19)",
         "IS-WARE prototype frontend for the PT KBI proposal (Next.js 15, React 19)"
       ),
       bi(

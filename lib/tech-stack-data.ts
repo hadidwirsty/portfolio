@@ -38,7 +38,7 @@ export const CORE_STACK: CoreStackItem[] = [
     icon:
       getTechStickerAsset("typescript").stickerPath ??
       "/icons/skills/typescript.svg",
-    role: bi("Arsitektur Bertipe Ketat", "Type-Safe Architecture"),
+    role: bi("Type-Safe Architecture", "Type-Safe Architecture"),
   },
   {
     name: "React",
@@ -79,7 +79,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "frontend-development",
     index: "01",
-    title: bi("Frontend Core & Framework", "Frontend Core & Frameworks"),
+    title: bi("Frontend Core & Frameworks", "Frontend Core & Frameworks"),
     description: bi(
       "Bahasa pemrograman dan framework utama untuk rekayasa antarmuka web modern yang cepat dan terukur.",
       "Core languages and frameworks for engineering high-performance, scalable web interfaces."
@@ -148,7 +148,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "ui-styling",
     index: "02",
-    title: bi("Antarmuka & Desain Sistem", "UI & Design Systems"),
+    title: bi("UI & Design Systems", "UI & Design Systems"),
     description: bi(
       "Sistem desain berbasis komponen modular, token warna modern, dan primitif aksesibel.",
       "Component-driven design systems, modern color tokens, and accessible primitives."
@@ -203,7 +203,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "state-data",
     index: "03",
-    title: bi("Manajemen State & Data", "State & Data Management"),
+    title: bi("State & Data Management", "State & Data Management"),
     description: bi(
       "Sinkronisasi cache server, penanganan formulir, tabel data enterprise, dan visualisasi interaktif.",
       "Server cache synchronization, high-performance forms, enterprise data tables, and interactive visualizations."
@@ -262,7 +262,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     id: "testing-security",
     index: "04",
     title: bi(
-      "Pengujian, Validasi & Keamanan",
+      "Testing, Validation & Security",
       "Testing, Validation & Security"
     ),
     description: bi(
@@ -320,7 +320,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     id: "cross-framework",
     index: "05",
     title: bi(
-      "Framework & Pemrograman Reaktif",
+      "Frameworks & Reactive Programming",
       "Frameworks & Reactive Programming"
     ),
     description: bi(
@@ -380,9 +380,9 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "dev-tools-cloud",
     index: "06",
-    title: bi("Peralatan Pengembang & Cloud", "Developer Tools & Cloud"),
+    title: bi("Developer Tools & Cloud", "Developer Tools & Cloud"),
     description: bi(
-      "Kolaborasi kode, kontrol versi terdistribusi, bundler berkecepatan tinggi, pengujian REST API, dan komputasi awan.",
+      "Kolaborasi kode, kontrol versi terdistribusi, bundler berkecepatan tinggi, pengujian REST API, dan cloud.",
       "Code collaboration, distributed version control, high-speed bundlers, REST API testing, and cloud fundamentals."
     ),
     techs: [

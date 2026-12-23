@@ -12,7 +12,7 @@ import type { PublicProjectCard } from "@/lib/public-portfolio-data"
 const thesisUrl = "https://etd.repository.ugm.ac.id/penelitian/detail/239217"
 const thesis = bi("Baca abstrak skripsi UGM", "Read the UGM thesis abstract")
 const subtitle = bi(
-  "Purwarupa pemantauan pesanan NCX dan Scone",
+  "Prototype pemantauan pesanan NCX dan Scone",
   "A prototype for tracking NCX and Scone orders"
 )
 const internshipLabel = bi(
@@ -63,11 +63,11 @@ const decisions = [
   },
   {
     title: bi(
-      "Batasi durasi akses dasbor",
+      "Batasi durasi akses dashboard",
       "Limit how long the dashboard can be accessed"
     ),
     description: bi(
-      "Server menerbitkan JWT bertanda tangan yang berlaku 10 menit untuk membatasi durasi akses dasbor Metabase tertanam.",
+      "Server menerbitkan signed JWT yang berlaku 10 menit untuk membatasi durasi akses dashboard Metabase yang disematkan.",
       "The server issues a signed JWT that expires after 10 minutes to limit access to embedded Metabase dashboards."
     ),
   },

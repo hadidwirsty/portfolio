@@ -21,7 +21,7 @@ const introduction = bi(
   "Saya merancang dan membangun HiBlow Fleet untuk menggantikan pencatatan manual perjalanan dan transaksi keuangan di usaha angkutan semen curah keluarga saya.",
   "I designed and built HiBlow Fleet to replace manual trip and financial records for my family’s bulk cement trucking business."
 )
-const role = bi("Pengembang sisi klien dan server", "Full-Stack Developer")
+const role = bi("Full-Stack Developer", "Full-Stack Developer")
 const workflowHeading = bi(
   "Alur pencatatan ritase",
   "The trip logging workflow"
@@ -45,7 +45,7 @@ const workflow = [
   {
     title: bi("Tinjau laporan", "Review the reports"),
     description: bi(
-      "Pengelola meninjau transaksi di dasbor. Investor membuka laporan bagi hasil miliknya setelah periode difinalisasi.",
+      "Pengelola meninjau transaksi di dashboard. Investor membuka laporan bagi hasil miliknya setelah periode difinalisasi.",
       "The operator reviews transactions in the dashboard. Investors can view their own profit-sharing reports once the period is finalized."
     ),
   },

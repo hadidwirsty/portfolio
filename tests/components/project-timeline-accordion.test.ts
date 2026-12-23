@@ -58,7 +58,7 @@ test("project-timeline-accordion renders a bilingual section heading", () => {
 
   assert.match(
     source,
-    /<h2[^>]*>[\s\S]*?Lini Masa Proyek[\s\S]*?Project Timeline/,
+    /<h2[^>]*>[\s\S]*?Linimasa Proyek[\s\S]*?Project Timeline/,
     "must render an h2 with both localized labels"
   )
 })

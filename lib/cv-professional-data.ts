@@ -15,12 +15,12 @@ export type ExperienceEntry = {
 }
 
 export const netmonkInternship = bi(
-  "Saat magang pada 2023, saya memelihara antarmuka Netmonk HI. Untuk Netmonk Analytics, saya mengembangkan halaman masuk, menyematkan dasbor Metabase, dan mengerjakan tampilan pemantauan pesanan layanan.",
+  "Saat magang pada 2023, saya memelihara antarmuka Netmonk HI. Untuk Netmonk Analytics, saya mengembangkan halaman login, menyematkan dashboard Metabase, dan mengerjakan tampilan pemantauan pesanan layanan.",
   "During my 2023 internship, I maintained the Netmonk HI interface. For Netmonk Analytics, I built the login page, embedded Metabase dashboards, and worked on the service order-tracking screens."
 )
 
 export const netmonkThesis = bi(
-  "Untuk skripsi UGM pada 2024, saya membangun backend Express.js dan MongoDB, menambahkan pembaruan token sesi otomatis, dan memakai JWT bertanda tangan untuk akses dasbor Metabase tertanam.",
+  "Untuk skripsi UGM pada 2024, saya membangun backend Express.js dan MongoDB, menambahkan pembaruan token sesi otomatis, dan memakai signed JWT untuk akses dashboard Metabase yang disematkan.",
   "For my 2024 UGM thesis, I built the Express.js and MongoDB backend, added automatic session token renewal, and used signed JWTs to control access to embedded Metabase dashboards."
 )
 
@@ -36,32 +36,32 @@ export const experience: ExperienceEntry[] = [
     ),
     employmentType: bi("Kontrak", "Contract"),
     overview: bi(
-      "Saya berkontribusi pada pengembangan dan pemeliharaan 10 proyek web enterprise. Pekerjaan saya mencakup arsitektur frontend, alur persetujuan, dasbor operasional, dan penguatan keamanan aplikasi.",
+      "Saya berkontribusi pada pengembangan dan pemeliharaan 10 proyek web enterprise. Pekerjaan saya mencakup arsitektur frontend, alur persetujuan, dashboard operasional, dan penguatan keamanan aplikasi.",
       "I helped develop and maintain 10 enterprise web projects. My work covered frontend architecture, approval workflows, operational dashboards, and security improvements for existing applications."
     ),
     summary: bi(
-      "Saya mengembangkan dan memelihara antarmuka untuk 10 proyek web perusahaan bagi klien B2B dan unit internal Telkom Group dengan Next.js, React, Angular 18, Vue, dan Blazor. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi komponen yang dapat digunakan ulang, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
+      "Saya mengembangkan dan memelihara antarmuka untuk 10 proyek web enterprise bagi klien B2B dan unit internal Telkom Group dengan Next.js, React, Angular 18, Vue, dan Blazor. Dalam tim Agile/Scrum lintas fungsi, saya menerjemahkan kebutuhan bisnis menjadi komponen yang dapat digunakan ulang, mengintegrasikan API, dan memperkuat keamanan sisi klien.",
       "I developed and maintained frontends for 10 enterprise web projects for B2B clients and internal Telkom Group teams using Next.js, React, Angular 18, Vue, and Blazor. In cross-functional Agile/Scrum teams, I translated business requirements into reusable components, integrated APIs, and improved client-side security."
     ),
     points: [
       bi(
-        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dasbor Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
+        "Whistleblowing System (WBS Internal): Mengembangkan antarmuka sistem internal WBS Telkomsigma dengan Next.js (App Router), React 19, TypeScript, dan TanStack Query. Membangun dashboard Recharts, penelaahan kasus bertahap, pencatatan laporan multikanal, dan kuesioner. Menambahkan validasi tipe berkas di frontend dan mengintegrasikan unggahan bukti dengan layanan pemindaian ClamAV.",
         "Whistleblowing System (Internal WBS): Developed Telkomsigma's internal WBS interfaces with Next.js (App Router), React 19, TypeScript, and TanStack Query. Built Recharts dashboards, staged case review, multi-channel report registration, and questionnaires. Added client-side file type validation and integrated evidence uploads with the ClamAV scanning service."
       ),
       bi(
-        "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan fitur dasbor tiket dengan Recharts dan modul data master penyedia, kategori, serta shift untuk memantau sekitar 40 penyedia layanan selama periode siaga hari raya menggunakan Next.js (App Router) dan React 19. Menambahkan unggah bukti penanganan dan validasi jadwal shift.",
+        "MONARA 2.0 (Monitoring Natal-Tahun Baru dan Ramadan): Mengembangkan fitur dashboard tiket dengan Recharts dan modul data master penyedia, kategori, serta shift untuk memantau sekitar 40 penyedia layanan selama periode siaga hari raya menggunakan Next.js (App Router) dan React 19. Menambahkan unggah bukti penanganan dan validasi jadwal shift.",
         "MONARA 2.0 (Christmas, New Year & Ramadan Monitoring): Developed ticket dashboard features with Recharts and master data screens for providers, categories, and shifts used to monitor around 40 service providers during holiday standby operations using Next.js (App Router) and React 19. Added evidence uploads and shift schedule validation."
       ),
       bi(
-        "Info Tender (LPSE & SiRUP): Mengembangkan katalog tender LPSE pada 2025 dan menambahkan katalog SiRUP, dasbor Recharts, serta perbandingan berdampingan pada 2026. Mengintegrasikan pengaturan kata kunci dan kode KBLI dengan REST API serta pelacak durasi kunjungan berbasis rute.",
+        "Info Tender (LPSE & SiRUP): Mengembangkan katalog tender LPSE pada 2025 dan menambahkan katalog SiRUP, dashboard Recharts, serta perbandingan berdampingan pada 2026. Mengintegrasikan pengaturan kata kunci dan kode KBLI dengan REST API serta pelacak durasi kunjungan per rute.",
         "Info Tender (LPSE & SiRUP): Developed the LPSE tender catalog in 2025 and added the SiRUP catalog, Recharts dashboards, and side-by-side comparisons in 2026. Integrated keyword and KBLI code settings with a REST API and built a route-based dwell tracker."
       ),
       bi(
-        "Alisa 2.0 (Smart Contracting): Mengembangkan konfigurasi kontrak untuk Infomedia Nusantara dengan React 19 dan Ant Design 5, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas serta pratinjau templat dari API. Berkontribusi pada konfigurasi modul jarak jauh dengan Module Federation serta navigasi bersama di Host Shell dengan Vite dan TanStack Router.",
+        "Alisa 2.0 (Smart Contracting): Mengembangkan konfigurasi kontrak untuk Infomedia Nusantara dengan React 19 dan Ant Design 5, termasuk pengurutan tahapan dan peran persetujuan dengan drag-and-drop serta pratinjau template dari API. Berkontribusi pada konfigurasi remote module dengan Module Federation serta navigasi bersama di Host Shell dengan Vite dan TanStack Router.",
         "Alisa 2.0 (Smart Contracting): Developed contract configuration features for Infomedia Nusantara with React 19 and Ant Design 5, including drag-and-drop ordering for stages and approval roles and template previews loaded from an API. Contributed to Module Federation by configuring remote modules and shared Host Shell navigation with Vite and TanStack Router."
       ),
       bi(
-        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan antarmuka purwarupa resi gudang dalam sprint 2 minggu untuk proposal teknis PT KBI (Grup Danareksa) dengan Next.js 15 dan React 19. Membangun formulir bertahap, alur dokumen LPK dan asuransi, riwayat status resi, dan tampilan untuk 5 peran pengguna.",
+        "IS-WARE (Proof of Concept – PT KBI): Mengembangkan antarmuka prototype resi gudang dalam sprint 2 minggu untuk proposal teknis PT KBI (Grup Danareksa) dengan Next.js 15 dan React 19. Membangun formulir bertahap, alur dokumen LPK dan asuransi, riwayat status resi, dan tampilan untuk 5 peran pengguna.",
         "IS-WARE (Proof of Concept – PT KBI): Developed the frontend of a warehouse receipt prototype in a 2-week sprint for PT KBI (Danareksa Group) with Next.js 15 and React 19. Built multi-step forms, LPK inspection and insurance document workflows, receipt status history, and interfaces for 5 user roles."
       ),
       bi(
@@ -81,7 +81,7 @@ export const experience: ExperienceEntry[] = [
         "PIS MARS (Pertamina International Shipping): Developed and maintained Pertamina International Shipping’s portal and CMS interfaces using C#, .NET 8, and Blazor Server. Standardized component and parameter contracts, improved null handling and serialization in the CMS editor, and updated StickyMenu navigation."
       ),
       bi(
-        "Pemeliharaan Aplikasi Web Enterprise & Portal Operasional: Memelihara dua aplikasi web enterprise berbasis Vue dan Nuxt. Memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan. Menyesuaikan header keamanan dan memvalidasi tujuan pengalihan login pada portal kemitraan.",
+        "Pemeliharaan Aplikasi Web Enterprise & Portal Operasional: Memelihara dua aplikasi web enterprise berbasis Vue dan Nuxt. Memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan. Menyesuaikan header keamanan dan memvalidasi tujuan redirect setelah login pada portal kemitraan.",
         "Enterprise Web Applications Maintenance & Operations Portal: Maintained two enterprise web applications built with Vue and Nuxt. Improved procurement workflows, data sanitization, and Node.js 22 SSR compatibility in the procurement application. Updated security headers and validated login redirect destinations in the partner portal."
       ),
     ],
@@ -162,7 +162,7 @@ export const projects: ProjectEntry[] = [
       "Public transit case study portal with live simulations."
     ),
     description: bi(
-      "Portal dan simulasi aktif menampilkan riwayat GPS bus dan pengamatan halte dengan data contoh, disertai diorama 3D. Layanan sisi server Armada berbasis Go masih tahap awal (pemeriksaan kesehatan layanan dan validasi lokasi), sedangkan antarmuka Armada terpisah serta antarmuka dan layanan sisi server Halte masih dalam rancangan.",
+      "Portal dan simulasi aktif menampilkan riwayat GPS bus dan pengamatan halte dengan data contoh, disertai diorama 3D. Backend Armada berbasis Go masih tahap awal (health check dan validasi lokasi), sedangkan frontend Armada yang terpisah serta frontend dan backend Halte masih dalam rancangan.",
       "The live portal features simulated bus GPS history, station observations, and an interactive 3D diorama. The Go-based Armada backend is at an early stage (health checks and location validation), while the separate Armada frontend and the Halte frontend and backend are still planned."
     ),
     role: bi(
@@ -191,7 +191,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Koridor Armada (rancangan)", "Koridor Armada (design)"),
-        "Backend Armada tahap awal dengan pemeriksaan kesehatan layanan dan validasi lokasi. Frontend terpisah, penyimpanan riwayat di PostgreSQL, dan batas area depot masih dirancang.",
+        "Backend Armada tahap awal dengan health check dan validasi lokasi. Frontend terpisah, penyimpanan riwayat di PostgreSQL, dan batas area depot masih dirancang.",
         "The early Armada backend implements a health check and location validation. The separate frontend, PostgreSQL trip history, and the depot geofence are planned."
       ),
       technicalDetail(
@@ -297,7 +297,7 @@ export const projects: ProjectEntry[] = [
       "A web app for managing a family-owned bulk cement trucking fleet. It replaced manual records for trips and financial transactions."
     ),
     role: bi(
-      "Saya merancang dan membangun aplikasi full-stack ini untuk bisnis keluarga, dari logika keuangan dan basis data hingga dasbor operasional.",
+      "Saya merancang dan membangun aplikasi full-stack ini untuk bisnis keluarga, dari logika keuangan dan basis data hingga dashboard operasional.",
       "I designed and built this full-stack app for my family’s business, from the financial logic and database to the operations dashboards."
     ),
     roleLabel: bi("Full-Stack Developer", "Full-Stack Developer"),
@@ -318,8 +318,8 @@ export const projects: ProjectEntry[] = [
         "Designed PostgreSQL database schemas with Drizzle ORM and implemented role-based access control (RBAC) using Better-Auth to separate administrative and investor access."
       ),
       technicalDetail(
-        bi("Dasbor operasional", "Operations dashboards"),
-        "Mengembangkan dasbor keuangan dan pemantauan armada dengan Recharts untuk menampilkan tren pendapatan dan pengeluaran bulanan, serta pengingat masa berlaku uji KIR dan STNK.",
+        bi("Dashboard operasional", "Operations dashboards"),
+        "Mengembangkan dashboard keuangan dan pemantauan armada dengan Recharts untuk menampilkan tren pendapatan dan pengeluaran bulanan, serta pengingat masa berlaku uji KIR dan STNK.",
         "Built financial and fleet monitoring dashboards with Recharts to visualize monthly revenue and expenses, along with KIR vehicle inspection and STNK registration renewal reminders."
       ),
       technicalDetail(
@@ -366,22 +366,22 @@ export const projects: ProjectEntry[] = [
       "PT Sigma Cipta Caraka (Client: PT KBI – Danareksa Group)"
     ),
     shortDescription: bi(
-      "Purwarupa untuk menerbitkan dan mengelola resi gudang.",
+      "Prototype untuk menerbitkan dan mengelola resi gudang.",
       "A prototype for issuing and managing warehouse receipts."
     ),
     description: bi(
-      "Purwarupa manajemen resi gudang untuk proposal teknis PT Kliring Berjangka Indonesia (Grup Danareksa). Alurnya mencakup penerbitan resi hingga verifikasi dokumen.",
+      "Prototype manajemen resi gudang untuk proposal teknis PT Kliring Berjangka Indonesia (Grup Danareksa). Alurnya mencakup penerbitan resi hingga verifikasi dokumen.",
       "A warehouse receipt prototype built for a technical proposal to PT Kliring Berjangka Indonesia. It covers receipt issuance through document verification."
     ),
     role: bi(
-      "Saya mengembangkan fondasi frontend dan alur penerbitan resi gudang pada purwarupa untuk proposal teknis PT KBI.",
+      "Saya mengembangkan fondasi frontend dan alur penerbitan resi gudang pada prototype untuk proposal teknis PT KBI.",
       "I built the frontend foundation and warehouse receipt issuance workflow of the prototype for PT KBI’s technical proposal."
     ),
     highlights: [
       {
         value: "2",
         label: bi(
-          "minggu pengerjaan purwarupa",
+          "minggu pengerjaan prototype",
           "weeks to deliver the prototype"
         ),
       },
@@ -463,7 +463,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Konfigurasi kontrak", "Contract configuration"),
-        "Mengembangkan pengaturan tipe kontrak dan alur kerja, termasuk pengurutan tahapan dan peran persetujuan dengan seret-lepas.",
+        "Mengembangkan pengaturan tipe kontrak dan alur kerja, termasuk pengurutan tahapan dan peran persetujuan dengan drag-and-drop.",
         "Developed contract type and workflow settings, including drag-and-drop ordering for stages and approval roles."
       ),
       technicalDetail(
@@ -473,7 +473,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Host Shell micro-frontend", "Micro-frontend Host Shell"),
-        "Berkontribusi pada konfigurasi Module Federation dan perutean dengan TanStack Router. Mengembangkan header, sidebar, dan breadcrumb bersama di Host Shell.",
+        "Berkontribusi pada konfigurasi Module Federation dan routing dengan TanStack Router. Mengembangkan header, sidebar, dan breadcrumb bersama di Host Shell.",
         "Contributed to Module Federation configuration and routing with TanStack Router. Developed the shared header, sidebar, and breadcrumbs in the Host Shell."
       ),
       technicalDetail(
@@ -515,8 +515,8 @@ export const projects: ProjectEntry[] = [
     ),
     technicalDetails: [
       technicalDetail(
-        bi("Dasbor pengaduan", "Reporting dashboards"),
-        "Mengembangkan dasbor analitik pengaduan WBS menggunakan Recharts untuk menampilkan rasio kasus terbukti (concern ratio), distribusi status, klasifikasi identitas pelapor, dan kanal pelaporan.",
+        bi("Dashboard pengaduan", "Reporting dashboards"),
+        "Mengembangkan dashboard analitik pengaduan WBS menggunakan Recharts untuk menampilkan rasio kasus terbukti (concern ratio), distribusi status, klasifikasi identitas pelapor, dan kanal pelaporan.",
         "Built WBS analytics dashboards with Recharts to show substantiated case ratios (concern ratio), case status distributions, reporter identity categories, and reporting channel breakdowns."
       ),
       technicalDetail(
@@ -531,7 +531,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Keamanan unggahan bukti", "Evidence upload security"),
-        "Menambahkan validasi tipe berkas di frontend melalui pemeriksaan tanda tangan biner (magic bytes) dan mengintegrasikan formulir unggahan bukti dengan layanan pemindaian ClamAV.",
+        "Menambahkan validasi tipe berkas di frontend melalui pemeriksaan magic bytes dan mengintegrasikan formulir unggahan bukti dengan layanan pemindaian ClamAV.",
         "Added client-side file type validation using file signatures (magic bytes) and integrated the evidence upload form with the ClamAV scanning service."
       ),
       technicalDetail(
@@ -564,7 +564,7 @@ export const projects: ProjectEntry[] = [
       "PT Sigma Cipta Caraka (Service Desk & IT Operations Team)"
     ),
     shortDescription: bi(
-      "Dasbor pemantauan tiket layanan TI selama Ramadan, Natal, dan Tahun Baru.",
+      "Dashboard pemantauan tiket layanan TI selama Ramadan, Natal, dan Tahun Baru.",
       "A dashboard for tracking IT service tickets during Ramadan, Christmas, and New Year."
     ),
     description: bi(
@@ -572,7 +572,7 @@ export const projects: ProjectEntry[] = [
       "A centralized web app used to monitor IT service tickets across around 40 service providers during Ramadan, Christmas, and New Year standby operations, with periodic data refreshes."
     ),
     role: bi(
-      "Saya mengembangkan fitur dasbor tiket, pencatatan kendala, dan data operasional pada Februari–Maret 2025, lalu memelihara antarmuka pada Desember 2025.",
+      "Saya mengembangkan fitur dashboard tiket, pencatatan kendala, dan data operasional pada Februari–Maret 2025, lalu memelihara antarmuka pada Desember 2025.",
       "I developed ticket dashboard, issue reporting, and operations data features in February–March 2025, then maintained the frontend in December 2025."
     ),
     highlights: [
@@ -586,7 +586,7 @@ export const projects: ProjectEntry[] = [
     ],
     technicalDetails: [
       technicalDetail(
-        bi("Dasbor tiket", "Ticket dashboards"),
+        bi("Dashboard tiket", "Ticket dashboards"),
         "Mengembangkan tampilan saat data kosong pada kartu pemantauan dan grafik Recharts.",
         "Built empty-data states for monitoring cards and Recharts visualizations."
       ),
@@ -649,7 +649,7 @@ export const projects: ProjectEntry[] = [
       "A public procurement app that combines LPSE and SiRUP data to help Sales Support and Presales teams find IT tenders and compare them with procurement plans."
     ),
     role: bi(
-      "Pada 2025, saya mengembangkan antarmuka pemantauan tender LPSE. Pada Juli–Agustus 2026, saya menambahkan katalog SiRUP, dasbor analitik, perbandingan tender, dan pengaturan pengambilan data.",
+      "Pada 2025, saya mengembangkan antarmuka pemantauan tender LPSE. Pada Juli–Agustus 2026, saya menambahkan katalog SiRUP, dashboard analitik, perbandingan tender, dan pengaturan pengambilan data.",
       "In 2025, I developed the LPSE tender monitoring interface. In July–August 2026, I added the SiRUP catalog, analytics dashboards, tender comparisons, and data collection settings."
     ),
     technicalDetails: [
@@ -660,7 +660,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Analitik pengadaan", "Procurement analytics"),
-        "Membuat dasbor analitik untuk memvisualisasikan pagu anggaran dan jumlah tender pemerintah menggunakan Recharts.",
+        "Membuat dashboard analitik untuk memvisualisasikan pagu anggaran dan jumlah tender pemerintah menggunakan Recharts.",
         "Built Recharts dashboards to visualize government procurement budgets and tender counts."
       ),
       technicalDetail(
@@ -670,7 +670,7 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi("Konfigurasi pengambilan data", "Data collection settings"),
-        "Mengembangkan pengaturan kata kunci pencarian dan kode KBLI untuk pengambilan data melalui REST API serta pelacak durasi kunjungan berbasis rute.",
+        "Mengembangkan pengaturan kata kunci pencarian dan kode KBLI untuk pengambilan data melalui REST API serta pelacak durasi kunjungan per rute.",
         "Built REST API-backed settings for search keywords and KBLI codes, and a route-based dwell tracker."
       ),
       technicalDetail(
@@ -757,7 +757,7 @@ export const projects: ProjectEntry[] = [
     period: bi("Mar 2026 – Sep 2026", "Mar 2026 – Sep 2026"),
     company: bi("Telkomsigma", "Telkomsigma"),
     shortDescription: bi(
-      "Pemeliharaan antarmuka dan keamanan dua aplikasi web perusahaan.",
+      "Pemeliharaan antarmuka dan keamanan dua aplikasi web enterprise.",
       "Frontend and security maintenance for two enterprise web applications."
     ),
     description: bi(
@@ -765,7 +765,7 @@ export const projects: ProjectEntry[] = [
       "Frontend maintenance and security updates across two Vue and Nuxt enterprise web applications: a procurement application (Nuxt 3) and a partner portal (Nuxt 2)."
     ),
     role: bi(
-      "Saya memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan, serta menyesuaikan header keamanan dan validasi tujuan pengalihan login pada portal kemitraan.",
+      "Saya memperbaiki alur pengadaan, sanitasi data, dan kompatibilitas SSR Node.js 22 pada aplikasi pengadaan, serta menyesuaikan header keamanan dan validasi tujuan redirect setelah login pada portal kemitraan.",
       "I improved procurement workflows, data sanitization, and Node.js 22 SSR compatibility in the procurement application, and updated security headers and login redirect validation in the partner portal."
     ),
     technicalDetails: [
@@ -779,10 +779,10 @@ export const projects: ProjectEntry[] = [
       ),
       technicalDetail(
         bi(
-          "Header keamanan dan pengalihan login (portal kemitraan)",
+          "Header keamanan dan redirect setelah login (portal kemitraan)",
           "Security headers and login redirects (partner portal)"
         ),
-        "Menyesuaikan header keamanan HTTP (termasuk konfigurasi CSP) serta memvalidasi tujuan pengalihan login pada portal kemitraan untuk mencegah pengalihan ke domain tidak sah (Open Redirect).",
+        "Menyesuaikan header keamanan HTTP (termasuk konfigurasi CSP) serta memvalidasi tujuan redirect setelah login pada portal kemitraan untuk mencegah open redirect ke domain yang tidak diizinkan.",
         "Updated HTTP security headers (including CSP configuration) and validated login redirect destinations in the partner portal to prevent unauthorized domain redirects (Open Redirect)."
       ),
       technicalDetail(
@@ -790,15 +790,15 @@ export const projects: ProjectEntry[] = [
           "Kompatibilitas SSR Node.js 22 (aplikasi pengadaan)",
           "Node.js 22 SSR compatibility (procurement app)"
         ),
-        "Membangun pelindung kompatibilitas Server-Side Rendering (SSR), termasuk mock aman untuk objek peramban (localStorage) dan pembungkus ClientOnly, guna menjaga stabilitas SSR aplikasi pengadaan di lingkungan Node.js 22.",
+        "Membangun pelindung kompatibilitas Server-Side Rendering (SSR), termasuk mock aman untuk objek peramban (localStorage) dan wrapper ClientOnly, guna menjaga stabilitas SSR aplikasi pengadaan di lingkungan Node.js 22.",
         "Built Server-Side Rendering (SSR) compatibility guards, including safe browser API mocks (localStorage) and ClientOnly wrappers, to maintain SSR stability for the procurement application in Node.js 22 environments."
       ),
       technicalDetail(
         bi(
-          "Penguraian ID pesanan pembelian (aplikasi pengadaan)",
+          "Parsing ID Purchase Order (aplikasi pengadaan)",
           "Purchase order ID parsing (procurement app)"
         ),
-        "Memperbaiki penguraian ID Purchase Order (PO) dari parameter URL dan mengisolasi state formulir pada aplikasi pengadaan untuk mencegah data transaksi satu formulir menimpa formulir lainnya.",
+        "Memperbaiki parsing ID Purchase Order (PO) dari parameter URL dan mengisolasi state formulir pada aplikasi pengadaan untuk mencegah data transaksi satu formulir menimpa formulir lainnya.",
         "Fixed Purchase Order (PO) ID parsing from URL parameters and isolated form state in the procurement application to prevent transaction data from one form from overwriting another."
       ),
       technicalDetail(
@@ -845,11 +845,11 @@ export const projects: ProjectEntry[] = [
     technicalDetails: [
       technicalDetail(
         bi("Standardisasi komponen Blazor", "Blazor component standardization"),
-        "Menstandarkan komponen dan kontrak parameter Blazor (termasuk pustaka Oktaf.UI.Components, form builder, dan portal terkait), meliputi pewarisan kelas dasar, penanganan siklus hidup (OnParametersSetAsync), dan keamanan tipe referensi nullable.",
+        "Menstandarkan komponen dan kontrak parameter Blazor (termasuk pustaka Oktaf.UI.Components, form builder, dan portal terkait), meliputi pewarisan dari base class, penanganan siklus hidup (OnParametersSetAsync), dan penerapan nullable reference types.",
         "Standardized Blazor component and parameter contracts (including Oktaf.UI.Components, form builder, and related portal modules), covering base class inheritance, lifecycle handling (OnParametersSetAsync), and nullable reference type safety."
       ),
       technicalDetail(
-        bi("Pembuat formulir dan editor CMS", "Form builder and CMS editor"),
+        bi("Form Builder dan Editor CMS", "Form builder and CMS editor"),
         "Memperbaiki modul Form Builder dan editor CMS dengan menangani deserialisasi parameter null secara aman, mengatasi kegagalan serialisasi komponen, serta mengoptimalkan editor CMS.",
         "Improved the Form Builder and CMS editor by safely handling null parameter deserialization, resolving component serialization crashes, and optimizing the CMS editor."
       ),
@@ -858,7 +858,7 @@ export const projects: ProjectEntry[] = [
           "Formulir dan navigasi bertingkat",
           "Forms and multi-level navigation"
         ),
-        "Memperbarui komponen formulir dan navigasi bertingkat (StickyMenu) dengan indikator langkah, pemisah arah navigasi, serta jarak antarelemen input yang konsisten (InputTextArea, LOV, FbDatePicker, UploadFile).",
+        "Memperbarui komponen formulir dan navigasi bertingkat (StickyMenu) dengan indikator langkah, pemisah breadcrumb, serta jarak antarelemen input yang konsisten (InputTextArea, LOV, FbDatePicker, UploadFile).",
         "Updated structured forms and multi-level navigation (StickyMenu) with step indicators, breadcrumb separators, and consistent input spacing (InputTextArea, LOV, FbDatePicker, UploadFile)."
       ),
       technicalDetail(
@@ -1031,7 +1031,7 @@ export const projects: ProjectEntry[] = [
       "2023 internship: order-tracking frontend. 2024 thesis: backend development and minor frontend adjustments."
     ),
     description: bi(
-      "Purwarupa pemantauan pesanan layanan yang dimulai saat magang di Telkom Indonesia pada 2023. Versi skripsi UGM pada 2024 mempertahankan alur pemantauan, mencakup pesanan NCX dan Scone, serta menggunakan backend yang saya kembangkan sendiri untuk penelitian akses dasbor Metabase.",
+      "Prototype pemantauan pesanan layanan yang dimulai saat magang di Telkom Indonesia pada 2023. Versi skripsi UGM pada 2024 mempertahankan alur pemantauan, mencakup pesanan NCX dan Scone, serta menggunakan backend yang saya kembangkan sendiri untuk penelitian akses dashboard Metabase.",
       "A service order-tracking prototype started during my 2023 internship at Telkom Indonesia. The 2024 UGM thesis version kept the tracking workflow, supported NCX and Scone orders, and used a backend I built to study access to Metabase dashboards."
     ),
     role: bi(
@@ -1051,12 +1051,12 @@ export const projects: ProjectEntry[] = [
     technicalDetails: [
       technicalDetail(
         bi("Pelacakan pesanan layanan", "Service order tracking"),
-        "Purwarupa versi skripsi memuat daftar pesanan NCX dan Scone. Filter wilayah menyediakan 7 pilihan TREG dan lebih dari 40 pilihan Witel.",
+        "Prototype versi skripsi memuat daftar pesanan NCX dan Scone. Filter wilayah menyediakan 7 pilihan TREG dan lebih dari 40 pilihan Witel.",
         "The thesis prototype shows NCX and Scone order lists. Its regional filters offer 7 TREG options and more than 40 Witel options."
       ),
       technicalDetail(
-        bi("Akses dasbor Metabase", "Metabase dashboard access"),
-        "Untuk skripsi UGM pada 2024, merancang pengamanan akses dasbor Metabase tertanam dengan JWT bertanda tangan yang berlaku selama 10 menit.",
+        bi("Akses dashboard Metabase", "Metabase dashboard access"),
+        "Untuk skripsi UGM pada 2024, merancang pengamanan akses dashboard Metabase yang disematkan dengan signed JWT yang berlaku selama 10 menit.",
         "For my 2024 undergraduate thesis at UGM, I designed secure access to embedded Metabase dashboards using signed JWTs with a 10-minute lifetime."
       ),
       technicalDetail(

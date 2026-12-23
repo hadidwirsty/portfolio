@@ -14,6 +14,7 @@ import { useT } from "@/lib/language-context"
 export function AboutIntro() {
   const role = useT(profile.role)
   const description = useT(subpages.about.description)
+  const availability = useT(profile.availability)
   const portfolioLabel = useT(ui.viewPortfolio)
   const downloadLabel = useT(ui.downloadCv)
   const cv = useT(profile.cvFile)
@@ -31,6 +32,9 @@ export function AboutIntro() {
       <div className="col-span-2 min-w-0 lg:col-span-1">
         <p className="mt-3 max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground sm:mt-4 sm:text-base lg:text-lg">
           {description}
+        </p>
+        <p className="mt-3 max-w-prose text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base lg:text-lg">
+          {availability}
         </p>
         <div className="mt-5 grid grid-cols-1 gap-2.5 min-[400px]:grid-cols-2 sm:mt-6 sm:flex sm:flex-wrap sm:gap-3">
           <Link href="/portfolio" className={aboutActionStyles.primary}>

@@ -112,7 +112,7 @@ test("Bilingual: components implement proper language switching without hardcode
   )
   assert.match(
     timelineSource,
-    /lang === ["']id["'][\s\S]*?Berkas Tonggak[\s\S]*?Milestone Dossier/
+    /lang === ["']id["'][\s\S]*?Detail Perjalanan[\s\S]*?Milestone Dossier/
   )
 
   // FolderCard uses bilingual CTA

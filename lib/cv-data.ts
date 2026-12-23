@@ -26,15 +26,15 @@ export const profile = {
   location: bi("Semarang, Indonesia", "Semarang, Indonesia"),
   role: bi("Frontend Engineer", "Frontend Engineer"),
   tagline: bi(
-    "Saya membangun dasbor operasional dan alur persetujuan dengan React, Next.js, dan TypeScript.",
+    "Saya membangun dashboard operasional dan alur persetujuan dengan React, Next.js, dan TypeScript.",
     "I build operational dashboards and approval workflows with React, Next.js, and TypeScript."
   ),
   availability: bi(
-    "Saya mencari posisi pengembang antarmuka web serta terbuka untuk posisi pengembang sisi klien dan server, termasuk di Jakarta.",
-    "I am seeking frontend engineering roles and am also open to full-stack opportunities, including in Jakarta."
+    "Saya mencari posisi Frontend Engineer dan terbuka untuk peluang sebagai Full-Stack Engineer, termasuk di Jakarta.",
+    "I am seeking frontend engineering roles and am open to full-stack opportunities, including in Jakarta."
   ),
   summary: bi(
-    "Saya pengembang antarmuka web lulusan Ilmu Komputer UGM dengan predikat Pujian (Cum Laude) dan IPK 3,74/4,00. Saya memiliki 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun magang di Telkom Indonesia, dengan fokus pada dasbor operasional dan alur persetujuan menggunakan TypeScript, React, dan Next.js.",
+    "Saya seorang Frontend Engineer lulusan Ilmu Komputer UGM dengan predikat Pujian (Cum Laude) dan IPK 3,74/4,00. Saya memiliki 2 tahun pengalaman profesional di Telkomsigma dan 1 tahun pengalaman magang di Telkom Indonesia. Fokus saya adalah mengembangkan dashboard operasional dan alur persetujuan menggunakan TypeScript, React, dan Next.js.",
     "I am a frontend engineer and UGM Computer Science graduate (Cum Laude, GPA 3.74/4.00) with 2 years of professional experience at Telkomsigma and a 1-year internship at Telkom Indonesia. I build operational dashboards and approval workflows with TypeScript, React, and Next.js."
   ),
   email: "m.hadid.2001@gmail.com",
@@ -112,12 +112,12 @@ export const nav = {
 export const ui = {
   downloadCv: bi("Unduh CV", "Download CV"),
   downloadHighlights: bi(
-    "Unduh Sorotan (5 hlm.)",
-    "Download Highlights (5 pages)"
+    "Portofolio Ringkas (5 hlm.)",
+    "Portfolio Highlights (5 pages)"
   ),
   downloadPortfolio: bi(
-    "Unduh Portofolio (15 hlm.)",
-    "Download Portfolio (15 pages)"
+    "Portofolio Lengkap (15 hlm.)",
+    "Full Portfolio (15 pages)"
   ),
   viewPortfolio: bi("Lihat Portofolio", "View Portfolio"),
   viewStack: bi("Lihat Teknologi dan Keahlian", "View Tech Stack and Skills"),
@@ -146,7 +146,7 @@ export const ui = {
   score: bi("Skor", "Score"),
   thesis: bi("Skripsi", "Thesis"),
   copyrightNotice: bi("Hak Cipta Dilindungi.", "All rights reserved."),
-  framerTemplate: bi("Templat Framer", "Framer Template"),
+  framerTemplate: bi("Template Framer", "Framer Template"),
   footerNote: bi(
     "Dibangun dengan Next.js, Tailwind CSS, dan shadcn/ui.",
     "Built with Next.js, Tailwind CSS, and shadcn/ui."
@@ -163,7 +163,7 @@ export const ui = {
   stickerBoardTitle: bi("Papan Stiker", "Sticker Board"),
   stickerBoardModes: {
     pile: bi("Tumpukan", "Pile"),
-    tidy: bi("Kisi", "Grid"),
+    tidy: bi("Grid", "Grid"),
     custom: bi("Susunan Bebas", "Custom"),
   },
   shuffle: bi("Acak", "Shuffle"),
@@ -205,7 +205,7 @@ export const ui = {
       "Open to new opportunities"
     ),
     strava: bi("Aktivitas lari di Strava", "Strava running activities"),
-    youtube: bi("Saluran YouTube", "YouTube channel"),
+    youtube: bi("Kanal YouTube", "YouTube channel"),
     react: bi(
       "Ekosistem React dan UI modular",
       "React ecosystem and modular UI"
@@ -229,8 +229,8 @@ export const subpages = {
   about: {
     title: bi("Tentang", "About"),
     description: bi(
-      "Saya mengembangkan dasbor operasional dan alur persetujuan untuk aplikasi web perusahaan. Fokus saya adalah membangun antarmuka dengan TypeScript, React, dan Next.js untuk membantu tim memantau pekerjaan dan memproses pengajuan.",
-      "I build operational dashboards and approval workflows for enterprise web applications. I use TypeScript, React, and Next.js to help teams track work and process requests."
+      "Saya mengembangkan dashboard operasional dan alur persetujuan untuk aplikasi web enterprise. Dengan TypeScript, React, dan Next.js, saya membangun antarmuka yang membantu tim memantau pekerjaan dan memproses pengajuan.",
+      "I develop operational dashboards and approval workflows for enterprise web applications. Using TypeScript, React, and Next.js, I build interfaces that help teams track work and process requests."
     ),
   },
   contact: {
@@ -263,7 +263,7 @@ export type SkillGroup = {
 
 export const skillGroups: SkillGroup[] = [
   {
-    title: bi("Bahasa Pemrograman & Framework", "Core Languages & Frameworks"),
+    title: bi("Languages & Frameworks", "Core Languages & Frameworks"),
     items: [
       "TypeScript",
       "JavaScript (ES6+)",
@@ -274,7 +274,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: bi("Antarmuka & Styling", "UI & Styling"),
+    title: bi("UI & Styling", "UI & Styling"),
     items: [
       "Tailwind CSS (v3 & v4)",
       "shadcn/ui",
@@ -285,7 +285,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: bi("Manajemen State & Data", "State & Data Management"),
+    title: bi("State & Data Management", "State & Data Management"),
     items: [
       "TanStack Query (React Query)",
       "Zustand",
@@ -297,7 +297,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: bi("Pengujian & Keamanan Web", "Testing & Web Security"),
+    title: bi("Testing & Web Security", "Testing & Web Security"),
     items: [
       "Vitest",
       "DOM Sanitization (XSS Hardening)",
@@ -306,7 +306,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: bi("Pengembangan Lintas Framework", "Cross-Framework Development"),
+    title: bi("Cross-Framework Development", "Cross-Framework Development"),
     items: [
       "Angular (18, RxJS)",
       "Vue.js / Nuxt 3 (Pinia)",
@@ -314,7 +314,7 @@ export const skillGroups: SkillGroup[] = [
     ],
   },
   {
-    title: bi("Alat & Ekosistem", "Tools & Ecosystem"),
+    title: bi("Tools & Ecosystem", "Tools & Ecosystem"),
     items: [
       "Git",
       "GitLab",

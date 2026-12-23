@@ -31,7 +31,7 @@ export function TimelineRuler({
     <div
       role="region"
       aria-label={
-        lang === "id" ? "Penggaris Waktu Proyek" : "Project Timeline Ruler"
+        lang === "id" ? "Navigasi Linimasa Proyek" : "Project Timeline Ruler"
       }
       className={cn(
         "relative w-full pt-2 pb-4 select-none sm:pt-6 sm:pb-8",

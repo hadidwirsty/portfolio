@@ -215,7 +215,7 @@ export function PortfolioTimeline() {
             aria-labelledby={`timeline-tab-${timelineMilestones[activeIndex].year}`}
             aria-label={
               lang === "id"
-                ? "Berkas Tonggak Terpilih"
+                ? "Detail Perjalanan Terpilih"
                 : "Selected Milestone Dossier"
             }
             className="mt-2 min-h-43.75 rounded-xl border border-border/50 bg-muted/20 p-5 backdrop-blur-xs transition-colors"
@@ -223,7 +223,7 @@ export function PortfolioTimeline() {
             <div className="flex items-center justify-between border-b border-border/50 pb-3">
               <div className="flex items-center gap-2.5">
                 <span className="font-mono text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  {lang === "id" ? "Berkas Tonggak" : "Milestone Dossier"}
+                  {lang === "id" ? "Detail Perjalanan" : "Milestone Dossier"}
                 </span>
                 <Badge variant="secondary" className="text-xs">
                   {activeBadge}

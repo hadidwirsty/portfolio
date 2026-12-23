@@ -391,21 +391,21 @@ const CATEGORY_HEADER_MAP: Record<string, CategoryHeaderCopy> = {
     },
   },
   "testing-security": {
-    title: { id: "Pengujian", en: "Testing" },
+    title: { id: "Testing", en: "Testing" },
     subtitle: {
-      id: "Pengujian, Validasi & Keamanan",
+      id: "Testing, Validation & Security",
       en: "Testing, Validation & Security",
     },
   },
   "cross-framework": {
     title: { id: "Framework", en: "Frameworks" },
     subtitle: {
-      id: "Framework & Pemrograman Reaktif",
+      id: "Frameworks & Reactive Programming",
       en: "Frameworks & Reactive Programming",
     },
   },
   "dev-tools-cloud": {
-    title: { id: "Peralatan & Komputasi Awan", en: "Tools & Cloud" },
+    title: { id: "Tools & Cloud", en: "Tools & Cloud" },
     subtitle: {
       id: "GitLab, Toolchain & Cloud",
       en: "GitLab, Toolchains & Cloud",

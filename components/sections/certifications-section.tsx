@@ -16,7 +16,7 @@ import { aboutCertifications } from "@/lib/about-certifications"
 import { bi } from "@/lib/cv-data"
 import { useLanguage } from "@/lib/language-context"
 
-const title = bi("Kredensial Pilihan", "Selected Credentials")
+const title = bi("Sertifikasi Pilihan", "Selected Credentials")
 const archiveLabel = bi("Lihat Arsip Pembelajaran", "View Learning Archive")
 const monthYearFormatters = {
   id: new Intl.DateTimeFormat("id-ID", {

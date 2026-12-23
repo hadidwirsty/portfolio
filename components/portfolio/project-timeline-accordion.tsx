@@ -338,7 +338,7 @@ export function ProjectTimelineAccordion({
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       aria-label={
         lang === "id"
-          ? "Lini Masa Proyek Interaktif"
+          ? "Linimasa Proyek Interaktif"
           : "Interactive Project Timeline"
       }
       className={cn(
@@ -354,7 +354,7 @@ export function ProjectTimelineAccordion({
           <div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <h2 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-                {lang === "id" ? "Lini Masa Proyek" : "Project Timeline"}
+                {lang === "id" ? "Linimasa Proyek" : "Project Timeline"}
               </h2>
               <Badge
                 variant="outline"

@@ -14,6 +14,7 @@ import {
 import { detailActionRollProps } from "@/components/ui/detail-action"
 import { LetterRoll } from "@/components/ui/letter-roll"
 
+const downloadLabel = bi("Unduh", "Download")
 const caseStudyLabel = bi("studi kasus", "case study")
 const caseStudiesHeading = bi("Studi kasus:", "Case studies:")
 
@@ -23,6 +24,7 @@ export function PortfolioHero({
   caseStudies: readonly { href: string; name: string }[]
 }) {
   const { lang } = useLanguage()
+  const download = useT(downloadLabel)
   const headingText = useT(subpages.portfolio.title)
   const descriptionText = useT(subpages.portfolio.description)
   const caseStudyText = useT(caseStudyLabel)
@@ -42,8 +44,8 @@ export function PortfolioHero({
         <a
           href={highlightsFile}
           download
-          aria-label={downloadHighlightsText}
-          title={downloadHighlightsText}
+          aria-label={`${download} ${downloadHighlightsText}`}
+          title={`${download} ${downloadHighlightsText}`}
           className={cn(aboutActionStyles.primary, "group max-w-full px-5")}
         >
           <Download
@@ -58,8 +60,8 @@ export function PortfolioHero({
         <a
           href={portfolioFile}
           download
-          aria-label={downloadPortfolioText}
-          title={downloadPortfolioText}
+          aria-label={`${download} ${downloadPortfolioText}`}
+          title={`${download} ${downloadPortfolioText}`}
           className={cn(aboutActionStyles.outline, "group max-w-full px-5")}
         >
           <Download

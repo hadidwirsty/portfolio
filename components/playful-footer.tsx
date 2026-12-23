@@ -643,7 +643,7 @@ export function PlayfulFooter() {
                         rel="noopener noreferrer"
                         aria-label="YouTube"
                         title={
-                          lang === "id" ? "Saluran YouTube" : "YouTube channel"
+                          lang === "id" ? "Kanal YouTube" : "YouTube channel"
                         }
                       />
                     }

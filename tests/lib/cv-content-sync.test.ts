@@ -144,7 +144,7 @@ test("Telkomsigma experience reflects exactly 2 years and 10-project wording", (
   assert.ok(sigma.summary, "Telkomsigma must have a summary")
   assert.match(
     sigma.summary.id,
-    /10 proyek web perusahaan bagi klien B2B dan unit internal Telkom Group dengan Next\.js, React, Angular 18, Vue, dan Blazor/
+    /10 proyek web enterprise bagi klien B2B dan unit internal Telkom Group dengan Next\.js, React, Angular 18, Vue, dan Blazor/
   )
   assert.match(
     sigma.summary.en,
@@ -180,7 +180,7 @@ test("Netmonk separates the 2023 frontend work from the 2024 thesis backend", ()
   const [internship] = telkom.points
   assert.match(
     internship.id,
-    /2023.*halaman masuk.*Metabase.*pemantauan.*pesanan/i
+    /2023.*halaman login.*Metabase.*pemantauan.*pesanan/i
   )
   assert.match(internship.en, /2023.*login page.*Metabase.*order.tracking/i)
   assert.doesNotMatch(internship.en, /Express|MongoDB|JWT|renewal/i)
@@ -201,14 +201,14 @@ test("Netmonk separates the 2023 frontend work from the 2024 thesis backend", ()
 test("Public positioning keeps Frontend first and includes Fullstack and Jakarta", () => {
   assert.equal(profile.role.en, "Frontend Engineer")
   assert.equal(profile.location.id, "Semarang, Indonesia")
-  assert.match(profile.tagline.id, /dasbor operasional dan alur persetujuan/)
+  assert.match(profile.tagline.id, /dashboard operasional dan alur persetujuan/)
   assert.match(
     profile.tagline.en,
     /operational dashboards and approval workflows/
   )
   assert.match(
     profile.availability.id,
-    /pengembang antarmuka web.*pengembang sisi klien dan server.*Jakarta/
+    /Frontend Engineer.*Full-Stack Engineer.*Jakarta/
   )
   assert.match(
     profile.availability.en,
@@ -220,10 +220,10 @@ test("Koridor distinguishes the public simulation, early backend, and planned pa
   const koridor = projects.find(({ id }) => id === "koridor")
   assert.ok(koridor)
   assert.match(koridor.description.id, /Portal dan simulasi aktif/)
-  assert.match(koridor.description.id, /sisi server Armada.*tahap awal/i)
+  assert.match(koridor.description.id, /Backend Armada.*tahap awal/i)
   assert.match(
     koridor.description.id,
-    /antarmuka Armada terpisah.*antarmuka dan layanan sisi server Halte.*rancangan/i
+    /frontend Armada yang terpisah.*frontend dan backend Halte.*rancangan/i
   )
   assert.match(
     koridor.description.en,
@@ -489,7 +489,7 @@ test("MONARA reflects confirmed ~40 standby service providers, and two work phas
   )
   assert.doesNotMatch(
     dashboard.description.id,
-    /Dasbor memperbarui data setiap 30 detik/
+    /Dashboard memperbarui data setiap 30 detik/
   )
 })
 
@@ -720,8 +720,8 @@ test("The Portfolio timeline and gallery use clear bilingual titles and descript
     "project-timeline-accordion must not use awkward 'Seluruh Proyek Riil' heading"
   )
   assert.ok(
-    accordionSrc.includes("Lini Masa Proyek"),
-    "project-timeline-accordion must use polished ID heading 'Lini Masa Proyek'"
+    accordionSrc.includes("Linimasa Proyek"),
+    "project-timeline-accordion must use polished ID heading 'Linimasa Proyek'"
   )
   assert.ok(
     accordionSrc.includes("Project Timeline"),
@@ -822,7 +822,7 @@ test("Koridor data avoids full-stack/assessment terms and frames Armada & Halte 
 
   assert.strictEqual(
     armadaDetail.description.id,
-    "Backend Armada tahap awal dengan pemeriksaan kesehatan layanan dan validasi lokasi. Frontend terpisah, penyimpanan riwayat di PostgreSQL, dan batas area depot masih dirancang."
+    "Backend Armada tahap awal dengan health check dan validasi lokasi. Frontend terpisah, penyimpanan riwayat di PostgreSQL, dan batas area depot masih dirancang."
   )
   assert.strictEqual(
     armadaDetail.description.en,
