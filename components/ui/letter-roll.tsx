@@ -51,6 +51,7 @@ export interface LetterRollProps extends React.HTMLAttributes<HTMLSpanElement> {
   isRolled?: boolean
   truncate?: boolean
   staticUnderline?: boolean
+  breakLongWords?: boolean
 }
 
 export function LetterRoll({
@@ -69,6 +70,7 @@ export function LetterRoll({
   isRolled,
   truncate = false,
   staticUnderline = false,
+  breakLongWords = false,
   ...rest
 }: LetterRollProps) {
   const rootRef = React.useRef<HTMLElement | null>(null)
@@ -303,7 +305,14 @@ export function LetterRoll({
           item.isSpace ? (
             <span key={wi}>{item.word}</span>
           ) : (
-            <span key={wi} style={{ whiteSpace: "nowrap" }}>
+            <span
+              key={wi}
+              style={
+                breakLongWords
+                  ? { display: "inline-block", maxWidth: "100%" }
+                  : { whiteSpace: "nowrap" }
+              }
+            >
               {item.letters.map((letter) => {
                 const delay =
                   (duration / Math.max(totalLetters, 1)) *

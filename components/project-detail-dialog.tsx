@@ -27,6 +27,44 @@ import {
   getProjectFragment,
   getSkillFragment,
 } from "@/lib/skills-portfolio-navigation"
+import { cn } from "@/lib/utils"
+
+function ProjectResourceLink({
+  href,
+  label,
+  note,
+}: {
+  href: string
+  label: string
+  note?: string
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={cn(
+        detailActionStyles.onOverlay,
+        "h-auto min-h-11 w-full justify-between py-2 text-left whitespace-normal sm:w-full"
+      )}
+    >
+      <span className="min-w-0">
+        <LetterRoll
+          text={label}
+          {...detailActionRollProps}
+          breakLongWords
+          style={{ width: "100%" }}
+        />
+        {note && (
+          <span className="block text-xs font-normal text-zinc-300">
+            ({note})
+          </span>
+        )}
+      </span>
+      <ExternalLink aria-hidden="true" className="size-4" />
+    </a>
+  )
+}
 
 export interface ProjectDetailDialogProps {
   project: PublicProjectCard | null
@@ -267,20 +305,10 @@ export function ProjectDetailDialog({
                       <ul className="space-y-2">
                         {project.caseStudyLinks.map(({ label, href }) => (
                           <li key={href}>
-                            <a
+                            <ProjectResourceLink
                               href={href}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:border-white/35 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                            >
-                              <span className="min-w-0 wrap-break-word">
-                                {label[lang]}
-                              </span>
-                              <ExternalLink
-                                aria-hidden="true"
-                                className="size-4 shrink-0 text-zinc-300"
-                              />
-                            </a>
+                              label={label[lang]}
+                            />
                           </li>
                         ))}
                       </ul>
@@ -299,27 +327,11 @@ export function ProjectDetailDialog({
                         {project.repositoryLinks.map(
                           ({ label, href, note }) => (
                             <li key={href}>
-                              <a
+                              <ProjectResourceLink
                                 href={href}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-lg border border-white/15 bg-white/5 px-3.5 py-2 text-sm text-zinc-200 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                              >
-                                <span className="min-w-0 wrap-break-word">
-                                  <span className="font-medium text-white">
-                                    {label[lang]}
-                                  </span>
-                                  {note && (
-                                    <span className="ml-2 inline-block font-mono text-xs text-zinc-300">
-                                      ({note[lang]})
-                                    </span>
-                                  )}
-                                </span>
-                                <ExternalLink
-                                  aria-hidden="true"
-                                  className="size-4 shrink-0 text-zinc-300"
-                                />
-                              </a>
+                                label={label[lang]}
+                                note={note?.[lang]}
+                              />
                             </li>
                           )
                         )}
