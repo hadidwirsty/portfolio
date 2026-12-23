@@ -116,3 +116,10 @@ test("portfolio-hero sets peek='0' on KineticHeading and high-contrast primary C
     "portfolio-hero must align primary CTA and case study links horizontally on desktop to preserve above-the-fold timeline visibility"
   )
 })
+
+test("Portfolio Highlights has its own localized download", () => {
+  const source = fs.readFileSync(HERO_PATH, "utf-8")
+  assert.match(source, /useT\(profile\.portfolioHighlightsFile\)/)
+  assert.match(source, /useT\(ui\.downloadHighlights\)/)
+  assert.match(source, /href=\{highlightsFile\}\s+download/)
+})

@@ -15,6 +15,10 @@ export const profile = {
     "/cv/Muhammad-Hadid-Wiransetyo-CV-2026-ID.pdf",
     "/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf"
   ),
+  portfolioHighlightsFile: bi(
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-Highlights-2026-ID.pdf",
+    "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-Highlights-2026.pdf"
+  ),
   portfolioFile: bi(
     "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026-ID.pdf",
     "/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026.pdf"
@@ -107,7 +111,14 @@ export const nav = {
 
 export const ui = {
   downloadCv: bi("Unduh CV", "Download CV"),
-  downloadPortfolio: bi("Unduh Portofolio (PDF)", "Download Portfolio (PDF)"),
+  downloadHighlights: bi(
+    "Unduh Sorotan (5 hlm.)",
+    "Download Highlights (5 pages)"
+  ),
+  downloadPortfolio: bi(
+    "Unduh Portofolio (15 hlm.)",
+    "Download Portfolio (15 pages)"
+  ),
   viewPortfolio: bi("Lihat Portofolio", "View Portfolio"),
   viewStack: bi("Lihat Teknologi dan Keahlian", "View Tech Stack and Skills"),
   contactMe: bi("Hubungi Saya", "Contact Me"),

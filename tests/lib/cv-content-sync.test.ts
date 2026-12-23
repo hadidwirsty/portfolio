@@ -901,3 +901,15 @@ test("Audit sync: HiBlow Fleet period, CIS JavaScript tag, and Netmonk without D
   assert.ok(netmonk)
   assert.ok(!netmonk.tech.includes("Docker"))
 })
+
+test("Portfolio Highlights uses the public PDF for each language", () => {
+  for (const lang of ["id", "en"] as const) {
+    const file = profile.portfolioHighlightsFile[lang]
+    assert.strictEqual(
+      file,
+      `/cv/Muhammad-Hadid-Wiransetyo-Portfolio-Highlights-2026${lang === "id" ? "-ID" : ""}.pdf`
+    )
+    const pdf = fs.readFileSync(path.join(process.cwd(), "public", file))
+    assert.strictEqual(pdf.subarray(0, 5).toString(), "%PDF-")
+  }
+})

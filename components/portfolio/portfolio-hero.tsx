@@ -27,6 +27,8 @@ export function PortfolioHero({
   const descriptionText = useT(subpages.portfolio.description)
   const caseStudyText = useT(caseStudyLabel)
   const caseStudiesPrefix = useT(caseStudiesHeading)
+  const highlightsFile = useT(profile.portfolioHighlightsFile)
+  const downloadHighlightsText = useT(ui.downloadHighlights)
   const portfolioFile = useT(profile.portfolioFile)
   const downloadPortfolioText = useT(ui.downloadPortfolio)
 
@@ -36,13 +38,29 @@ export function PortfolioHero({
       <p className="max-w-xl text-center font-mono text-xs leading-relaxed text-pretty text-muted-foreground sm:text-sm lg:max-w-2xl">
         {descriptionText}
       </p>
-      <div className="flex flex-col items-center gap-2.5 pt-0.5 md:flex-row md:flex-wrap md:justify-center md:gap-x-6 md:gap-y-2">
+      <div className="flex flex-col items-center gap-2.5 pt-0.5 md:flex-row md:flex-wrap md:justify-center md:gap-x-3 md:gap-y-2">
+        <a
+          href={highlightsFile}
+          download
+          aria-label={downloadHighlightsText}
+          title={downloadHighlightsText}
+          className={cn(aboutActionStyles.primary, "group max-w-full px-5")}
+        >
+          <Download
+            aria-hidden="true"
+            className="size-4 shrink-0 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:translate-y-0.5 motion-safe:group-focus-visible:translate-y-0.5"
+          />
+          <AboutActionLabel
+            key={`highlights-pdf-${lang}`}
+            text={downloadHighlightsText}
+          />
+        </a>
         <a
           href={portfolioFile}
           download
           aria-label={downloadPortfolioText}
           title={downloadPortfolioText}
-          className={cn(aboutActionStyles.primary, "group max-w-full px-5")}
+          className={cn(aboutActionStyles.outline, "group max-w-full px-5")}
         >
           <Download
             aria-hidden="true"
@@ -53,7 +71,7 @@ export function PortfolioHero({
             text={downloadPortfolioText}
           />
         </a>
-        <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1">
+        <div className="flex w-full flex-wrap items-center justify-center gap-x-4 gap-y-1">
           <span className="font-mono text-xs text-muted-foreground">
             {caseStudiesPrefix}
           </span>
