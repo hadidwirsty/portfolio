@@ -1,149 +1,101 @@
-<div align="center">
+**English** · [Bahasa Indonesia](README.id.md)
 
-# Portfolio & Interactive CV — Muhammad Hadid Wiransetyo
+# Portfolio & Interactive CV
 
-**Frontend Engineer** berbasis di Semarang, Indonesia.  
-Membangun antarmuka web yang rapi, cepat, dan tahan lama.
+![Muhammad Hadid Wiransetyo · Portfolio](assets/readme/hero.webp)
 
-[![Website](https://img.shields.io/badge/Live_Demo-hadidwirsty.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://hadidwirsty.vercel.app)
-[![Next.js](https://img.shields.io/badge/Next.js_16-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
-[![React](https://img.shields.io/badge/React_19-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript_5-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![Framer Motion](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=blue)](https://www.framer.com/motion/)
+I’m Muhammad Hadid Wiransetyo, a Frontend Engineer based in Semarang, Indonesia. This bilingual site brings together my enterprise projects, two technical case studies, and career documents in English and Indonesian.
 
-<p align="center">
-  <a href="https://hadidwirsty.vercel.app"><strong>Kunjungi Situs Web »</strong></a>
-  <br />
-  <br />
-  <a href="https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf">Unduh CV (English)</a>
-  ·
-  <a href="https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-CV-2026-ID.pdf">Unduh CV (Bahasa Indonesia)</a>
-  ·
-  <a href="https://linkedin.com/in/hadidwirsty">LinkedIn</a>
-  ·
-  <a href="mailto:m.hadid.2001@gmail.com">Kirim Email</a>
-</p>
+[Visit the site](https://hadidwirsty.vercel.app/) · [Browse projects](https://hadidwirsty.vercel.app/portfolio) · [Technical skills](https://hadidwirsty.vercel.app/stack) · [Contact](https://hadidwirsty.vercel.app/contact)
 
-</div>
+## Career documents
 
----
-
-## 🌟 Sekilas Proyek
-
-Repositori ini memuat kode sumber untuk situs web portofolio personal dan kurikulum vitae interaktif **Muhammad Hadid Wiransetyo**. Situs ini memakai **Next.js 16 (App Router)**, **React 19**, **TypeScript** (*strict mode*), dan **Tailwind CSS v4**. Pengunjung dapat menjelajahi proyek, membaca studi kasus, dan mengunduh CV dalam bahasa Indonesia atau Inggris.
-
----
-
-## ✨ Fitur Unggulan
-
-- 🕹️ **Beranda interaktif.** Tata letak bento dengan efek ripple ASCII, navigasi ke subhalaman, dan unduhan CV sesuai bahasa aktif.
-- 🚚 **Portofolio dan studi kasus.** Timeline, filter, dan dialog proyek tersedia di `/portfolio`. Studi kasus bilingual HiBlow Fleet membahas pencatatan ritase dan dua keputusan teknis di `/portfolio/hiblow-fleet`.
-- 🌐 **Bahasa dan tema.** Bahasa Indonesia dan Inggris dikelola melalui React Context. Preferensi bahasa disimpan di `localStorage`, dan tema gelap atau terang dikelola dengan `next-themes`.
-- 🛠️ **Halaman status.** Halaman pemeliharaan dan 404 memakai tipografi piksel responsif. Saat ini semua rute portofolio aktif karena `HIDDEN_PATHS` dan matcher di `proxy.ts` kosong.
-- 📄 **CV PDF.** Dua PDF publik tersedia di `public/cv/` dan masing-masing memuat lima tautan verifikasi sertifikat. Generator dan PDF untuk penggunaan privat disimpan di workspace lokal.
-
----
-
-## 🛠️ Tech Stack
-
-| Kategori | Teknologi | Keterangan |
+| Document | English | Bahasa Indonesia |
 |---|---|---|
-| **Framework** | Next.js 16.2.6 (App Router) | Turbopack compilation, Next.js 16 Proxy (`proxy.ts`), & SSG prerendering |
-| **UI Runtime** | React & React DOM 19.2.4 | React 19 primitives & Server/Client boundaries |
-| **Bahasa** | TypeScript ^5 | Strict mode aktif dengan type-safety menyeluruh |
-| **Styling** | Tailwind CSS v4 + tw-animate-css | Sintaks modern `@theme`, token OKLCH, container queries, tanpa `tailwind.config.ts` |
-| **Animasi** | Framer Motion ^14.10.1 + Pure CSS Keyframes | Animasi bento dashboard, transisi interaktif, dan gelombang teks piksel |
-| **Primitif UI** | shadcn/ui (`base-nova` style) | Komponen primitif berbasis `@base-ui/react` |
-| **Tipografi** | Google Fonts via `next/font/google` | Inter (Sans), Geist Mono (Code), Fraunces (Editorial Serif), Pixelify Sans (Retro) |
-| **Ikon** | Lucide React | Ikon SVG modular & custom brand icons |
-| **Tema** | next-themes | Class-based dark mode management |
-| **Package Manager** | pnpm 11.20.0 | Deterministic lockfile v9 |
-| **Pengujian** | Node.js Test Runner | Tes TypeScript dijalankan dengan `pnpm test` |
+| CV · 2 pages | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-CV-2026.pdf) | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-CV-2026-ID.pdf) |
+| Portfolio Highlights · 5 pages | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-Portfolio-Highlights-2026.pdf) | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-Portfolio-Highlights-2026-ID.pdf) |
+| Portfolio Deck · 15 pages | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026.pdf) | [PDF](https://hadidwirsty.vercel.app/cv/Muhammad-Hadid-Wiransetyo-Portfolio-2026-ID.pdf) |
 
----
+## Explore the project timeline
 
-## 📁 Struktur Direktori
+Filter projects by experience, open an entry for its scope and technologies, or follow a case study to see the engineering decisions behind it. The [portfolio page](app/portfolio/page.tsx) also offers both portfolio PDFs in the selected language.
 
+![Project timeline, filters, and document downloads](assets/readme/desktop.webp)
+
+<details>
+<summary>Mobile views · Home in dark mode and projects in light mode</summary>
+
+<img src="assets/readme/mobile.webp" width="600" alt="Mobile homepage and project timeline">
+
+</details>
+
+## Case studies
+
+![HiBlow Fleet and Netmonk Analytics case studies](assets/readme/cases.webp)
+
+### [HiBlow Fleet](https://hadidwirsty.vercel.app/portfolio/hiblow-fleet)
+
+Follow a truck delivery from trip entry to financial reporting. Compare how the application treats operating costs and fleet savings, then inspect the calculations in the [public demo](https://github.com/hadidwirsty/hiblow-fleet-demo).
+
+### [Netmonk Analytics](https://hadidwirsty.vercel.app/portfolio/netmonk)
+
+I built the first service order screens during my Telkom Indonesia internship. For my undergraduate thesis at UGM, I extended the prototype with signed JWTs for embedded Metabase dashboards. [Read the page implementation](app/portfolio/netmonk/page.tsx).
+
+## How the site works
+
+The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and Framer Motion. Local data modules supply the project timeline and case studies.
+
+```mermaid
+flowchart TD
+  D["Bilingual project data"] --> P["Public project selection"]
+  P --> R["Next.js routes"]
+  R --> T["Timeline and case studies"]
+  L["Language preference"] --> T
+  L --> H["Download links"]
+  H --> F["public/cv · 6 PDFs"]
 ```
-portfolio/
-├── app/                   # Rute Next.js App Router
-│   ├── about/
-│   ├── contact/
-│   ├── portfolio/
-│   │   └── hiblow-fleet/  # Studi kasus HiBlow Fleet
-│   ├── stack/
-│   ├── maintenance/
-│   └── not-found.tsx
-├── components/            # Komponen UI, animasi, dan seksi halaman
-├── hooks/                 # Hook bersama
-├── lib/                   # Data bilingual, proyeksi data publik, dan utilitas
-├── proxy.ts               # Konfigurasi dan handler maintenance
-├── tests/                 # Tes komponen, utilitas, dan integrasi
-└── public/
-    ├── images/            # Aset visual publik
-    └── cv/                # Dua PDF publik (ID dan EN)
-```
 
----
+| Implementation | What to look for |
+|---|---|
+| [Language context](lib/language-context.tsx) | React Context supplies localized text. The browser remembers the language in local storage. Theme switching uses next-themes. |
+| [Public project data](lib/public-portfolio-data.ts) | Trace how the site selects entries for public views. Only the six published documents belong in [public/cv](public/cv/). |
+| [Portfolio hero](components/portfolio/portfolio-hero.tsx) | See how the active language determines download labels and files. [Component tests](tests/components/portfolio-hero.test.ts) check the implementation. |
+| [ASCII water effect](components/ui/ascii-water-reveal.tsx) | Explore the interactive homepage effect and its [tests](tests/components/ascii-water-reveal.test.ts). |
 
-## 🚀 Menjalankan Secara Lokal
+## Local development
 
-Gunakan **Node.js 22.13 atau lebih baru** dan **pnpm 11.20.0**, sesuai versi package manager di `package.json`. [Kompatibilitas Node.js dan pnpm](https://pnpm.io/installation#compatibility)
+Use Node.js 22.13 or later and pnpm 11.20.0 as pinned in [package.json](package.json). The public PDFs are included. You do not need a document generator to run the site.
 
-```bash
-# 1. Clone repositori
+```sh
 git clone https://github.com/hadidwirsty/portfolio.git
 cd portfolio
-
-# 2. Pasang dependensi
-pnpm install
-
-# 3. Jalankan development server
+pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Buka [http://localhost:3000](http://localhost:3000) pada peramban Anda.
+Open [localhost:3000](http://localhost:3000). Browse [routes](app/), [components](components/), [data and utilities](lib/), and [tests](tests/).
 
-### Perintah Kualitas Kode & Pengujian
+<details>
+<summary>Optional build settings</summary>
 
-```bash
-# Menjalankan tes TypeScript
+- `SHOW_STACK_CERTIFICATIONS` controls the certificate archive on `/stack`. It defaults to visible in development and hidden in production. Set it to `true` before building to publish the archive.
+- `SHOW_ALL_PAGES=true` bypasses maintenance for routes configured in [maintenance.ts](lib/maintenance.ts) and [proxy.ts](proxy.ts).
+
+</details>
+
+## Verification
+
+```sh
 pnpm test
-
-# Validasi tipe TypeScript
 pnpm typecheck
-
-# Audit kode dengan ESLint
 pnpm lint
-
-# Format kode otomatis dengan Prettier
-pnpm format
-
-# Kompilasi dan jalankan build produksi secara lokal
+pnpm format:check
 pnpm build
 pnpm start
 ```
 
-### Konfigurasi opsional
+The Node.js test suite covers [content consistency](tests/lib/cv-content-sync.test.ts) and [project filters](tests/lib/portfolio-experience-filter.test.ts). For a manual check, switch languages, reload, open both case studies, and confirm the download language. Check keyboard focus, reduced motion, and layout on narrow screens in both themes.
 
-- `SHOW_STACK_CERTIFICATIONS=true` menampilkan arsip sertifikasi di `/stack` pada build produksi. Gunakan flag saat menjalankan `pnpm build`. Arsip tampil secara bawaan saat `pnpm dev`, dan `SHOW_STACK_CERTIFICATIONS=false` menyembunyikannya.
-- `SHOW_ALL_PAGES=true` melewati mode pemeliharaan jika rute tersembunyi dikonfigurasi di `lib/maintenance.ts` dan `proxy.ts`.
+[GitHub](https://github.com/hadidwirsty) · [LinkedIn](https://linkedin.com/in/hadidwirsty) · [Email](mailto:m.hadid.2001@gmail.com)
 
----
-
-## 👤 Kontak & Profil
-
-- **Nama:** Muhammad Hadid Wiransetyo
-- **Peran:** Frontend Engineer
-- **Lokasi:** Semarang, Indonesia
-- **Situs Web:** [hadidwirsty.vercel.app](https://hadidwirsty.vercel.app)
-- **LinkedIn:** [linkedin.com/in/hadidwirsty](https://linkedin.com/in/hadidwirsty)
-- **GitHub:** [github.com/hadidwirsty](https://github.com/hadidwirsty)
-- **Email:** [m.hadid.2001@gmail.com](mailto:m.hadid.2001@gmail.com)
-
----
-
-## 📄 Lisensi & Hak Cipta
-
-© 2026 Muhammad Hadid Wiransetyo. Seluruh hak cipta dilindungi undang-undang.
+© 2026 Muhammad Hadid Wiransetyo. All rights reserved.
