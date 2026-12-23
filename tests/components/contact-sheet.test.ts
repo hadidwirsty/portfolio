@@ -82,7 +82,7 @@ test("contact-sheet maintains Open to Work badge, Fraunces heading, and action p
   assert.match(source, /^\s*<a\s+href=\{cvFile\}\s+download/m)
 })
 
-test("contact-hero integrates KineticHeading and positions TickerStrip at base", () => {
+test("contact-hero renders the heading before the contact sheet", () => {
   const source = fs.readFileSync(HERO_PATH, "utf-8")
 
   assert.match(
@@ -90,10 +90,5 @@ test("contact-hero integrates KineticHeading and positions TickerStrip at base",
     /KineticHeading/,
     "contact-hero must render KineticHeading"
   )
-  assert.match(source, /TickerStrip/, "contact-hero must render TickerStrip")
-  assert.match(
-    source,
-    /mt-auto/,
-    "TickerStrip must be placed at the bottom via mt-auto"
-  )
+  assert.match(source, /<KineticHeading[\s\S]*?<ContactSheet/)
 })

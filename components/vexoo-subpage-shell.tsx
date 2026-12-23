@@ -9,6 +9,7 @@ import { profile } from "@/lib/cv-data"
 import { AsciiWaterReveal } from "@/components/ui/ascii-water-reveal"
 import { VexooLanguageToggle } from "@/components/vexoo-language-toggle"
 import { ThemeSwitch } from "@/components/theme-switch"
+import { TickerStrip } from "@/components/ticker-strip"
 import { markDashboardVisited } from "@/lib/dashboard-visit"
 
 export interface VexooSubpageShellProps {
@@ -84,6 +85,9 @@ export function VexooSubpageShell({
 
           <main className="relative z-10 flex min-h-0 flex-1 flex-col py-1.5 md:py-2 lg:pt-2 lg:pb-0">
             {children}
+            <div className="mt-auto py-6">
+              <TickerStrip />
+            </div>
           </main>
         </div>
       </div>

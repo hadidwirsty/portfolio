@@ -5,7 +5,6 @@ import { AchievementsSection } from "@/components/sections/achievements-section"
 import { CertificationsSection } from "@/components/sections/certifications-section"
 import { EducationSection } from "@/components/sections/education-section"
 import { ExperienceSection } from "@/components/sections/experience-section"
-import { TickerStrip } from "@/components/ticker-strip"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { bi, subpages } from "@/lib/cv-data"
 import { createPageMetadata } from "@/lib/site-metadata"
@@ -38,9 +37,6 @@ export default function AboutPage() {
           <CertificationsSection
             showArchiveLink={shouldShowStackCertifications()}
           />
-        </div>
-        <div className="mt-auto pt-8 pb-6 sm:pt-10">
-          <TickerStrip showPauseControl className="[&>button]:rounded-full" />
         </div>
       </div>
     </VexooSubpageShell>

@@ -852,13 +852,7 @@ test("app/stack/page.tsx integrates VexooSubpageShell, new Toolkit folders, and 
     "must mount CertificationFolderGrid for Section 02"
   )
 
-  // PlayfulFooter and TickerStrip
   assert.match(source, /<PlayfulFooter \/>/, "must provide PlayfulFooter")
-  assert.match(
-    source,
-    /<TickerStrip showPauseControl \/>/,
-    "must provide bottom TickerStrip"
-  )
 })
 
 test("calculateTooltipCoords anchors directly above each of the 6 technology stickers", () => {
@@ -1417,25 +1411,15 @@ test("rendered subtitle tokens meet 4.5:1 across both opaque pocket gradients", 
   }
 })
 
-test("ticker pause is exposed as a native toggle only in the opt-in ticker", () => {
+test("shared ticker renders without a manual pause control", () => {
   const { TickerStrip } = loadTsx(
     "@/components/ticker-strip"
   ) as typeof import("../../components/ticker-strip")
-  const render = (showPauseControl: boolean) =>
-    renderToStaticMarkup(
-      createElement(
-        LanguageProvider,
-        null,
-        createElement(TickerStrip, { showPauseControl })
-      )
-    )
-  const stack = render(true)
-  assert.match(
-    stack,
-    /<button type="button" aria-label="Jeda teks berjalan" aria-pressed="false"/
+  const markup = renderToStaticMarkup(
+    createElement(LanguageProvider, null, createElement(TickerStrip))
   )
-  assert.ok(stack.includes("group-hover/ticker:paused"))
-  assert.ok(!render(false).includes("<button"))
+  assert.doesNotMatch(markup, /<button|aria-pressed=/)
+  assert.match(markup, /group-hover\/ticker:paused/)
 })
 
 test("a preview pins on activation and a second activation closes it under a stationary pointer", () => {

@@ -92,7 +92,7 @@ test("TickerStrip provides a single canonical accessible representation and hide
   // Must contain sr-only span with single tickerText instance
   assert.match(
     tickerSource,
-    /<span className=["']sr-only["']>\{tickerText\}<\/span>/,
+    /<span className=["']sr-only motion-reduce:not-sr-only["']>\{tickerText\}<\/span>/,
     "TickerStrip must provide single accessible tickerText instance for screen readers"
   )
 

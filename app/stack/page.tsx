@@ -4,7 +4,6 @@ import { CertificationFolderGrid } from "@/components/stack/certification-folder
 import { TechStackHero } from "@/components/stack/tech-stack-hero"
 import { SkillsInPractice } from "@/components/stack/skills-in-practice"
 import { TechnologyFolderGrid } from "@/components/stack/technology-folder-grid"
-import { TickerStrip } from "@/components/ticker-strip"
 import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { bi, subpages } from "@/lib/cv-data"
 import { createPageMetadata } from "@/lib/site-metadata"
@@ -40,11 +39,6 @@ export default function StackPage() {
 
           {/* Section 02: Learning Archive (Development default or when explicitly enabled) */}
           {showCertifications && <CertificationFolderGrid />}
-        </div>
-
-        {/* Global Bottom Ticker Strip */}
-        <div className="mt-auto py-6">
-          <TickerStrip showPauseControl />
         </div>
       </div>
     </VexooSubpageShell>

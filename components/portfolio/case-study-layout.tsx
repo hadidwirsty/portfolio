@@ -41,7 +41,7 @@ export function CaseStudyLayout({
   decisions: CaseStudySection
 }) {
   return (
-    <article className="mx-auto w-full max-w-5xl px-1 pt-2 pb-10 sm:px-4 md:pt-4 md:pb-12">
+    <article className="mx-auto w-full max-w-5xl px-1 pt-2 pb-2 sm:px-4 md:pt-4 md:pb-4">
       <Link
         href={`/portfolio#project-${projectRef}`}
         className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2"

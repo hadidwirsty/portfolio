@@ -52,7 +52,25 @@ test("ticker-strip supports accessibility roles and reduced motion", () => {
   )
   assert.match(
     source,
-    /useReducedMotion\(\)/,
-    "must respect user's prefers-reduced-motion preference"
+    /motion-reduce:not-sr-only/,
+    "must show a readable static line with reduced motion"
   )
+})
+
+test("the shared shell renders a single ticker after content and before the footer across the six routes", () => {
+  const shell = fs.readFileSync("components/vexoo-subpage-shell.tsx", "utf-8")
+  assert.match(shell, /\{children\}[\s\S]*?<TickerStrip \/>[\s\S]*?\{footer\}/)
+  assert.equal(shell.match(/<TickerStrip\b/g)?.length, 1)
+  for (const route of [
+    "about",
+    "portfolio",
+    "contact",
+    "stack",
+    "portfolio/hiblow-fleet",
+    "portfolio/netmonk",
+  ]) {
+    const page = fs.readFileSync(`app/${route}/page.tsx`, "utf-8")
+    assert.match(page, /<VexooSubpageShell\b/)
+    assert.doesNotMatch(page, /<TickerStrip\b/)
+  }
 })

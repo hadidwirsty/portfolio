@@ -9,7 +9,6 @@ import { VexooSubpageShell } from "@/components/vexoo-subpage-shell"
 import { PortfolioHero } from "@/components/portfolio/portfolio-hero"
 import { ProjectTimelineAccordion } from "@/components/portfolio/project-timeline-accordion"
 import { PortfolioCardFolder } from "@/components/portfolio/portfolio-card-folder"
-import { TickerStrip } from "@/components/ticker-strip"
 import { PlayfulFooter } from "@/components/playful-footer"
 
 export const metadata = createPageMetadata(
@@ -45,9 +44,6 @@ export default function PortfolioPage() {
             projectTimelineItems={publicProjectTimelineItems}
           />
           <PortfolioCardFolder selectedWorks={publicSelectedWorks} />
-        </div>
-        <div className="mt-auto py-6">
-          <TickerStrip />
         </div>
       </div>
     </VexooSubpageShell>
