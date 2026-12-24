@@ -45,20 +45,23 @@ I built the first service order screens during my Telkom Indonesia internship. F
 
 The site uses Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and Framer Motion. Local data modules supply the project timeline and case studies.
 
+The selected language controls both the project descriptions and the download links. The six PDFs in [public/cv](public/cv/) include a CV, a highlights deck, and a full portfolio in both English and Indonesian.
+
 ```mermaid
 flowchart TD
-  D["Bilingual project data"] --> P["Public project selection"]
+  L["Language"] --> H["Download links"]
+  H --> B["public/cv"]
+  B --> F["PDF files"]
+  D["Project data"] --> P["Public projects"]
   P --> R["Next.js routes"]
-  R --> T["Timeline and case studies"]
-  L["Language preference"] --> T
-  L --> H["Download links"]
-  H --> F["public/cv · 6 PDFs"]
+  L --> T["Timeline and case studies"]
+  R --> T
 ```
 
 | Implementation | What to look for |
 |---|---|
 | [Language context](lib/language-context.tsx) | React Context supplies localized text. The browser remembers the language in local storage. Theme switching uses next-themes. |
-| [Public project data](lib/public-portfolio-data.ts) | Trace how the site selects entries for public views. Only the six published documents belong in [public/cv](public/cv/). |
+| [Public project data](lib/public-portfolio-data.ts) | Trace how the site selects entries for public views. |
 | [Portfolio hero](components/portfolio/portfolio-hero.tsx) | See how the active language determines download labels and files. [Component tests](tests/components/portfolio-hero.test.ts) check the implementation. |
 | [ASCII water effect](components/ui/ascii-water-reveal.tsx) | Explore the interactive homepage effect and its [tests](tests/components/ascii-water-reveal.test.ts). |
 
