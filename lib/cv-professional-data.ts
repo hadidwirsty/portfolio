@@ -237,10 +237,10 @@ export const projects: ProjectEntry[] = [
     repositoryLinks: [
       {
         label: bi(
-          "Portal Utama (portofolio-transportasi-frontend)",
-          "Main Portal (portofolio-transportasi-frontend)"
+          "Portal Utama (koridor-portal)",
+          "Main Portal (koridor-portal)"
         ),
-        href: "https://github.com/hadidwirsty/portofolio-transportasi-frontend",
+        href: "https://github.com/hadidwirsty/koridor-portal",
       },
       {
         label: bi(
