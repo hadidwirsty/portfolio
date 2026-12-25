@@ -261,10 +261,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
   {
     id: "testing-security",
     index: "04",
-    title: bi(
-      "Testing, Validation & Security",
-      "Testing, Validation & Security"
-    ),
+    title: bi("Testing, Validasi & Keamanan", "Testing, Validation & Security"),
     description: bi(
       "Pengujian unit otomatis, validasi skema runtime, dan penguatan keamanan aplikasi web (JWT, pencegahan XSS, CSP).",
       "Automated unit testing, runtime schema validation, and web security hardening (JWT, XSS mitigation, CSP)."
@@ -320,7 +317,7 @@ export const TECH_CATEGORIES: TechCategory[] = [
     id: "cross-framework",
     index: "05",
     title: bi(
-      "Frameworks & Reactive Programming",
+      "Framework & Pemrograman Reaktif",
       "Frameworks & Reactive Programming"
     ),
     description: bi(

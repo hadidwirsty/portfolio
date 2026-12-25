@@ -39,7 +39,7 @@ Ikuti satu pengiriman truk dari pencatatan ritase hingga pelaporan keuangan. Ban
 
 ### [Netmonk Analytics](https://hadidwirsty.vercel.app/portfolio/netmonk)
 
-Saat magang di Telkom Indonesia, saya membuat tampilan awal untuk memantau pesanan layanan. Dalam skripsi di UGM, saya mengembangkan prototipe tersebut dengan JWT bertanda tangan untuk menyematkan dasbor Metabase. [Lihat kode halaman](app/portfolio/netmonk/page.tsx).
+Saat magang di Telkom Indonesia, saya membuat tampilan awal untuk memantau pesanan layanan. Dalam skripsi di UGM, saya mengembangkan prototype tersebut dengan JWT bertanda tangan untuk menyematkan dashboard Metabase. [Lihat kode halaman](app/portfolio/netmonk/page.tsx).
 
 ## Cara kerja situs
 
@@ -99,6 +99,6 @@ pnpm start
 
 Rangkaian pengujian Node.js mencakup [konsistensi konten](tests/lib/cv-content-sync.test.ts) dan [penyaring proyek](tests/lib/portfolio-experience-filter.test.ts). Untuk pemeriksaan manual, ganti bahasa, muat ulang, buka kedua studi kasus, dan periksa bahasa dokumen unduhan. Periksa fokus papan ketik, pengurangan gerak, dan tata letak layar sempit pada kedua tema.
 
-[GitHub](https://github.com/hadidwirsty) · [LinkedIn](https://linkedin.com/in/hadidwirsty) · [Surel](mailto:m.hadid.2001@gmail.com)
+[GitHub](https://github.com/hadidwirsty) · [LinkedIn](https://linkedin.com/in/hadidwirsty) · [Email](mailto:m.hadid.2001@gmail.com)
 
 © 2026 Muhammad Hadid Wiransetyo. Seluruh hak cipta dilindungi undang-undang.

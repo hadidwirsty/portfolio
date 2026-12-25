@@ -393,14 +393,14 @@ const CATEGORY_HEADER_MAP: Record<string, CategoryHeaderCopy> = {
   "testing-security": {
     title: { id: "Testing", en: "Testing" },
     subtitle: {
-      id: "Testing, Validation & Security",
+      id: "Testing, Validasi & Keamanan",
       en: "Testing, Validation & Security",
     },
   },
   "cross-framework": {
     title: { id: "Framework", en: "Frameworks" },
     subtitle: {
-      id: "Frameworks & Reactive Programming",
+      id: "Framework & Pemrograman Reaktif",
       en: "Frameworks & Reactive Programming",
     },
   },
